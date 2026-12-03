@@ -1,7 +1,7 @@
 ---
 name: review
-description: Review one stage of the staged build (step plan, refactor, red tests, build outcome) or an ad hoc scope (commit range, branch, working tree) against the decision register, the conventions and the project's rule files. Writes a review file with a conformance table and ends with FIX, APPROVED or a question for the user.
-argument-hint: "<plan|refactor|tests|outcome> <step> [group] | <commit range> | working tree"
+description: Review one stage of the staged build (step plan, prepare or refactor, red or characterization tests, build outcome) or an ad hoc scope (commit range, branch, working tree) against the decision register, the conventions and the project's rule files. Writes a review file with a conformance table and ends with FIX, APPROVED or a question for the user.
+argument-hint: "<plan|prepare|refactor|tests|outcome> <step> [group] | <commit range> | working tree"
 ---
 
 # Review
@@ -9,12 +9,13 @@ argument-hint: "<plan|refactor|tests|outcome> <step> [group] | <commit range> | 
 Scope: **$ARGUMENTS**. If it is empty or ambiguous, ask what to review before reading any code.
 
 The project's `.claude/omni-builder.json` gives every path and command below: `paths`
-(master plan, decisions, status, plans, reviews, rule files), `suites` and `checker`.
+(master plan, refactoring plan, decisions, status, plans, reviews, rule files), `suites` and
+`checker`.
 
 ## 1. Kinds of review
 
 The step's profile, in the master plan, says which stages run and what each review needs (see the
-architect's Profiles). Each kind adds checks to the full review of §3 to §6:
+`stage-loop`'s Profiles). Each kind adds checks to the full review of §3 to §6:
 
 - **Plan review** of `step-NN-plan.md` → `step-NN-plan-review.md`. Read the step, every decision it
   cites, and the code the plan will touch. Check: each group implements what its quoted decision
@@ -22,19 +23,30 @@ architect's Profiles). Each kind adds checks to the full review of §3 to §6:
   a mutation; the step's "Done when" is fully covered; each group carries everything a fresh coder
   needs; the open questions are real and not answered by the register. There is no code yet: skip
   §3's runs and §5. The conformance table covers what the plan commits to (names, test shapes,
-  commit scopes); a rule it does not yet decide is N/A with that reason.
-- **Refactor review** → `step-NN-group-N-refactor-review.md`. Plus: the suite counts equal those
-  before the refactor and stay green; `git diff --stat` shows no test file except the mechanical
-  moves the report lists; the size limits hold; each move traces to a line of the group's plan and
-  to nothing later (preparing for a later group is a finding); a mutation sweep over the moved code,
-  where a behaviour change must fail a test that existed before. Check `NOTHING TO REFACTOR`
-  against the plan: name what the plan needs and the code already has.
+  commit scopes); a rule it does not yet decide is N/A with that reason. In a `refactor` step,
+  check instead that every S-number of the step is in exactly one group, and that each group's
+  boundary is one its own refactoring and the later groups' leave in place.
+- **Prepare or refactor review** → `step-NN-group-N-refactor-review.md`. Plus: the suite counts
+  equal those before the refactor and stay green; `git diff --stat` shows no test file except the
+  mechanical moves the report lists; the size limits hold; each move traces to a line of the group's
+  plan and to nothing later (preparing for a later group is a finding); a mutation sweep over the
+  moved code, where a behaviour change must fail a test that existed before. Check
+  `NOTHING TO REFACTOR` against the plan: name what the plan needs and the code already has. In a
+  `refactor` step, also: every S-number of the group is resolved at its location (read each one);
+  the touched lines meet the conventions; the mutation sweep is killed by the group's
+  characterization tests. This is the group's outcome review.
 - **Red-test review** → `step-NN-group-N-tests-review.md`. Plus: every new test is a strict
   expected failure that fails on its assertion, and the suites stay green; run the new tests with
   the markers ignored (pytest: `--runxfail`) and read each failure, which must be the assertion the
   report names and not an import or a fixture; each test pins a behaviour the plan states, with a
   decision it cites, at a boundary and not an internal; none is green already. In a `fix` step, the
   test reproduces the bug as the report describes it.
+- **Characterization-test review** → `step-NN-group-N-tests-review.md`. Plus: every new test
+  passes on the current code, and no production file changed; each pins a boundary the group's
+  refactoring does not move, not an internal it renames or splits; coverage of the files the group
+  touches, before and after, with every branch the refactoring touches exercised; a mutation sweep
+  over those branches, each mutant killed by a test for its own reason. A behaviour the tests
+  pin that looks like a bug is a finding for the user, not a reason to change the test.
 - **Outcome review** of the coder's uncommitted tree → `step-NN-group-N-outcome-review.md`. Plus:
   the report's claims hold (counts, markers removed, mutants killed, "Done when"); the diff matches
   the approved plan, or the deviation is explained; the build's mutation sweep kills what the red

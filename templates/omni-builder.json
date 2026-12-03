@@ -1,11 +1,14 @@
 {
   "paths": {
     "master_plan": "docs/plan.md",
+    "refactor_plan": "docs/refactor-plan.md",
     "decisions": "docs/decisions.md",
     "status": "docs/status.md",
     "plans": "docs/reviews/plans",
     "reviews": "docs/reviews",
-    "rule_files": ["CLAUDE.md"]
+    "rule_files": [
+      "CLAUDE.md"
+    ]
   },
   "suites": "PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider",
   "checker": "PYTHONDONTWRITEBYTECODE=1 python -m scripts.review --working-tree"
