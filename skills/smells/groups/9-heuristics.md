@@ -1,0 +1,11 @@
+# Group 9 — Additional design and implementation heuristics
+
+- **S80 Obvious Behavior Is Unimplemented** (Martin) — An operation that should be straightforward is left incomplete or behaves differently from what its name or interface promises. Obvious expectations should be implemented rather than left for callers to work around.
+- **S81 Vertical Separation** (Martin) — Related declarations and their usage are separated unnecessarily in the source file. Keeping related code physically close makes dependencies and execution flow easier to understand.
+- **S82 Use Explanatory Variables** (Martin) — Complex expressions are embedded directly in conditions or calculations without intermediate names. Introducing variables with meaningful names makes the logic easier to understand.
+- **S83 Function Names Should Say What They Do** (Martin) — Function names should describe their actual operation rather than being vague or misleading. A reader should have a reasonable idea of what a function does without inspecting its implementation.
+- **S84 Make Logical Dependencies Physical** (Martin) — When one component depends on another, that dependency should be explicitly represented in the code structure. Hidden assumptions about execution order or relationships make systems fragile.
+- **S85 Be Precise** (Martin) — Code should communicate exactly what it accepts, guarantees and changes. Vague assumptions, overly broad types and imprecise error handling create opportunities for defects.
+- **S86 Don't Be Arbitrary** (Martin) — Design decisions should have a meaningful rationale rather than being based on convenience or personal preference alone. Arbitrary choices make the system inconsistent and difficult to reason about.
+- **S87 Encapsulate Boundary Conditions** (Martin) — Special cases and boundary checks should be isolated rather than scattered throughout the implementation. This reduces duplication and makes edge-case behavior easier to maintain.
+- **S88 Keep Configurable Data at High Levels** (Martin) — Values that might need to change between environments or deployments should not be buried deep in implementation details. Centralizing them makes configuration easier and safer.
