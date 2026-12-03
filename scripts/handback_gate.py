@@ -15,12 +15,12 @@ from typing import Any
 
 ROLE_AGENT_TYPES: frozenset[str] = frozenset(
     {
-        "arch-builder-workflow:builder",
-        "arch-builder-workflow:refactorer",
-        "arch-builder-workflow:test-writer",
+        "omni-builder:coder",
+        "omni-builder:refactorer",
+        "omni-builder:test-writer",
     }
 )
-CONFIG_RELATIVE_PATH: Path = Path(".claude") / "arch-builder-workflow.json"
+CONFIG_RELATIVE_PATH: Path = Path(".claude") / "omni-builder.json"
 CHECKER_CONFIG_KEY: str = "checker"
 MAX_DENIALS_PER_AGENT: int = 5
 CHECKER_TIMEOUT_SECONDS: int = 300

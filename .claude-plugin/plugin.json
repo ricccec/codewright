@@ -1,7 +1,7 @@
 {
-  "name": "arch-builder-workflow",
+  "name": "omni-builder",
   "version": "0.1.0",
-  "description": "An architect session drives a staged build: step plan, preparatory refactoring, red tests, build, review. The architect spawns the builder, refactorer and test writer as subagents.",
+  "description": "An architect session drives a staged build: step plan, preparatory refactoring, red tests, build, review. The architect spawns the coder, refactorer and test writer as subagents.",
   "author": {
     "name": "ricccec"
   },

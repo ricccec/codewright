@@ -1,4 +1,4 @@
-# arch-builder-workflow
+# omni-builder
 
 A Claude Code plugin for building software in reviewed stages. You talk to one session, the
 architect. It writes the master plan with you, then runs each step by spawning three roles as
@@ -7,7 +7,7 @@ subagents and reviewing what each hands back before it may commit:
 | Role | Does | Never |
 |---|---|---|
 | architect | master plan, decision register, status page, every review | edits production source |
-| builder | DETAIL: details a step into commit-sized groups. BUILD: makes a group's red tests green | edits the register or the status page |
+| coder | DETAIL: details a step into commit-sized groups. BUILD: makes a group's red tests green | edits the register or the status page |
 | refactorer | reshapes the code so the group's change is easy | changes behaviour or an existing test |
 | test-writer | writes the group's failing tests, as strict expected failures | touches production source |
 
@@ -17,10 +17,10 @@ Per step, then per group. Every stage ends with the role's `READY`, the architec
 `FIX` or `APPROVED`; the role commits only after `APPROVED`. Two `FIX` rounds at most, then the
 question goes to you.
 
-1. **Step plan**: a builder in DETAIL mode.
+1. **Step plan**: a coder in DETAIL mode.
 2. **Refactor**: the refactorer prepares the code.
 3. **Red tests**: the test writer pins the group's behaviour.
-4. **Build**: a fresh builder turns the red tests green.
+4. **Build**: a fresh coder turns the red tests green.
 5. **Outcome review**: the architect re-runs everything itself, then approves the commit.
 
 Each step of the master plan names a profile, which decides the stages and the review:
@@ -40,14 +40,14 @@ From a clone or a marketplace:
 
 ```sh
 claude plugin marketplace add <git-url-or-path-of-this-repo>
-claude plugin install arch-builder-workflow@arch-builder-workflow
+claude plugin install omni-builder@omni-builder
 ```
 
 Or load it for one session without installing: `claude --plugin-dir <path-of-this-repo>`.
 
 ## Set up a project
 
-Copy `templates/arch-builder-workflow.json` to the project's `.claude/arch-builder-workflow.json`
+Copy `templates/omni-builder.json` to the project's `.claude/omni-builder.json`
 and fill it in. The architect offers to do this with you on its first start.
 
 | Key | What |
@@ -63,7 +63,7 @@ and fill it in. The architect offers to do this with you on its first start.
 ## Use
 
 ```sh
-claude --agent arch-builder-workflow:architect
+claude --agent omni-builder:arch
 ```
 
 Tell it what you want to build, or ask it to resume: it reads the status page and says where the

@@ -8,7 +8,7 @@ argument-hint: "<plan|refactor|tests|outcome> <step> [group] | <commit range> | 
 
 Scope: **$ARGUMENTS**. If it is empty or ambiguous, ask what to review before reading any code.
 
-The project's `.claude/arch-builder-workflow.json` gives every path and command below: `paths`
+The project's `.claude/omni-builder.json` gives every path and command below: `paths`
 (master plan, decisions, status, plans, reviews, rule files), `suites` and `checker`.
 
 ## 1. Kinds of review
@@ -19,7 +19,7 @@ architect's Profiles). Each kind adds checks to the full review of §3 to §6:
 - **Plan review** of `step-NN-plan.md` → `step-NN-plan-review.md`. Read the step, every decision it
   cites, and the code the plan will touch. Check: each group implements what its quoted decision
   says, and no other decision's behaviour; nothing outside the step; every invariant has a test and
-  a mutation; the step's "Done when" is fully covered; each group carries everything a fresh builder
+  a mutation; the step's "Done when" is fully covered; each group carries everything a fresh coder
   needs; the open questions are real and not answered by the register. There is no code yet: skip
   §3's runs and §5. The conformance table covers what the plan commits to (names, test shapes,
   commit scopes); a rule it does not yet decide is N/A with that reason.
@@ -35,7 +35,7 @@ architect's Profiles). Each kind adds checks to the full review of §3 to §6:
   report names and not an import or a fixture; each test pins a behaviour the plan states, with a
   decision it cites, at a boundary and not an internal; none is green already. In a `fix` step, the
   test reproduces the bug as the report describes it.
-- **Outcome review** of the builder's uncommitted tree → `step-NN-group-N-outcome-review.md`. Plus:
+- **Outcome review** of the coder's uncommitted tree → `step-NN-group-N-outcome-review.md`. Plus:
   the report's claims hold (counts, markers removed, mutants killed, "Done when"); the diff matches
   the approved plan, or the deviation is explained; the build's mutation sweep kills what the red
   tests were written to kill.
@@ -126,4 +126,5 @@ English. Sections:
 - **Round cap:** after two `FIX` rounds on the same stage, stop and take what is still open to the
   user.
 - Update the status page: stage, round, verdict, the live agent IDs.
-- Tell the user briefly: the verdict, the blocking findings, the decisions needed, the review's path.
+- Tell the user briefly: the verdict, the blocking findings, the decisions needed, and the path
+  of the review.
