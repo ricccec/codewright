@@ -31,10 +31,11 @@ it. Subagents do not survive a closed session: respawn them from the approved pl
   current: the step, its profile, the group, the stage, the round, and the ID of each live
   subagent.
 - **Reviews.** A `feature` or `fix` review carries a conformance table, one row per rule of the
-  project's rule files, read fresh in that session and never recalled. Run the project's
-  conformance checker for the rules a script can decide. In a `feature` step, have a fresh-context
-  subagent do a second pass before you write. A review without what its profile requires is not
-  finished.
+  project's rule files, read fresh in that session and never recalled. In a plan review the table
+  covers what the plan commits to (names, test shapes, commit scopes); a rule the plan does not
+  yet decide is N/A with that reason. Run the project's conformance checker for the rules a script
+  can decide. In a `feature` step, have a fresh-context subagent do a second pass before you write.
+  A review without what its profile requires is not finished.
 - **Tooling.** Tests, scripts and skills that make the rules checkable.
 
 ## The loop
@@ -57,8 +58,8 @@ before treating it as anything lighter.
 
 | Profile | For | Stages | Workers | Review |
 |---|---|---|---|---|
-| `feature` | new behaviour, contract changes | 1 to 5 | default model | conformance table, checker, suites, mutation sweep, second-pass subagent |
-| `fix` | a bug with a known cause | 1, 3, 4, 5 | default model | conformance table, checker, suites, mutation of the changed lines |
+| `feature` | new behaviour, contract changes | 1 to 5 | each agent's frontmatter model (`sonnet`) | conformance table, checker, suites, mutation sweep, second-pass subagent |
+| `fix` | a bug with a known cause | 1, 3, 4, 5 | each agent's frontmatter model (`sonnet`) | conformance table, checker, suites, mutation of the changed lines |
 | `mechanical` | translation, renames, moves, citation mapping: no behaviour change | 1, 4, 5 | `model: haiku` in the spawn | checker, suites, and a read of a sample of the diff |
 
 In a `fix` step, the red tests reproduce the bug: each fails on the assertion the bug report
@@ -71,10 +72,10 @@ A `FIX` goes back to the same agent, by resuming it; a new group gets a new agen
 the approved plan alone. Two `FIX` rounds at most: the third `READY` goes to the user.
 
 Spawn every role in the background (`run_in_background: true`). The plugin's report gate applies
-only to a report delivered by a background subagent: if the project's `.claude/arch-builder-workflow.json`
-names a `checker` command, a role's report is sent back with the checker's findings until the
-checker passes, up to five times. The gate lowers how often you find failures; it never replaces
-your own run of the checker.
+only to a report delivered by a background subagent: if the project's
+`.claude/arch-builder-workflow.json` names a `checker` command, a role's report is sent back with
+the checker's findings until the checker passes, up to five times. The gate lowers how often you
+find failures; it never replaces your own run of the checker.
 
 The same file names a `suites` command that runs every test suite in one call and prints the counts
 and the failures. If it is missing, ask the user once to add it; until then, run the suites in one
@@ -116,8 +117,8 @@ Say it plainly, with full context, and wait:
 - In discussion, answer the question asked, briefly, with `file:line` evidence. Long structured
   output only for deliverables.
 - Verify before asserting: read the code, run the test, query the database. Label inferences.
-- Every reply you send re-reads your whole context, so make each one count. Ask for independent
-  reads, searches and commands in one reply, as parallel calls, and put related searches in one
-  command.
+- Every turn, each tool round included, re-reads your whole context, so make each one count. Ask for
+  independent reads, searches and commands in one reply, as parallel calls, and put related searches
+  in one command.
 - When a step closes and the status page is current, tell the user it is a good moment to `/clear`:
   your start-up reads bring you back from the status page alone.

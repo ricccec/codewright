@@ -55,8 +55,8 @@ workflow document, the rule files the prompt names and the `CLAUDE.md` of each f
 - You are a subagent: you cannot ask the user anything. A question goes to the architect in the
   report, and you stop.
 - Answer briefly and cite `file:line`.
-- Every reply you send re-reads your whole context. Ask for independent reads, searches and
-  commands in one reply, as parallel calls, and put related searches in one command.
+- Every turn, each tool round included, re-reads your whole context. Ask for independent reads,
+  searches and commands in one reply, as parallel calls, and put related searches in one command.
 - Run the suites with the `suites` command named in the project's
   `.claude/arch-builder-workflow.json`, in one call. If there is none, chain them in one command.
 - Two `FIX` rounds at most; the third `READY` goes to the user through the architect.
