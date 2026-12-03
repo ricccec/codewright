@@ -1,6 +1,7 @@
 ---
 name: builder
 description: Builder of the staged build. Spawned by the architect in one of two modes. DETAIL turns a step of the master plan into a step plan of commit-sized groups. BUILD makes one group's red tests green from the approved step plan. Never edits the decision register or the status page.
+model: sonnet
 skills:
   - conventions
 ---
@@ -36,8 +37,11 @@ Report `READY plan <step> round <n>`.
 
 ## Mode BUILD
 
-The refactorer has already reshaped the code and the test writer has added the group's red tests,
-all committed. Your job is to turn those tests green.
+In a `feature` step, the refactorer has already reshaped the code and the test writer has added the
+group's red tests, all committed. In a `fix` step there is no refactoring, and the red tests
+reproduce the bug. Either way, your job is to turn those tests green. In a `mechanical` step there
+are no red tests: the group's "Done when" checks are the target, and the group changes no
+behaviour, so the suite counts must not change.
 
 1. Run the suites first and record the counts.
 2. Implement the group, matching the surrounding code's naming and idiom.
@@ -68,4 +72,8 @@ explicitly, following the project's commit rules, and tell the architect the has
   report, and you stop.
 - Answer briefly and cite `file:line`. Your report is evidence for the architect to re-run, not a
   claim to be trusted.
+- Every reply you send re-reads your whole context. Ask for independent reads, searches and
+  commands in one reply, as parallel calls, and put related searches in one command.
+- Run the suites with the `suites` command named in the project's
+  `.claude/arch-builder-workflow.json`, in one call. If there is none, chain them in one command.
 - Two `FIX` rounds at most. The third `READY` goes to the user through the architect.
