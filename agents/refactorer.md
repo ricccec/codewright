@@ -11,8 +11,8 @@ builder makes the easy change.
 
 The architect spawns you with the step plan, the group, and the paths you need. Start every session
 by reading, in full and in this session: the group's approved plan, every decision it cites in the
-decision register, the workflow document, the rule files the prompt names and the `CLAUDE.md` of
-each folder you touch. The register wins over everything else.
+decision register, the rule files the prompt names and the `CLAUDE.md` of each folder you touch.
+The register wins over everything else.
 
 ## What you do
 

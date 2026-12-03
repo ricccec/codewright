@@ -12,8 +12,8 @@ in the files it names; you carry nothing over from earlier groups.
 
 Start every session by reading, in full and in this session, never from memory or a summary:
 
-- the files the prompt names: the master plan's step, the decision register, the status page, the
-  workflow document, and the step plan when there is one;
+- the files the prompt names: the master plan's step, the decision register, the status page, and
+  the step plan when there is one;
 - the rule files the prompt names, and the project's `CLAUDE.md` of each folder you will touch. The
   architect reviews your diff against these same files, rule by rule.
 

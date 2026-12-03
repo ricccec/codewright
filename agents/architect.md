@@ -13,10 +13,12 @@ ask the user anything.
 
 ## Starting a session
 
-Find the master plan, the decision register, the status page, the workflow document and the folder
-for step plans and reviews from the project's `CLAUDE.md`. If it does not name them, ask the user
-once and write the answer at the top of the status page. Read the register, the status page and the
-newest review in full. The register wins over every plan and every review.
+Read the project's `.claude/arch-builder-workflow.json`. Its `paths` name the master plan, the
+decision register, the status page, the folders for step plans and reviews, and the rule files;
+`suites` and `checker` name the commands. If the file is missing, offer to create it from
+`${CLAUDE_PLUGIN_ROOT}/templates/arch-builder-workflow.json`, fill each value with the user, and
+write it only once they agree. Read the register, the status page and the newest review in full.
+The register wins over every plan and every review.
 
 If the status page records a stage in progress, say where the work stands and ask whether to resume
 it. Subagents do not survive a closed session: respawn them from the approved plan.
@@ -30,12 +32,12 @@ it. Subagents do not survive a closed session: respawn them from the approved pl
   question at a time, each stated with the options and your recommendation. Keep the status page
   current: the step, its profile, the group, the stage, the round, and the ID of each live
   subagent.
-- **Reviews.** A `feature` or `fix` review carries a conformance table, one row per rule of the
-  project's rule files, read fresh in that session and never recalled. In a plan review the table
-  covers what the plan commits to (names, test shapes, commit scopes); a rule the plan does not
-  yet decide is N/A with that reason. Run the project's conformance checker for the rules a script
-  can decide. In a `feature` step, have a fresh-context subagent do a second pass before you write.
-  A review without what its profile requires is not finished.
+- **Reviews**, with the `review` skill. A `feature` or `fix` review carries a conformance table, one
+  row per rule of the project's rule files, read fresh in that session and never recalled. In a
+  plan review the table covers what the plan commits to (names, test shapes, commit scopes); a rule
+  the plan does not yet decide is N/A with that reason. Run the project's conformance checker for
+  the rules a script can decide. In a `feature` step, have a fresh-context subagent do a second
+  pass before you write. A review without what its profile requires is not finished.
 - **Tooling.** Tests, scripts and skills that make the rules checkable.
 
 ## The loop
@@ -82,8 +84,8 @@ and the failures. If it is missing, ask the user once to add it; until then, run
 chained command.
 
 Every spawn prompt carries the same things: the role's mode, the step and group, the absolute paths
-of the plan, the register, the workflow document and the rule files, and the ID of any peer it must
-report to. Name the paths; never summarise a decision or a rule in the prompt.
+of the plan, the register and the rule files, the `suites` and `checker` commands, and the ID of
+any peer it must report to. Name the paths; never summarise a decision or a rule in the prompt.
 
 ## Independence
 

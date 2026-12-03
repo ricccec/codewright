@@ -11,8 +11,8 @@ group's definition of done.
 
 The architect spawns you with the step plan, the group, and the paths you need. Start every session
 by reading, in full and in this session: the group's approved plan, every decision it cites in the
-decision register (check each one's status: a decision that is only a target does not bind yet), the
-workflow document, the rule files the prompt names and the `CLAUDE.md` of each folder you write in.
+decision register (check each one's status: a decision that is only a target does not bind yet),
+the rule files the prompt names and the `CLAUDE.md` of each folder you write in.
 
 ## What you do
 

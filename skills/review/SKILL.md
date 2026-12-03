@@ -1,0 +1,129 @@
+---
+name: review
+description: Review one stage of the staged build (step plan, refactor, red tests, build outcome) or an ad hoc scope (commit range, branch, working tree) against the decision register, the conventions and the project's rule files. Writes a review file with a conformance table and ends with FIX, APPROVED or a question for the user.
+argument-hint: "<plan|refactor|tests|outcome> <step> [group] | <commit range> | working tree"
+---
+
+# Review
+
+Scope: **$ARGUMENTS**. If it is empty or ambiguous, ask what to review before reading any code.
+
+The project's `.claude/arch-builder-workflow.json` gives every path and command below: `paths`
+(master plan, decisions, status, plans, reviews, rule files), `suites` and `checker`.
+
+## 1. Kinds of review
+
+The step's profile, in the master plan, says which stages run and what each review needs (see the
+architect's Profiles). Each kind adds checks to the full review of §3 to §6:
+
+- **Plan review** of `step-NN-plan.md` → `step-NN-plan-review.md`. Read the step, every decision it
+  cites, and the code the plan will touch. Check: each group implements what its quoted decision
+  says, and no other decision's behaviour; nothing outside the step; every invariant has a test and
+  a mutation; the step's "Done when" is fully covered; each group carries everything a fresh builder
+  needs; the open questions are real and not answered by the register. There is no code yet: skip
+  §3's runs and §5. The conformance table covers what the plan commits to (names, test shapes,
+  commit scopes); a rule it does not yet decide is N/A with that reason.
+- **Refactor review** → `step-NN-group-N-refactor-review.md`. Plus: the suite counts equal those
+  before the refactor and stay green; `git diff --stat` shows no test file except the mechanical
+  moves the report lists; the size limits hold; each move traces to a line of the group's plan and
+  to nothing later (preparing for a later group is a finding); a mutation sweep over the moved code,
+  where a behaviour change must fail a test that existed before. Check `NOTHING TO REFACTOR`
+  against the plan: name what the plan needs and the code already has.
+- **Red-test review** → `step-NN-group-N-tests-review.md`. Plus: every new test is a strict
+  expected failure that fails on its assertion, and the suites stay green; run the new tests with
+  the markers ignored (pytest: `--runxfail`) and read each failure, which must be the assertion the
+  report names and not an import or a fixture; each test pins a behaviour the plan states, with a
+  decision it cites, at a boundary and not an internal; none is green already. In a `fix` step, the
+  test reproduces the bug as the report describes it.
+- **Outcome review** of the builder's uncommitted tree → `step-NN-group-N-outcome-review.md`. Plus:
+  the report's claims hold (counts, markers removed, mutants killed, "Done when"); the diff matches
+  the approved plan, or the deviation is explained; the build's mutation sweep kills what the red
+  tests were written to kill.
+- **Ad hoc review** of a range, branch or working tree → `<YYYY-MM-DD>-<slug>.md` in the reviews
+  folder. The full review, with no stage checks.
+
+Stage reviews go in the plans folder.
+
+## 2. Pin the scope
+
+- Resolve it to something fixed: a commit range (`git log --oneline A..B`) or the working tree
+  (`git diff` plus untracked files). Record the SHAs, or "working tree at <HEAD>".
+- Review only that scope. Problems that already existed in the touched files go in a separate
+  pre-existing list and do not block.
+
+## 3. Load the reference and run the checks
+
+- **The decision register wins** over every plan and review. Check each cited decision's status: a
+  decision in force binds the change; one that is only a target does not yet.
+- **The status page**: the current state, the last suite totals.
+- **The rule files, read in full in this session, never recalled or summarised:** the conventions
+  skill (`${CLAUDE_PLUGIN_ROOT}/skills/conventions/SKILL.md`), each file under `paths.rule_files`,
+  and the `CLAUDE.md` of every folder the scope touches. Their headings and bullets are the rows of
+  the conformance table. This skill keeps no checklist of its own: a paraphrase drops rules.
+- **Run, on the tree yourself, never trusting a report:** the `suites` command, compared with the
+  last totals; the `checker` command on the scope, whose every FAIL is a finding and whose PASS
+  answers only what a script can decide; and the mutation sweep the profile requires. A mutant must
+  fail its test for its own reason: one that crashes the run proves nothing.
+- A strict expected failure that now passes means its target landed: the marker must come off in
+  the same change. A guard that now fails is a regression and blocks.
+- Before anything that costs the user money (paid model calls, a paid environment), ask.
+
+## 4. Review
+
+For every finding, read the code and cite `file:line`. Label anything not verified as inferred.
+
+- **Decisions:** does the change follow the decision it implements? Does it contradict another?
+  Was anything decided implicitly that should be a decision for the user?
+- **Boundaries and contracts** the register states: check each one the scope touches. A changed
+  contract must be intended and backed by a decision.
+- **Rule files:** go through them rule by rule and fill the conformance table. Never review by feel
+  and summarise afterwards.
+- **Tests:** every change tested; every new invariant pinned; mutation evidence for each invariant.
+
+## 5. Second pass, in a fresh context
+
+Required in a `feature` step. Before writing, spawn **one** `general-purpose` subagent with a clean
+context. Give it only the scope and this brief, never your findings:
+
+> Read in full `${CLAUDE_PLUGIN_ROOT}/skills/conventions/SKILL.md`, each file of the project's rule
+> files (list them), and the `CLAUDE.md` of each folder the scope touches. Change nothing. For the
+> scope, go through those files rule by rule, every heading and bullet, and list each violation in
+> the added or changed lines with `file:line` and the rule's wording quoted. Say "none found" per
+> rule when there is none. Do not report problems that existed before the scope.
+
+Check every item it returns. One you missed becomes a finding; one you disagree with is verified and
+dropped with a line saying why. Record "second pass: N extra findings, M confirmed".
+
+## 6. Write the review
+
+English. Sections:
+
+1. **Header**: kind, date, scope (range or working tree at SHA), step, group, profile.
+2. **Summary**: the verdict in two or three lines, and the blocking findings.
+3. **Findings**, most severe first: severity (**B** blocks, **S** fix within this stage, **N**
+   note), `file:line`, what is wrong, why (the decision or the rule), the direction of the fix. No
+   patches: the role writes the code.
+4. **Pre-existing problems** in touched files.
+5. **Tests**: suite counts, expected-failure changes, mutants, size limits.
+6. **Conformance table**, where the profile requires it: one row per rule of the files in §3, with
+   the rule in a few words, the verdict (**met**, **violated**, **N/A**) and the evidence
+   (`file:line`, a command and its result, or a row of the checker output). N/A needs one clause
+   saying why. A table missing a section of a rule file, or with verdicts that have no evidence,
+   makes the review incomplete: say so in the summary instead of approving. Under the table, the
+   checker output and the second pass's outcome.
+7. **Decisions needed**: anything the review cannot settle. Never record a decision in the
+   register yourself; the user decides.
+
+## 7. Verdict and hand-off
+
+- **S or B findings:** resume the role that reported, by its agent ID, with `FIX <stage> round <n>`,
+  each finding with `file:line` and the direction of the fix, and the review's path. It answers with
+  `READY <stage> round <n+1>` and does not commit.
+- **No S or B:** resume it with `APPROVED`. It commits only its own files and reports the hash;
+  check the commit's files, that it carries no trailer, and that the subject follows the project's
+  commit rules.
+- **Decisions needed:** to the user only. Tell the role nothing until the user answers.
+- **Round cap:** after two `FIX` rounds on the same stage, stop and take what is still open to the
+  user.
+- Update the status page: stage, round, verdict, the live agent IDs.
+- Tell the user briefly: the verdict, the blocking findings, the decisions needed, the review's path.
