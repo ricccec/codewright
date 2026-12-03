@@ -1,0 +1,14 @@
+{
+  "name": "arch-builder-workflow",
+  "owner": {
+    "name": "ricccec"
+  },
+  "description": "The arch-builder-workflow plugin: an architect-led staged build for Claude Code.",
+  "plugins": [
+    {
+      "name": "arch-builder-workflow",
+      "source": "./",
+      "description": "An architect session drives a staged build: step plan, preparatory refactoring, red tests, build, review."
+    }
+  ]
+}
