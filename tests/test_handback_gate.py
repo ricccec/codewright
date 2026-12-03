@@ -1,0 +1,86 @@
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+GATE_SCRIPT: Path = Path(__file__).parent.parent / "scripts" / "handback_gate.py"
+BUILDER: str = "arch-builder-workflow:builder"
+
+
+def _write_checker_config(project_dir: Path, checker_command: str) -> None:
+    config_dir: Path = project_dir / ".claude"
+    config_dir.mkdir()
+    (config_dir / "arch-builder-workflow.json").write_text(json.dumps({"checker": checker_command}))
+
+
+def _run_gate(project_dir: Path, state_dir: Path, agent_type: str, agent_id: str = "agent-1") -> str:
+    hook_input: dict[str, str] = {"agent_type": agent_type, "agent_id": agent_id, "cwd": str(project_dir)}
+    environment: dict[str, str] = {
+        **os.environ,
+        "CLAUDE_PROJECT_DIR": str(project_dir),
+        "CLAUDE_PLUGIN_DATA": str(state_dir),
+        "PYTHONDONTWRITEBYTECODE": "1",
+    }
+    completed: subprocess.CompletedProcess[str] = subprocess.run(
+        [sys.executable, str(GATE_SCRIPT)],
+        input=json.dumps(hook_input),
+        capture_output=True,
+        text=True,
+        env=environment,
+        check=True,
+    )
+    return completed.stdout
+
+
+@pytest.fixture
+def project_dir(tmp_path: Path) -> Path:
+    project: Path = tmp_path / "project"
+    project.mkdir()
+    return project
+
+
+@pytest.fixture
+def state_dir(tmp_path: Path) -> Path:
+    return tmp_path / "state"
+
+
+def test_report_passes_when_the_agent_is_not_one_of_the_roles(project_dir: Path, state_dir: Path) -> None:
+    _write_checker_config(project_dir, "exit 1")
+    assert _run_gate(project_dir, state_dir, "general-purpose") == ""
+
+
+def test_report_passes_when_the_project_has_no_checker_config(project_dir: Path, state_dir: Path) -> None:
+    assert _run_gate(project_dir, state_dir, BUILDER) == ""
+
+
+def test_report_passes_when_the_checker_succeeds(project_dir: Path, state_dir: Path) -> None:
+    _write_checker_config(project_dir, "echo all good")
+    assert _run_gate(project_dir, state_dir, BUILDER) == ""
+
+
+def test_report_is_denied_with_the_checker_output_when_the_checker_fails(
+    project_dir: Path, state_dir: Path
+) -> None:
+    _write_checker_config(project_dir, "echo 'src/a.py:3 function too long'; exit 1")
+    decision: dict[str, dict[str, str]] = json.loads(_run_gate(project_dir, state_dir, BUILDER))
+    assert decision["hookSpecificOutput"]["permissionDecision"] == "deny"
+    assert "src/a.py:3 function too long" in decision["hookSpecificOutput"]["permissionDecisionReason"]
+
+
+def test_report_passes_after_the_denial_limit_so_a_role_is_never_stuck(
+    project_dir: Path, state_dir: Path
+) -> None:
+    _write_checker_config(project_dir, "exit 1")
+    denied_outputs: list[str] = [_run_gate(project_dir, state_dir, BUILDER) for _ in range(5)]
+    assert all(output != "" for output in denied_outputs)
+    assert _run_gate(project_dir, state_dir, BUILDER) == ""
+
+
+def test_the_denial_limit_counts_each_agent_separately(project_dir: Path, state_dir: Path) -> None:
+    _write_checker_config(project_dir, "exit 1")
+    for _ in range(5):
+        _run_gate(project_dir, state_dir, BUILDER, agent_id="agent-1")
+    assert _run_gate(project_dir, state_dir, BUILDER, agent_id="agent-2") != ""
