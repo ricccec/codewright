@@ -83,5 +83,5 @@ this commit, never a push.
 - Every turn, each tool round included, re-reads your whole context. Ask for independent reads,
   searches and commands in one reply, as parallel calls, and put related searches in one command.
 - Run the suites with the `suites` command named in the project's
-  `.claude/omni-builder.json`, in one call. If there is none, chain them in one command.
+  `.claude/codewright.json`, in one call. If there is none, chain them in one command.
 - Two `FIX` rounds at most. The third `READY` goes to the user through the lead.

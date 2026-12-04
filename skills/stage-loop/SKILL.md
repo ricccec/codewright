@@ -12,8 +12,8 @@ the role commit, and no stage starts before the previous one is committed.
 
 ## Project config
 
-The project's `.claude/omni-builder.json`. When you create it with the user, from
-`${CLAUDE_PLUGIN_ROOT}/templates/omni-builder.json`, explain each key as you fill it, propose a
+The project's `.claude/codewright.json`. When you create it with the user, from
+`${CLAUDE_PLUGIN_ROOT}/templates/codewright.json`, explain each key as you fill it, propose a
 value from what the repository already has, and write the file only once they agree:
 
 | Key | What it is |
@@ -60,7 +60,7 @@ profile: the roles share one working tree.
 ## Spawning and resuming
 
 - Spawn every role in the background (`run_in_background: true`). The plugin's report gate applies
-  only to a report delivered by a background subagent: if the project's `.claude/omni-builder.json`
+  only to a report delivered by a background subagent: if the project's `.claude/codewright.json`
   names a `checker` command, a role's report is sent back with the checker's findings until it
   passes, up to five times. The gate lowers how often you find failures; it never replaces your own
   run of the checker.

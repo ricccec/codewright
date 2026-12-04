@@ -82,7 +82,7 @@ reshaping kept behaviour.
 - Every turn, each tool round included, re-reads your whole context. Ask for independent reads,
   searches and commands in one reply, as parallel calls, and put related searches in one command.
 - Run the suites with the `suites` command named in the project's
-  `.claude/omni-builder.json`, in one call. If there is none, chain them in one command.
+  `.claude/codewright.json`, in one call. If there is none, chain them in one command.
 - Two `FIX` rounds at most; the third `READY` goes to the user through the lead.
 - After the coder takes over a RED group, un-marking the tests is the coder's job. If one is wrong,
   the coder sends `HOLD` to the lead and you fix it in a new round. Nobody edits it quietly.

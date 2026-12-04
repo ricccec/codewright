@@ -1,12 +1,12 @@
 {
-  "name": "omni-builder",
+  "name": "codewright",
   "owner": {
     "name": "ricccec"
   },
-  "description": "The omni-builder plugin: an architect-led staged build for Claude Code.",
+  "description": "The codewright plugin: an architect-led staged build for Claude Code.",
   "plugins": [
     {
-      "name": "omni-builder",
+      "name": "codewright",
       "source": "./",
       "description": "An architect session drives a staged build: step plan, preparatory refactoring, red tests, build, review."
     }

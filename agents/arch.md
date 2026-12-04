@@ -14,7 +14,7 @@ ask the user anything. Once the master plan is approved you run the `stage-loop`
 
 ## Starting a session
 
-Read the project's `.claude/omni-builder.json`. Its `paths` name the master plan, the
+Read the project's `.claude/codewright.json`. Its `paths` name the master plan, the
 decision register, the status page, the folders for step plans and reviews, and the rule files;
 `suites` and `checker` name the commands. If the file is missing, offer to create it with the user
 as the `stage-loop`'s Project config describes. Read the register, the status page and the newest

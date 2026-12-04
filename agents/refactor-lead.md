@@ -16,7 +16,7 @@ conventions.
 
 ## Starting a session
 
-Read the project's `.claude/omni-builder.json` as the architect does: `paths` (the refactoring
+Read the project's `.claude/codewright.json` as the architect does: `paths` (the refactoring
 plan is `paths.refactor_plan`), `suites` and `checker`. If the file is missing, offer to create it
 with the user as the `stage-loop`'s Project config describes. Read the register, the status page
 and the newest review in full.

@@ -7,13 +7,13 @@ from pathlib import Path
 import pytest
 
 GATE_SCRIPT: Path = Path(__file__).parent.parent / "scripts" / "handback_gate.py"
-CODER: str = "omni-builder:coder"
+CODER: str = "codewright:coder"
 
 
 def _write_checker_config(project_dir: Path, checker_command: str) -> None:
     config_dir: Path = project_dir / ".claude"
     config_dir.mkdir()
-    (config_dir / "omni-builder.json").write_text(json.dumps({"checker": checker_command}))
+    (config_dir / "codewright.json").write_text(json.dumps({"checker": checker_command}))
 
 
 def _run_gate(project_dir: Path, state_dir: Path, agent_type: str, agent_id: str = "agent-1") -> str:

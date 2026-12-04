@@ -1,10 +1,10 @@
-# omni-builder
+# codewright
 
 An opinionated Claude Code plugin for bringing structure, discipline, and maintainability to complex software projects.
 
-> Handle with care: once unleashed onto your codebase, omni-builder can work for hours without human intervention. It might drain your weekly budget in a few sessions and make your token count explode.
+> Handle with care: once unleashed onto your codebase, codewright can work for hours without human intervention. It might drain your weekly budget in a few sessions and make your token count explode.
 
-If you think you know what you're doing, jump to [Getting Started](#getting-started) or learn about omni-builder's [workflow](#the-workflow). Keep reading otherwise.
+If you think you know what you're doing, jump to [Getting Started](#getting-started) or learn about codewright's [workflow](#the-workflow). Keep reading otherwise.
 
 ## The problem with coding agents
 
@@ -22,7 +22,7 @@ AI makes this problem considerably worse. What used to take a team of developers
 
 The answer isn't to stop building features. It's to alternate between expanding the system with new functionality and consolidating its design to preserve future flexibility. In other words, don't just keep adding features. Make room for the next ones.
 
-This is the fundamental idea behind omni-builder.
+This is the fundamental idea behind codewright.
 
 ## How it works
 
@@ -35,7 +35,7 @@ To embrace AI-assisted development without abandoning engineering discipline, tw
 
 More code should not automatically mean more complexity, more technical debt, or less control over the system.
 
-omni-builder draws inspiration from a few established software engineering principles. These aren't new ideas, but in the age of AI slop and vibe coding, they're more necessary than ever.
+codewright draws inspiration from a few established software engineering principles. These aren't new ideas, but in the age of AI slop and vibe coding, they're more necessary than ever.
 
 ### Clean Code
 
@@ -43,7 +43,7 @@ Here's a simple, irrefutable fact of life: code is read far more often than it's
 
 A sound [aesthetic of code](https://www.oreilly.com/library/view/clean-code-a/9780136083238/) should therefore serve primarily the people who will have to understand, modify, and maintain it later. Meaningful names, clearly communicated intent, focused responsibilities, well-designed abstractions, and manageable complexity matter.
 
-> omni-builder treats readability and maintainability as engineering concerns rather than cosmetic preferences.
+> codewright treats readability and maintainability as engineering concerns rather than cosmetic preferences.
 
 ### Refactoring
 
@@ -53,7 +53,7 @@ In the short term, stretching might seem pointless and annoying. A waste of time
 
 So stretch before you exercise, and refactor before you implement a new feature.
 
-> omni-builder treats refactoring as an integral part of the software development cycle, not something to postpone until the codebase becomes unmanageable. Every new feature starts with a round of refactoring.
+> codewright treats refactoring as an integral part of the software development cycle, not something to postpone until the codebase becomes unmanageable. Every new feature starts with a round of refactoring.
 
 ### Test-Driven Development
 
@@ -61,11 +61,11 @@ Tests aren't just a safety net added after implementation. They're an explicit p
 
 They're also what gives us the confidence to refactor and change existing code without introducing regressions.
 
-> omni-builder [puts tests ahead of implementation](https://www.amazon.com/dp/0321146530). The job isn't done until all tests are green.
+> codewright [puts tests ahead of implementation](https://www.amazon.com/dp/0321146530). The job isn't done until all tests are green.
 
 ## Design goals
 
-omni-builder is opinionated by design.
+codewright is opinionated by design.
 
 Its conventions aim to enforce a few fundamental properties:
 
@@ -80,7 +80,7 @@ Its conventions aim to enforce a few fundamental properties:
 
 ### Limitations and trade-offs
 
-omni-builder is designed for complex development tasks, not necessarily for every coding session. Its workflow introduces additional agents, reviews, tests, and coordination overhead. This costs tokens and time.
+codewright is designed for complex development tasks, not necessarily for every coding session. Its workflow introduces additional agents, reviews, tests, and coordination overhead. This costs tokens and time.
 
 It's intended for situations where the cost of introducing architectural problems, regressions, or unmanageable complexity outweighs the overhead of a more disciplined process. For a typo, a one-line bug fix, or a small isolated change, this is probably overkill.
 
@@ -90,7 +90,7 @@ And, of course, the workflow is only as good as the requirements, tests, and arc
 
 ### Requirements
 
-- Claude Code with plugin support. omni-builder is tested on 2.1.332.
+- Claude Code with plugin support. codewright is tested on 2.1.332.
 - `python3` on your `PATH`: the gate that runs your project's checker on every agent's report is a
   Python script.
 - A git repository: each agent commits its own approved work.
@@ -101,7 +101,7 @@ From a clone or a marketplace:
 
 ```sh
 claude plugin marketplace add <git-url-or-path-of-this-repo>
-claude plugin install omni-builder@omni-builder
+claude plugin install codewright@codewright
 ```
 
 Or load it for one session without installing:
@@ -112,14 +112,14 @@ claude --plugin-dir <path-of-this-repo>
 
 ## Usage
 
-omni-builder currently provides two entry points:
+codewright currently provides two entry points:
 
 ```sh
 # Feature development
-claude --agent omni-builder:arch
+claude --agent codewright:arch
 
 # Codebase refactoring
-claude --agent omni-builder:refactor-lead
+claude --agent codewright:refactor-lead
 ```
 
 ### Architect
@@ -134,7 +134,7 @@ Tell the refactoring lead what part of the codebase you want to improve. It will
 
 ## The workflow
 
-omni-builder organizes development into *steps*, and each step into small, independently reviewable units of work called *groups*.
+codewright organizes development into *steps*, and each step into small, independently reviewable units of work called *groups*.
 
 Each group is handled by a small team of specialized agents, orchestrated by an architect who reports to you. Think of them as a software development team following an established engineering process.
 

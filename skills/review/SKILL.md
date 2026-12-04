@@ -8,7 +8,7 @@ argument-hint: "<plan|prepare|refactor|tests|outcome> <step> [group] | <commit r
 
 Scope: **$ARGUMENTS**. If it is empty or ambiguous, ask what to review before reading any code.
 
-The project's `.claude/omni-builder.json` gives every path and command below: `paths`
+The project's `.claude/codewright.json` gives every path and command below: `paths`
 (master plan, refactoring plan, decisions, status, plans, reviews, rule files), `suites` and
 `checker`.
 

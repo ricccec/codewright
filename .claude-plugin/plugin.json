@@ -1,5 +1,5 @@
 {
-  "name": "omni-builder",
+  "name": "codewright",
   "version": "0.1.0",
   "description": "An architect session drives a staged build: step plan, preparatory refactoring, red tests, build, review. The architect spawns the coder, refactorer and test writer as subagents.",
   "author": {
