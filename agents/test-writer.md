@@ -35,7 +35,7 @@ The coder then makes your tests pass, so a test you write is the group's definit
 
 ## Mode CHARACTERIZE
 
-The refactorer then reshapes the code, and may not edit a test. Your tests are what proves the
+The coder then refactors the code, and may not edit a test. Your tests are what proves the
 reshaping kept behaviour.
 
 - Pin what the code does today, not what it should do: each test passes on the current code. A

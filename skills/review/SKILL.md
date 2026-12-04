@@ -26,12 +26,13 @@ The step's profile, in the master plan, says which stages run and what each revi
   commit scopes); a rule it does not yet decide is N/A with that reason. In a `refactor` step,
   check instead that every S-number of the step is in exactly one group, and that each group's
   boundary is one its own refactoring and the later groups' leave in place.
-- **Prepare or refactor review** → `step-NN-group-N-refactor-review.md`. Plus: the suite counts
-  equal those before the refactor and stay green; `git diff --stat` shows no test file except the
-  mechanical moves the report lists; the size limits hold; each move traces to a line of the group's
-  plan and to nothing later (preparing for a later group is a finding); a mutation sweep over the
-  moved code, where a behaviour change must fail a test that existed before. Check
-  `NOTHING TO REFACTOR` against the plan: name what the plan needs and the code already has. In a
+- **Prepare or refactor review** → `step-NN-group-N-prepare-review.md` or
+  `step-NN-group-N-refactor-review.md`. Plus: the suite counts equal those before the refactor and
+  stay green; `git diff --stat` shows no test file except the mechanical moves the report lists; the
+  size limits hold; each move traces to a line of the group's plan, or in a `refactor` step to an
+  S-number of the group, and to nothing later (preparing for a later group is a finding); a mutation
+  sweep over the moved code, where a behaviour change must fail a test that existed before. Check
+  `NOTHING TO PREPARE` against the plan: name what the plan needs and the code already has. In a
   `refactor` step, also: every S-number of the group is resolved at its location (read each one);
   the touched lines meet the conventions; the mutation sweep is killed by the group's
   characterization tests. This is the group's outcome review.

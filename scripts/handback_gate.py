@@ -16,7 +16,7 @@ from typing import Any
 ROLE_AGENT_TYPES: frozenset[str] = frozenset(
     {
         "codewright:coder",
-        "codewright:refactorer",
+        "codewright:groundworker",
         "codewright:test-writer",
     }
 )

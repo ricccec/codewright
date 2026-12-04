@@ -48,11 +48,11 @@ Workers run on their frontmatter model (`sonnet`), except in `mechanical`, where
 | Stage | Role and mode | What it produces |
 |---|---|---|
 | plan | `coder` DETAIL, once per step | `step-NN-plan.md`: the step as commit-sized groups |
-| prepare | `refactorer` PREPARE | the code reshaped so the group's change is easy |
+| prepare | `groundworker` | the code reshaped so the group's change is easy |
 | red tests | `test-writer` RED | strict expected failures pinning the group's behaviour; in a `fix` step, the bug reproduced |
 | characterization tests | `test-writer` CHARACTERIZE | passing tests that pin today's behaviour of the code the group will refactor |
 | build | `coder` BUILD, a fresh one per group | the red tests green; in `mechanical`, the "Done when" met |
-| refactor | `refactorer` EXECUTE | the group's smells resolved, behaviour and tests unchanged |
+| refactor | `coder` REFACTOR, a fresh one per group | the group's smells resolved, behaviour and tests unchanged |
 
 The last stage of a group gets the full outcome review. Groups build one at a time in every
 profile: the roles share one working tree.

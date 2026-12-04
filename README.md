@@ -119,7 +119,7 @@ codewright currently provides two entry points:
 claude --agent codewright:arch
 
 # Codebase refactoring
-claude --agent codewright:refactor-lead
+claude --agent codewright:refactor
 ```
 
 ### Architect
@@ -141,7 +141,7 @@ Each group is handled by a small team of specialized agents, orchestrated by an 
 Each step starts with a plan, then each of its groups follows a controlled sequence:
 
 1. **Plan:** Once per step, the architect delegates the step to a coding agent, which breaks it into groups and drafts their implementation plan. The architect reviews and approves it.
-2. **Refactor:** The refactoring agent reads the plan and improves the relevant existing code to prepare for the implementation, without changing its behavior.
+2. **Prepare:** The groundworker reads the plan and refactors the relevant existing code so the implementation is easy to make, without changing its behavior.
 3. **Test:** The test-writer creates tests describing the expected behavior, as defined in the plan. These tests must initially fail.
 4. **Build:** A fresh coding agent implements the functionality until the tests pass.
 5. **Review:** The architect independently evaluates the result, verifies the tests, and checks compliance with the plan and project conventions.

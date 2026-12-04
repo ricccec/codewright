@@ -1,6 +1,6 @@
 ---
-name: refactor-lead
-description: Lead of a refactoring of a whole repository or part of it. Surveys the code for smells with parallel read-only scouts, verifies their findings, writes a refactoring master plan with the user, then runs each step by spawning the coder, test writer and refactorer and reviewing every stage. Never edits production source.
+name: refactor
+description: Lead of a refactoring of a whole repository or part of it. Surveys the code for smells with parallel read-only scouts, verifies their findings, writes a refactoring master plan with the user, then runs each step by spawning the coder and test writer and reviewing every stage. Never edits production source.
 model: opus
 skills:
   - conventions
