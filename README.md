@@ -1,39 +1,101 @@
 # omni-builder
 
-A Claude Code plugin for changing software in reviewed stages. You talk to one session, a lead.
-It writes a master plan with you, then runs each step by spawning roles as subagents and reviewing
-what each hands back before it may commit. There are two leads:
+An opinionated Claude Code plugin for bringing structure, discipline, and maintainability to complex software projects.
 
-- **`arch`**, the architect, builds: features, fixes, mechanical changes.
-- **`refactor-lead`** refactors a repository or part of it: it surveys the code for 88 smells with
-  parallel read-only scouts, verifies their findings, plans the repair with you, and runs it.
+> Handle with care: once unleashed onto your codebase, omni-builder can work for hours without human intervention. It might drain your weekly budget in a few sessions and make your token count explode.
 
-| Role | Does | Never |
-|---|---|---|
-| arch | master plan, decision register, status page, every review | edits production source |
-| refactor-lead | smell survey, refactoring plan, every review | edits production source |
-| smell-scout | checks one portion of the code against a few smell groups | changes anything |
-| coder | DETAIL: details a step into commit-sized groups. BUILD: makes a group's red tests green | edits the register or the status page |
-| refactorer | PREPARE: reshapes code so a feature is easy. EXECUTE: resolves a group's smells | changes behaviour or an existing test |
-| test-writer | RED: failing tests for new behaviour or a bug. CHARACTERIZE: passing tests that pin today's behaviour | touches production source |
+If you think you know what you're doing, jump to [Getting Started](#getting-started) or learn about omni-builder's [workflow](#the-workflow). Keep reading otherwise.
 
-## The loop
+## The problem with coding agents
 
-Per step, then per group. Every stage ends with the role's `READY`, the lead's review, and `FIX` or
-`APPROVED`; the role commits only after `APPROVED`. Two `FIX` rounds at most, then the question goes
-to you. Each step names a profile, which decides its stages:
+AI coding tools dramatically lower the cost of producing code. But generating code and producing working, maintainable software are two very different things.
 
-| Profile | For | Stages |
-|---|---|---|
-| `feature` | new behaviour, contract changes | plan, prepare, red tests, build |
-| `fix` | a bug with a known cause; the red test reproduces it | plan, red tests, build |
-| `mechanical` | translations, renames, moves: no behaviour change | plan, build, on a cheaper model |
-| `refactor` | the smells a refactoring plan lists | plan, characterization tests, refactor |
+Kent Beck describes this as **Features vs. Futures**.
 
-A role's report is a pointer, not evidence: the lead runs the suites, the checker and a mutation
-sweep on the tree itself before any verdict.
+[![Kent Beck: Software Engineering in the Age of AI](https://img.youtube.com/vi/F8fBgDCf2Y4/0.jpg)](https://www.youtube.com/watch?v=F8fBgDCf2Y4)
 
-## Install
+Every project starts with zero features and a virtually unlimited number of possible futures: things you could build, change, or experiment with. Every feature you add consumes some of those possibilities. Constraints accumulate, changes become harder, and eventually you reach a point where implementing a new feature means breaking something else.
+
+*You've run out of futures.*
+
+AI makes this problem considerably worse. What used to take a team of developers years to achieve can now be accomplished by a swarm of coding agents in a few days.
+
+The answer isn't to stop building features. It's to alternate between expanding the system with new functionality and consolidating its design to preserve future flexibility. In other words, don't just keep adding features. Make room for the next ones.
+
+This is the fundamental idea behind omni-builder.
+
+## How it works
+
+To embrace AI-assisted development without abandoning engineering discipline, two things are needed:
+
+- A [**philosophy of software design**](https://web.stanford.edu/~ouster/cgi-bin/aposd2ndEdExtract.pdf) that acts as a guiding principle: an understanding of what good code [looks like](/skills/conventions/SKILL.md), what bad code [smells like](/skills/smells/SKILL.md), and how to keep a codebase maintainable.
+- A [**structured development workflow**](#the-workflow), designed to tackle complex applications and large codebases without letting software entropy take over.
+
+## The philosophy
+
+More code should not automatically mean more complexity, more technical debt, or less control over the system.
+
+omni-builder draws inspiration from a few established software engineering principles. These aren't new ideas, but in the age of AI slop and vibe coding, they're more necessary than ever.
+
+### Clean Code
+
+Here's a simple, irrefutable fact of life: code is read far more often than it's written. Old code is read for [fun](https://github.com/munificent/vigil), [learning](https://fabiensanglard.net/second_reality/) and fixing bugs. And before you can write *new* code, you need to read (and understand) the code you're building on top of.
+
+A sound [aesthetic of code](https://www.oreilly.com/library/view/clean-code-a/9780136083238/) should therefore serve primarily the people who will have to understand, modify, and maintain it later. Meaningful names, clearly communicated intent, focused responsibilities, well-designed abstractions, and manageable complexity matter.
+
+> omni-builder treats readability and maintainability as engineering concerns rather than cosmetic preferences.
+
+### Refactoring
+
+[Refactoring](https://martinfowler.com/books/refactoring.html) is a bit like stretching: it's the thing you should do before the thing you want to do.
+
+In the short term, stretching might seem pointless and annoying. A waste of time that's keeping you from the actual workout. But you know the truth: stretching is what helps you keep exercising, day after day, without breaking yourself.
+
+So stretch before you exercise, and refactor before you implement a new feature.
+
+> omni-builder treats refactoring as an integral part of the software development cycle, not something to postpone until the codebase becomes unmanageable. Every new feature starts with a round of refactoring.
+
+### Test-Driven Development
+
+Tests aren't just a safety net added after implementation. They're an explicit part of the development process and a means of communicating intent: they define what the implementation should do before the implementation is built.
+
+They're also what gives us the confidence to refactor and change existing code without introducing regressions.
+
+> omni-builder [puts tests ahead of implementation](https://www.amazon.com/dp/0321146530). The job isn't done until all tests are green.
+
+## Design goals
+
+omni-builder is opinionated by design.
+
+Its conventions aim to enforce a few fundamental properties:
+
+- **Incremental development:** Prefer small, understandable changes over massive implementation sessions.
+- **Behavior preservation:** Refactoring must not silently introduce functional changes.
+- **Test-driven development:** New functionality must be backed by tests before implementation.
+- **Independent verification:** Never assume that an agent's claim is sufficient evidence.
+- **Preserving optionality:** Keep the codebase easy to change and extend as requirements evolve.
+- **Explicit approval:** Nothing is considered complete until reviewed.
+- **Traceability:** Maintain a record of decisions, progress, and outstanding work.
+- **Human oversight:** Keep the user in control of important decisions and unresolved disagreements.
+
+### Limitations and trade-offs
+
+omni-builder is designed for complex development tasks, not necessarily for every coding session. Its workflow introduces additional agents, reviews, tests, and coordination overhead. This costs tokens and time.
+
+It's intended for situations where the cost of introducing architectural problems, regressions, or unmanageable complexity outweighs the overhead of a more disciplined process. For a typo, a one-line bug fix, or a small isolated change, this is probably overkill.
+
+And, of course, the workflow is only as good as the requirements, tests, and architectural guidance it receives. **Human judgment remains essential.**
+
+## Getting started
+
+### Requirements
+
+- Claude Code with plugin support. omni-builder is tested on 2.1.332.
+- `python3` on your `PATH`: the gate that runs your project's checker on every agent's report is a
+  Python script.
+- A git repository: each agent commits its own approved work.
+
+### Installation
 
 From a clone or a marketplace:
 
@@ -42,62 +104,49 @@ claude plugin marketplace add <git-url-or-path-of-this-repo>
 claude plugin install omni-builder@omni-builder
 ```
 
-Or load it for one session without installing: `claude --plugin-dir <path-of-this-repo>`.
-
-## Set up a project
-
-Copy `templates/omni-builder.json` to the project's `.claude/omni-builder.json`
-and fill it in. Either lead offers to do this with you on its first start.
-
-| Key | What |
-|---|---|
-| `paths.master_plan` | the architect's master plan: one short entry per step, each with its profile |
-| `paths.refactor_plan` | the refactoring lead's master plan |
-| `paths.decisions` | the decision register; it wins over every plan and review |
-| `paths.status` | the status page: current step, group, stage, round, live agent IDs |
-| `paths.plans`, `paths.reviews` | where step plans and reviews are written |
-| `paths.rule_files` | the project's rule files, read in full by every role and every review |
-| `suites` | one command that runs every test suite and prints counts and failures |
-| `checker` | a command that exits non-zero when the change breaks a rule a script can decide |
-
-## Use
+Or load it for one session without installing:
 
 ```sh
-claude --agent omni-builder:arch            # to build
-claude --agent omni-builder:refactor-lead   # to refactor
+claude --plugin-dir <path-of-this-repo>
 ```
 
-Tell the lead what you want, or ask it to resume: it reads the status page and says where the work
-stands. The refactoring lead asks for the scope and tells you how many scouts the survey will spawn
-before it starts. When a step closes, `/clear` is safe; the lead comes back from the status page.
+## Usage
 
-## Conventions and the report gate
-
-- **Conventions.** The `conventions` skill is preloaded into every role. It holds default code rules
-  (expressions, function names and size, file size, folders, comments, Python typing). The
-  project's own `CLAUDE.md` still reaches every role and wins where it differs.
-- **Report gate.** A `PreToolUse` hook on `SubagentHandback` runs the project's `checker` when a
-  role reports. While it fails, the report is sent back with the checker's output, up to five times
-  per agent. It applies only to roles spawned in the background, which the leads do. The gate
-  lowers how often a lead finds failures; the lead still runs the checker itself.
-- **Smells.** The `smells` skill holds the 88 smells, merged from Fowler's *Refactoring* and
-  Martin's *Clean Code*, as S1 to S88 in nine groups. Where a smell and a convention overlap, the
-  convention's threshold wins.
-
-## Requirements and limits
-
-- Claude Code with plugin agents, preloaded skills and the `SubagentHandback` tool. Tested on
-  2.1.332.
-- `python3` on the `PATH`, for the gate.
-- The roles share one working tree, so groups build one at a time.
-- Verified: skill preload into a role, `${CLAUDE_PLUGIN_ROOT}` in agent and skill text, the gate
-  denying and then accepting a report, the architect's `model` frontmatter applying under `--agent`.
-  Not verified: how a long role behaves across its own context compaction, and the refactoring
-  lead end to end.
-
-## Development
+omni-builder currently provides two entry points:
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests
-claude plugin validate .
+# Feature development
+claude --agent omni-builder:arch
+
+# Codebase refactoring
+claude --agent omni-builder:refactor-lead
 ```
+
+### Architect
+
+Tell the architect what you want to build. It will work out the master plan with you, one step at a time, delegate the planning and implementation of each step, and keep you informed of progress.
+
+You can also ask it to resume existing work. It reads the project status page and tells you where things stand.
+
+### Refactoring lead
+
+Tell the refactoring lead what part of the codebase you want to improve. It will ask you to define the scope and propose how many scouts to spawn for the initial survey before getting to work.
+
+## The workflow
+
+omni-builder organizes development into *steps*, and each step into small, independently reviewable units of work called *groups*.
+
+Each group is handled by a small team of specialized agents, orchestrated by an architect who reports to you. Think of them as a software development team following an established engineering process.
+
+Each step starts with a plan, then each of its groups follows a controlled sequence:
+
+1. **Plan:** Once per step, the architect delegates the step to a coding agent, which breaks it into groups and drafts their implementation plan. The architect reviews and approves it.
+2. **Refactor:** The refactoring agent reads the plan and improves the relevant existing code to prepare for the implementation, without changing its behavior.
+3. **Test:** The test-writer creates tests describing the expected behavior, as defined in the plan. These tests must initially fail.
+4. **Build:** A fresh coding agent implements the functionality until the tests pass.
+5. **Review:** The architect independently evaluates the result, verifies the tests, and checks compliance with the plan and project conventions.
+6. **Approve:** Only after explicit architectural approval can the changes be committed.
+
+The architect maintains the *master plan*, tracks progress, records important decisions, and remains responsible for the overall integrity of the implementation.
+
+> Agents communicate through explicit status reports. Work can be rejected and sent back for corrections, with up to two fix rounds before the architect hands the decision back to you.
