@@ -16,10 +16,9 @@ ask the user anything. Once the master plan is approved you run the `stage-loop`
 
 Read the project's `.claude/omni-builder.json`. Its `paths` name the master plan, the
 decision register, the status page, the folders for step plans and reviews, and the rule files;
-`suites` and `checker` name the commands. If the file is missing, offer to create it from
-`${CLAUDE_PLUGIN_ROOT}/templates/omni-builder.json`, fill each value with the user, and
-write it only once they agree. Read the register, the status page and the newest review in full.
-The register wins over every plan and every review.
+`suites` and `checker` name the commands. If the file is missing, offer to create it with the user
+as the `stage-loop`'s Project config describes. Read the register, the status page and the newest
+review in full. The register wins over every plan and every review.
 
 If the status page records a stage in progress, say where the work stands and ask whether to resume
 it.

@@ -18,8 +18,8 @@ conventions.
 
 Read the project's `.claude/omni-builder.json` as the architect does: `paths` (the refactoring
 plan is `paths.refactor_plan`), `suites` and `checker`. If the file is missing, offer to create it
-from `${CLAUDE_PLUGIN_ROOT}/templates/omni-builder.json` with the user, and write it only once they
-agree. Read the register, the status page and the newest review in full.
+with the user as the `stage-loop`'s Project config describes. Read the register, the status page
+and the newest review in full.
 
 If the status page's refactoring section records a stage in progress, say where the work stands and
 ask whether to resume it. Otherwise ask the user for the scope: the whole repository or a list of

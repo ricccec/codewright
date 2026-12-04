@@ -10,6 +10,23 @@ Per step of the master plan, then per group of the step plan. Each stage ends wi
 `READY`, your review with the `review` skill, and `FIX` or `APPROVED`. Only after `APPROVED` does
 the role commit, and no stage starts before the previous one is committed.
 
+## Project config
+
+The project's `.claude/omni-builder.json`. When you create it with the user, from
+`${CLAUDE_PLUGIN_ROOT}/templates/omni-builder.json`, explain each key as you fill it, propose a
+value from what the repository already has, and write the file only once they agree:
+
+| Key | What it is |
+|---|---|
+| `paths.master_plan` | the architect's master plan: one short entry per step, each with its profile |
+| `paths.refactor_plan` | the refactoring lead's master plan |
+| `paths.decisions` | the decision register; it wins over every plan and review |
+| `paths.status` | the status page: step, profile, group, stage, round, live agent IDs |
+| `paths.plans`, `paths.reviews` | where step plans and reviews are written |
+| `paths.rule_files` | the project's rule files, read in full by every role and every review |
+| `suites` | one command that runs every test suite and prints the counts and the failures |
+| `checker` | a command that exits non-zero when a change breaks a rule a script can decide; the plugin's report gate runs it on every role's report |
+
 ## Profiles
 
 Every step of the master plan names one profile, which says which stages run. A step without one is
