@@ -11,5 +11,5 @@
     ]
   },
   "suites": "PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider",
-  "checker": "PYTHONDONTWRITEBYTECODE=1 python -m scripts.review --working-tree"
+  "checker": "codewright-check --range HEAD..HEAD --working-tree"
 }

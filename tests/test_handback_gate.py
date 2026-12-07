@@ -84,3 +84,12 @@ def test_the_denial_limit_counts_each_agent_separately(project_dir: Path, state_
     for _ in range(5):
         _run_gate(project_dir, state_dir, CODER, agent_id="agent-1")
     assert _run_gate(project_dir, state_dir, CODER, agent_id="agent-2") != ""
+
+
+def test_the_checker_can_name_a_command_from_the_plugin_bin_folder(project_dir: Path, state_dir: Path) -> None:
+    subprocess.run(["git", "init", "-q"], cwd=project_dir, check=True)
+    (project_dir / "scratch.py").write_text("x = 1\n")
+    _write_checker_config(project_dir, "codewright-check --range HEAD..HEAD --working-tree")
+    subprocess.run(["git", "commit", "-q", "--allow-empty", "-m", "feat(x): start"], cwd=project_dir, check=True)
+    decision: dict[str, dict[str, str]] = json.loads(_run_gate(project_dir, state_dir, CODER))
+    assert "scratch.py" in decision["hookSpecificOutput"]["permissionDecisionReason"]

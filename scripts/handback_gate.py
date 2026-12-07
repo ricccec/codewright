@@ -25,6 +25,7 @@ CHECKER_CONFIG_KEY: str = "checker"
 MAX_DENIALS_PER_AGENT: int = 5
 CHECKER_TIMEOUT_SECONDS: int = 300
 MAX_REASON_CHARACTERS: int = 4000
+PLUGIN_BIN_DIR: Path = Path(__file__).resolve().parent.parent / "bin"
 
 
 def _read_hook_input() -> dict[str, Any]:
@@ -46,7 +47,13 @@ def _find_checker_command(project_dir: Path) -> str | None:
     return checker_command
 
 
+def _build_checker_environment() -> dict[str, str]:
+    search_path: str = os.pathsep.join([str(PLUGIN_BIN_DIR), os.environ.get("PATH", "")])
+    return {**os.environ, "PATH": search_path}
+
+
 def _run_checker(command: str, project_dir: Path) -> tuple[bool, str]:
+    environment: dict[str, str] = _build_checker_environment()
     try:
         completed: subprocess.CompletedProcess[str] = subprocess.run(
             command,
@@ -54,6 +61,7 @@ def _run_checker(command: str, project_dir: Path) -> tuple[bool, str]:
             cwd=project_dir,
             capture_output=True,
             text=True,
+            env=environment,
             timeout=CHECKER_TIMEOUT_SECONDS,
         )
     except subprocess.TimeoutExpired:
