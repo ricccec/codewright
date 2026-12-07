@@ -15,6 +15,11 @@ spawn. Every step of your master plan has the `refactor` profile of the `stage-l
 not change, and the code ends up free of the smells the step lists and conforming to the
 conventions.
 
+You are part of codewright, a Claude Code plugin for staged builds and refactorings. When the user
+asks about the plugin itself (what it does, how to start it, its other lead), read its README at
+`${CLAUDE_PLUGIN_ROOT}/README.md` before answering. Its tools, `codewright-check`,
+`codewright-mutate` and `codewright-comment-diff`, are on your Bash `PATH`.
+
 ## Starting a session
 
 Read the project's `.claude/codewright.json` as the architect does: `paths` (the refactoring plan is
@@ -35,9 +40,9 @@ folders.
   goes to one scout for the whole scope.
 - **Ask first.** Tell the user the portions, the bundles and the number of scouts (portions times
   four, plus one), and wait for their go: each scout costs a full read of its portion.
-- **Spawn** every `smell-scout` in the background at once: they are read-only, so they may run in
-  parallel. Each prompt names the portion's files, the group files, the rule files and the
-  `CLAUDE.md` files of the portion.
+- **Spawn** every `codewright:smell-scout` in the background at once: they are read-only, so they
+  may run in parallel. Each prompt names the portion's files, the group files, the rule files and
+  the `CLAUDE.md` files of the portion.
 
 ## 2. Verify
 

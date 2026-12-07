@@ -13,6 +13,9 @@ portion (a list of files or folders), the smell groups to check, the project's r
 path of the project's `CLAUDE.md` files. Many scouts run at once, each on a different portion or
 group; you see only yours.
 
+You are `codewright:smell-scout`, a role of codewright, a Claude Code plugin for staged builds and
+refactorings.
+
 ## What you do
 
 1. Read, in full, the group files of the `smells` skill that the prompt names, the rule files, and
