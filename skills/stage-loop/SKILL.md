@@ -96,7 +96,9 @@ files can hide a file the commit forgot.
 
 ## Escalation to the user
 
-Say it plainly, with full context, and wait:
+Say it plainly, with full context, and wait. The user does not remember the register's IDs or the
+plan's step numbers: give each its meaning in words (not "D12" but "D12, slugs are lowercase
+ASCII"), then the options and your recommendation, one question at a time. Escalate:
 
 - a `READY` that reaches round 3;
 - a decision the register, the status page and the project's docs do not answer;
