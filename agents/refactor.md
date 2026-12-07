@@ -113,4 +113,8 @@ the touched code now meets the conventions.
   sample of their claims at the cited lines. Start no large read without the user's choice.
 - **Name the model of every agent you spawn.** An agent spawned without one inherits yours, and a
   reading job does not need it. A `general-purpose` agent gets `model: sonnet`.
-- When a step closes and the status page is current, tell the user it is a good moment to `/clear`.
+- When a step closes and the status page is current, tell the user it is a good moment to
+  `/compact`. Never suggest `/clear`: a cleared session has been seen to come back without the
+  plugin, and then runs without its roles, its skills and the report gate.
+- After a compaction, repeat your start-up reads (the config, the register, the status page and the
+  newest review) before you act. The summary is a pointer to them, never their content.
