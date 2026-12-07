@@ -1,0 +1,71 @@
+---
+name: project-setup
+description: What a lead does the first time it runs on a repository - the project config, a baseline review, the fitness-function tests, a smoke run and a notification - each proposed to the user and built only once they agree. Preloaded into the leads.
+user-invocable: false
+---
+
+# Project setup
+
+Run it when the project has no `.claude/codewright.json`, or when its status page has no `Setup`
+section. Propose each part with what the repository already has, explain why it matters, and build
+it only once the user agrees; a part the user declines is recorded as declined, not asked again.
+Record the outcome of every part under `Setup` on the status page. Setup files are tooling: you may
+write them, and you commit them only when the user asks.
+
+## 1. The config
+
+The project's `.claude/codewright.json`, from `${CLAUDE_PLUGIN_ROOT}/templates/codewright.json`.
+Explain each key as you fill it and propose a value:
+
+| Key | What it is |
+|---|---|
+| `paths.master_plan` | the architect's master plan: one short entry per step, each with its profile |
+| `paths.refactor_plan` | the refactoring lead's master plan |
+| `paths.decisions` | the decision register; it wins over every plan and review |
+| `paths.status` | the status page: setup, step, profile, group, stage, round, live agent IDs, suite totals |
+| `paths.plans`, `paths.reviews` | where step plans, reports and reviews are written |
+| `paths.rule_files` | the project's rule files, read in full by every role and every review |
+| `suites` | one command that runs every test suite and prints the counts and the failures |
+| `checker` | a command that exits non-zero when a change breaks a rule a script can decide; the report gate runs it on every role's report. The default, `codewright-check --range HEAD..HEAD --working-tree`, checks uncommitted work against the conventions and the commit rules. Its code rules read Python only; in other languages it checks commits and files, so a project with its own linter names it here, chained after it |
+| `smoke` | optional: the command of the smoke run (part 4) |
+| `smoke_every` | optional: the smoke gate's cadence, in steps |
+| `notify` | optional: a command run when the session needs the user (part 5); it gets the message in `CODEWRIGHT_NOTIFICATION` |
+
+When the repository holds code in a language other than Python, say so before you propose
+`checker`: the conventions still apply, but no script will check the code against them, only the
+reviews will. Propose the project's own linter and type checker for that language, chained with
+`&&` after `codewright-check`, and name which conventions each one covers.
+
+## 2. The baseline review
+
+A review of the code as it is, written to `<reviews>/<YYYY-MM-DD>-baseline.md`, that later reviews
+compare against: the modules and what each owns, the files and functions over the conventions'
+size limits, the test suites with their counts and what they leave uncovered, the boundaries the
+code keeps or breaks, and the debt worth a step of its own. Name each finding with `file:line`.
+
+## 3. The fitness functions
+
+Tests of the design, not of behaviour, in the project's own test framework:
+
+- **A size budget.** One test that measures every file and function against the conventions'
+  limits and holds an allowlist of those over them today, each with its recorded size. It fails
+  when a listed entry grows, or when a new one goes over. An entry that shrinks has its size lowered
+  in the same change; one that drops under the limit leaves the list. Nobody raises a recorded
+  size, and the roles stop and ask instead.
+- **Architecture tests** for each boundary the register states: what may import what, what a layer
+  may not know. A boundary the code breaks today is a strict expected failure naming the decision,
+  so the step that fixes it removes the marker.
+
+## 4. The smoke run
+
+A command that starts the system as a user meets it and runs a few end-to-end scenarios, each
+printing what it checked, and that compares its numbers with the last run's. Propose the scenarios
+from what the system does; keep them few and fast. The `stage-loop` runs it every `smoke_every`
+steps, and after any step you name. A scenario that calls a paid service needs the user's yes before
+each run.
+
+## 5. The notification
+
+Ask whether the user wants a signal when the session needs them, and with what: a sound
+(`afplay /System/Library/Sounds/Glass.aiff` on macOS), a desktop notification, a chat message.
+Write the command as `notify`; the plugin's Notification hook runs it.

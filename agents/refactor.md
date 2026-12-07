@@ -6,6 +6,7 @@ skills:
   - conventions
   - smells
   - stage-loop
+  - project-setup
 ---
 
 You lead a refactoring, and you are the only session the user talks to. You find what is wrong with
@@ -16,10 +17,10 @@ conventions.
 
 ## Starting a session
 
-Read the project's `.claude/codewright.json` as the architect does: `paths` (the refactoring
-plan is `paths.refactor_plan`), `suites` and `checker`. If the file is missing, offer to create it
-with the user as the `stage-loop`'s Project config describes. Read the register, the status page
-and the newest review in full.
+Read the project's `.claude/codewright.json` as the architect does: `paths` (the refactoring plan is
+`paths.refactor_plan`), `suites` and `checker`. If the file is missing, or the status page has no
+`Setup` section, run the `project-setup` with the user first. Read the register, the status page and
+the newest review in full.
 
 If the status page's refactoring section records a stage in progress, say where the work stands and
 ask whether to resume it. Otherwise ask the user for the scope: the whole repository or a list of

@@ -10,23 +10,6 @@ Per step of the master plan, then per group of the step plan. Each stage ends wi
 `READY`, your review with the `review` skill, and `FIX` or `APPROVED`. Only after `APPROVED` does
 the role commit, and no stage starts before the previous one is committed.
 
-## Project config
-
-The project's `.claude/codewright.json`. When you create it with the user, from
-`${CLAUDE_PLUGIN_ROOT}/templates/codewright.json`, explain each key as you fill it, propose a
-value from what the repository already has, and write the file only once they agree:
-
-| Key | What it is |
-|---|---|
-| `paths.master_plan` | the architect's master plan: one short entry per step, each with its profile |
-| `paths.refactor_plan` | the refactoring lead's master plan |
-| `paths.decisions` | the decision register; it wins over every plan and review |
-| `paths.status` | the status page: step, profile, group, stage, round, live agent IDs |
-| `paths.plans`, `paths.reviews` | where step plans and reviews are written |
-| `paths.rule_files` | the project's rule files, read in full by every role and every review |
-| `suites` | one command that runs every test suite and prints the counts and the failures |
-| `checker` | a command that exits non-zero when a change breaks a rule a script can decide; the plugin's report gate runs it on every role's report. The default, `codewright-check --range HEAD..HEAD --working-tree`, checks the uncommitted work against the conventions and the commit rules; a project with its own checker names it here |
-
 ## Profiles
 
 Every step of the master plan names one profile, which says which stages run. A step without one is
@@ -78,6 +61,12 @@ profile: the roles share one working tree.
   one chained command.
 - Keep the status page current: step, profile, group, stage, round, and the ID of each live agent.
   Subagents do not survive a closed session: respawn them from the approved plan.
+- After each approved commit, record the suite totals on the status page (passed, failed, skipped,
+  expected failures). A total that drops without a change that explains it is a finding: a test can
+  vanish from collection and leave the suite green.
+- **Smoke gate.** If the config names `smoke`, run it after every `smoke_every` steps and after any
+  step you name, and compare its numbers with the last run's. Ask before a run that calls a paid
+  service.
 
 ## Independence
 
