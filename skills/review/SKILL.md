@@ -52,6 +52,9 @@ The step's profile, in the master plan, says which stages run and what each revi
   the report's claims hold (counts, markers removed, mutants killed, "Done when"); the diff matches
   the approved plan, or the deviation is explained; the build's mutation sweep kills what the red
   tests were written to kill.
+- **Mechanical changes.** A `mechanical` change that touches only comments and docstrings of Python
+  files is proved by `codewright-comment-diff --base <rev>`, which compares the code with all prose
+  stripped; for any other mechanical change, read a sample of the diff.
 - **Ad hoc review** of a range, branch or working tree → `<YYYY-MM-DD>-<slug>.md` in the reviews
   folder. The full review, with no stage checks.
 
