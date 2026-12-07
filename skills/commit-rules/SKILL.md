@@ -6,7 +6,9 @@ user-invocable: false
 
 # Commit rules
 
-These are the defaults. The project's own `CLAUDE.md` adds to them and wins where it differs.
+These are the defaults. The project's own `CLAUDE.md` adds to them and wins where it differs,
+unless a decision in the register settles that conflict otherwise. A rule the project overrides is
+listed in the config's `checker_disable`, and the checker skips it.
 `codewright-check --message-file <file>` checks a message before you commit; it decides the shape,
 the length, the mood, the body, the trailers and the plan wording, not whether the body is good.
 

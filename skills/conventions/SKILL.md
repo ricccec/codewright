@@ -7,7 +7,8 @@ user-invocable: false
 # Code conventions
 
 These are the defaults. The project's own `CLAUDE.md` and rule files add to them and win where they
-differ. The architect reviews every diff against them, rule by rule.
+differ, unless a decision in the register settles that conflict otherwise. The architect reviews
+every diff against them, rule by rule.
 
 ## Expressions
 

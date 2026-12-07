@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: What a lead does the first time it runs on a repository - the project config, a baseline review, the fitness-function tests, a smoke run and a notification - each proposed to the user and built only once they agree. Preloaded into the leads.
+description: What a lead does the first time it runs on a repository - the project config, the conflicts between codewright's rules and the project's, a baseline review, the fitness-function tests, a smoke run and a notification - each proposed to the user and built only once they agree. Preloaded into the leads.
 user-invocable: false
 ---
 
@@ -27,23 +27,47 @@ Explain each key as you fill it and propose a value:
 | `paths.rule_files` | the project's rule files, read in full by every role and every review |
 | `suites` | one command that runs every test suite and prints the counts and the failures |
 | `checker` | a command that exits non-zero when a change breaks a rule a script can decide; the report gate runs it on every role's report. The default, `codewright-check --range HEAD..HEAD --working-tree`, checks uncommitted work against the conventions and the commit rules. Its code rules read Python only; in other languages it checks commits and files, so a project with its own linter names it here, chained after it |
-| `smoke` | optional: the command of the smoke run (part 4) |
+| `checker_disable` | optional: the IDs of the checker's rules the project overrides (part 2). Each one reports N/A with the reason, and an ID the checker does not know stops it with an error |
+| `smoke` | optional: the command of the smoke run (part 5) |
 | `smoke_every` | optional: the smoke gate's cadence, in steps |
-| `notify` | optional: a command run when the session needs the user (part 5); it gets the message in `CODEWRIGHT_NOTIFICATION` |
+| `notify` | optional: a command run when the session needs the user (part 6); it gets the message in `CODEWRIGHT_NOTIFICATION` |
 
 When the repository holds code in a language other than Python, say so before you propose
 `checker`: the conventions still apply, but no script will check the code against them, only the
 reviews will. Propose the project's own linter and type checker for that language, chained with
 `&&` after `codewright-check`, and name which conventions each one covers.
 
-## 2. The baseline review
+## 2. The rules
+
+Compare codewright's rules with the project's, and settle each conflict with the user before any
+stage runs. A conflict found later surfaces as a role following one rule while the review or the
+report gate flags it.
+
+- **Codewright's side:** the `conventions` and `commit-rules` skills, and the checker's rules,
+  which every run of `codewright-check` prints with their statements.
+- **The project's side:** every `CLAUDE.md` (the user's global one, the repository's and each
+  folder's), the rule files, the linter and formatter config, and the recent commit messages
+  (`git log -50 --format=%B`), which show the practice no file writes down.
+
+A rule only one side has is no conflict: the project's rules add to codewright's. For each conflict,
+say what each side says with its `file:line` and what a role would do differently under each, then
+offer the project's rule, codewright's, or a merged one, with your recommendation. A user rule the
+workflow already meets is named, not asked: "commit only when the user asks" is met by `APPROVED`,
+which the roles are told stands for that request.
+
+Record each resolution in the register as a decision, since the register wins over every rule
+file. When the project's rule wins over one the checker decides, add that rule's ID to
+`checker_disable`, so the gate does not deny a report for following the project. A conflict the
+user leaves open stays open on the status page, and no role is spawned until it is settled.
+
+## 3. The baseline review
 
 A review of the code as it is, written to `<reviews>/<YYYY-MM-DD>-baseline.md`, that later reviews
 compare against: the modules and what each owns, the files and functions over the conventions'
 size limits, the test suites with their counts and what they leave uncovered, the boundaries the
 code keeps or breaks, and the debt worth a step of its own. Name each finding with `file:line`.
 
-## 3. The fitness functions
+## 4. The fitness functions
 
 Tests of the design, not of behaviour, in the project's own test framework:
 
@@ -56,7 +80,7 @@ Tests of the design, not of behaviour, in the project's own test framework:
   may not know. A boundary the code breaks today is a strict expected failure naming the decision,
   so the step that fixes it removes the marker.
 
-## 4. The smoke run
+## 5. The smoke run
 
 A command that starts the system as a user meets it and runs a few end-to-end scenarios, each
 printing what it checked, and that compares its numbers with the last run's. Propose the scenarios
@@ -64,7 +88,7 @@ from what the system does; keep them few and fast. The `stage-loop` runs it ever
 steps, and after any step you name. A scenario that calls a paid service needs the user's yes before
 each run.
 
-## 5. The notification
+## 6. The notification
 
 Ask whether the user wants a signal when the session needs them, and with what: a sound
 (`afplay /System/Library/Sounds/Glass.aiff` on macOS), a desktop notification, a chat message.
