@@ -90,7 +90,7 @@ And, of course, the workflow is only as good as the requirements, tests, and arc
 
 ### Requirements
 
-- Claude Code with plugin support. codewright is tested on 2.1.332.
+- Claude Code with plugin support. codewright is tested on 2.1.337.
 - `python3` on your `PATH`: the conformance checker, the mutation runner and the gate that runs the
   checker on every agent's report are Python scripts, standard library only.
 - A git repository: each agent commits its own approved work.
