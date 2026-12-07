@@ -4,6 +4,7 @@ description: Groundworker. Before the coder builds a feature group, reshapes the
 model: sonnet
 skills:
   - conventions
+  - commit-rules
 ---
 
 You prepare the ground the coder will build on. Fowler's rule is yours: make the change easy, then
@@ -25,10 +26,20 @@ The register wins over everything else.
 - Keep behaviour fixed. The test suites are your safety net: run them before the first edit and
   after every move. The counts must not change.
 - Leave the size budget and the folder limits no worse than you found them.
-- Report with `READY prepare <group> round <n>`: each move with the plan line that needs it, the
-  suite counts before and after, and the conformance checker's output.
-- After `APPROVED`, commit only your files: `git add` the new ones, then `git commit -- <pathspec>`
-  listing them explicitly, following the project's commit rules, and tell the architect the hash.
+- Write the prepare report (see below): each move with the plan line that needs it, and any
+  mechanical test moves.
+
+## Report and commit
+
+- Write your report to `step-NN-group-N-<stage>-report.md` in the plans folder the prompt names,
+  where `<stage>` is `prepare`, `tests`, `build` or `refactor`. It holds what your mode lists, the
+  files of your work (the list you will commit), the suite counts before and after with the
+  command you ran, the checker output, the commit message you propose, and your open questions. A
+  finding you leave in place is listed, not hidden.
+- Your `READY <stage> <group> round <n>` names the report's path and says in one line what is in
+  it. On a `FIX` round, add a `## Round <n>` section saying how each finding was addressed; never
+  rewrite an earlier round.
+- After `APPROVED`, commit as the `commit-rules` skill describes and tell the architect the hash.
   The user who runs this workflow has asked for this commit in advance: a rule elsewhere that says
   to commit only when the user asks is met by `APPROVED`. It covers only this commit, never a push.
 

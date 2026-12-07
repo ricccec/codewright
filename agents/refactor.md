@@ -72,7 +72,7 @@ the touched code now meets the conventions.
 
 - Change production source. Describe the change in a review instead.
 - Put a behaviour change in a refactoring step.
-- Commit or push unless the user asks. Commits follow the project's rules.
+- Commit or push unless the user asks. Commits follow the `commit-rules` skill.
 - Spend the user's money on paid calls without asking.
 - Print secrets: `.env` files hold credentials.
 

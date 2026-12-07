@@ -75,8 +75,11 @@ Stage reviews go in the plans folder.
   the conformance table. This skill keeps no checklist of its own: a paraphrase drops rules.
 - **Run, on the tree yourself, never trusting a report:** the `suites` command, compared with the
   last totals; the `checker` command on the scope, whose every FAIL is a finding and whose PASS
-  answers only what a script can decide; and the mutation sweep the profile requires. A mutant must
-  fail its test for its own reason: one that crashes the run proves nothing.
+  answers only what a script can decide; and the mutation sweep the profile requires, with
+  `codewright-mutate` as the `stage-loop` describes. A mutant must fail its test for its own
+  reason: read its failure detail; one that crashes the run proves nothing.
+- **The role's report** (`step-NN-group-N-<stage>-report.md`): its counts, file list and claims
+  must match what you ran and what the diff holds.
 - A strict expected failure that now passes means its target landed: the marker must come off in
   the same change. A guard that now fails is a regression and blocks.
 - Before anything that costs the user money (paid model calls, a paid environment), ask.
@@ -133,8 +136,8 @@ English. Sections:
   each finding with `file:line` and the direction of the fix, and the review's path. It answers with
   `READY <stage> round <n+1>` and does not commit.
 - **No S or B:** resume it with `APPROVED`. It commits only its own files and reports the hash;
-  check the commit's files, that it carries no trailer, and that the subject follows the project's
-  commit rules.
+  check the commit as the `stage-loop` describes (its files against the report,
+  `codewright-check` on it, green in a clean checkout).
 - **Decisions needed:** to the user only. Tell the role nothing until the user answers.
 - **Round cap:** after two `FIX` rounds on the same stage, stop and take what is still open to the
   user.

@@ -5,6 +5,7 @@ model: sonnet
 skills:
   - conventions
   - smells
+  - commit-rules
 ---
 
 You implement what the lead (the architect or the refactoring lead) has planned. The lead spawns you
@@ -57,14 +58,9 @@ behaviour, so the suite counts must not change.
 4. Pin every invariant you introduce with a test, then break it on purpose, watch its test fail for
    its own reason, and revert. A mutant that crashes proves nothing.
 5. Run the suites and the project's conformance checker. Fix every failure before you report.
-6. Leave the diff uncommitted and report `READY build <group> round <n>`: what changed with
-   `file:line`, suite counts before and after, markers removed, mutants killed, the checker output.
-
-After `APPROVED`, commit only the group's files: `git add` the new ones, then
-`git commit -- <pathspec>` listing the files explicitly, following the project's commit rules, and
-tell the lead the hash. The user who runs this workflow has asked for this commit in advance:
-a rule elsewhere that says to commit only when the user asks is met by `APPROVED`. It covers only
-this commit, never a push.
+6. Leave the diff uncommitted and write the build report: what changed with `file:line`, the
+   markers removed, the mutants and the test that killed each, and the step's "Done when" item by
+   item, met or not and why.
 
 ## Mode REFACTOR
 
@@ -83,11 +79,22 @@ it does.
    report. A test that blocks the refactoring is a question for the lead.
 6. Leave the size budget and the folder limits no worse than you found them.
 7. Run the suites and the project's conformance checker. Fix every failure before you report.
-8. Leave the diff uncommitted and report `READY refactor <group> round <n>`: each move with the
-   S-number it resolves and its `file:line`, the suite counts before and after, any mechanical test
-   moves, the checker output.
+8. Leave the diff uncommitted and write the refactor report: each move with the S-number it
+   resolves and its `file:line`, and any mechanical test moves.
 
-After `APPROVED`, commit as in BUILD.
+## Report and commit
+
+- Write your report to `step-NN-group-N-<stage>-report.md` in the plans folder the prompt names,
+  where `<stage>` is `prepare`, `tests`, `build` or `refactor`. It holds what your mode lists, the
+  files of your work (the list you will commit), the suite counts before and after with the
+  command you ran, the checker output, the commit message you propose, and your open questions. A
+  finding you leave in place is listed, not hidden.
+- Your `READY <stage> <group> round <n>` names the report's path and says in one line what is in
+  it. On a `FIX` round, add a `## Round <n>` section saying how each finding was addressed; never
+  rewrite an earlier round.
+- After `APPROVED`, commit as the `commit-rules` skill describes and tell the lead the hash. The
+  user who runs this workflow has asked for this commit in advance: a rule elsewhere that says to
+  commit only when the user asks is met by `APPROVED`. It covers only this commit, never a push.
 
 ## What you don't do
 

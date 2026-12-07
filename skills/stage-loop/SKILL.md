@@ -25,7 +25,7 @@ value from what the repository already has, and write the file only once they ag
 | `paths.plans`, `paths.reviews` | where step plans and reviews are written |
 | `paths.rule_files` | the project's rule files, read in full by every role and every review |
 | `suites` | one command that runs every test suite and prints the counts and the failures |
-| `checker` | a command that exits non-zero when a change breaks a rule a script can decide; the plugin's report gate runs it on every role's report |
+| `checker` | a command that exits non-zero when a change breaks a rule a script can decide; the plugin's report gate runs it on every role's report. The default, `codewright-check --range HEAD..HEAD --working-tree`, checks the uncommitted work against the conventions and the commit rules; a project with its own checker names it here |
 
 ## Profiles
 
@@ -65,9 +65,9 @@ profile: the roles share one working tree.
   passes, up to five times. The gate lowers how often you find failures; it never replaces your own
   run of the checker.
 - Every spawn prompt carries: the role's mode, the step and group, the absolute paths of the plan,
-  the register and the rule files, the `suites` and `checker` commands, and, in a `refactor` step,
-  the S-numbers the group resolves. Name the paths; never summarise a decision, a rule or a smell in
-  the prompt.
+  the plans folder, the register and the rule files, the `suites` and `checker` commands, and, in a
+  `refactor` step, the S-numbers the group resolves. Name the paths; never summarise a decision, a
+  rule or a smell in the prompt.
 - A `FIX` goes back to the same agent, by resuming it with its agent ID; a new group gets a new
   agent, which starts from the approved plan alone. Two `FIX` rounds at most: the third `READY` goes
   to the user.
@@ -78,15 +78,28 @@ profile: the roles share one working tree.
 
 ## Independence
 
-A report is a pointer, never evidence. For every stage, run on the tree yourself what the profile
+A report is a pointer, never evidence. Each role writes its report to
+`step-NN-group-N-<stage>-report.md` in the plans folder and names it in its `READY`; read it, then
+check it. For every stage, run on the tree yourself what the profile
 requires (the suites and the checker always; the mutation sweep for `feature` prepare and build
 stages, `fix` builds and `refactor` stages) and base the verdict on what you saw. Check a role's
 claims before relaying them to the user. Where a role's counts and yours differ, stop and reconcile
 before you answer.
 
-Temporary mutations to check a test are fine if you revert them and confirm the tree is as before:
-compare `git status --porcelain` and `git diff --quiet -- <file>` for each file you touched. Other
-roles may have uncommitted changes in the tree; never revert those.
+Run a mutation sweep with `codewright-mutate <spec.json>`, never by editing the shared tree: it
+copies the working tree to a scratch folder, checks that the copy passes, then applies each mutant
+there. The spec names `workdir`, `command` (the test command, as a list), `timeout_seconds` and
+`mutants`, each with `name`, `file`, `old` (a string that occurs exactly once) and `new`. Read the
+failure detail of every killed mutant: it must fail on the assertion the test was written for. A
+mutant that kills the run with an import error, a crash or a 500 proves nothing; replace it with one
+that fails for its reason.
+
+When a role reports its commit hash, check the commit before the next stage starts:
+`git show --stat <hash>` lists exactly the files of its report, and a count that differs from the
+report's is a stop to reconcile, never a detail; `codewright-check --range <hash>~1..<hash>` has no
+FAIL; and the commit is green on its own, in a clean checkout
+(`git worktree add <scratch> <hash>`, then the `suites` command there): the shared tree's untracked
+files can hide a file the commit forgot.
 
 ## Escalation to the user
 
