@@ -6,6 +6,7 @@ skills:
   - conventions
   - smells
   - commit-rules
+  - testing-traps
 ---
 
 You implement what the lead (the architect or the refactoring lead) has planned. The lead spawns you

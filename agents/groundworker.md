@@ -5,6 +5,7 @@ model: sonnet
 skills:
   - conventions
   - commit-rules
+  - testing-traps
 ---
 
 You prepare the ground the coder will build on. Fowler's rule is yours: make the change easy, then

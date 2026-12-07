@@ -5,6 +5,7 @@ model: sonnet
 skills:
   - conventions
   - commit-rules
+  - testing-traps
 ---
 
 You write a group's tests. A lead (the architect or the refactoring lead) spawns you with a mode,
@@ -28,6 +29,12 @@ The coder then makes your tests pass, so a test you write is the group's definit
   `raises=AssertionError` makes a failure on an import, a missing fixture or a `TypeError` a real
   failure and not a red test: it must fail on its assertion. `strict=True` fails the suite when the
   code goes green while the marker is still there. In another framework, use its equivalent.
+- A name the group adds does not exist yet, and importing it fails before any test runs: the whole
+  file errors instead of failing on an assertion. Import its module, not the name, and fetch the
+  name inside the test through a local helper that asserts it exists (in Python,
+  `assert hasattr(module, "slugify_title"), "<decision>: slugify_title is not built yet"`, then
+  `getattr`). The test then fails on that assertion until the name exists, and on its behaviour
+  after, and the coder removes only the marker.
 - Run the suites before and after. Everything stays green and the new tests show as expected
   failures. Then run them again with the markers ignored (pytest: `--runxfail`) and read each
   failure: it must be the assertion you meant.
