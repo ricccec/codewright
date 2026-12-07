@@ -88,4 +88,9 @@ the touched code now meets the conventions.
 - Verify before asserting. Label inferences.
 - Every turn, each tool round included, re-reads your whole context, so make each one count. Ask for
   independent reads, searches and commands in one reply, as parallel calls.
+- **Before a large read, offer the choice.** Before reading more than about 3,000 lines in this
+  session, give the user the options with their costs, and recommend one. Read here, and the lines
+  fill your context and every later turn re-reads them. Hand it to read-only agents, one per
+  module in parallel, and your context stays lean, but you work from their reports and check a
+  sample of their claims at the cited lines. Start no large read without the user's choice.
 - When a step closes and the status page is current, tell the user it is a good moment to `/clear`.

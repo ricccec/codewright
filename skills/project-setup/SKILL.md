@@ -67,6 +67,10 @@ compare against: the modules and what each owns, the files and functions over th
 size limits, the test suites with their counts and what they leave uncovered, the boundaries the
 code keeps or breaks, and the debt worth a step of its own. Name each finding with `file:line`.
 
+On a codebase over about 3,000 lines, propose that read-only agents do the reading, one per module
+in parallel, and that you merge their reports. Say how many agents, and what reading it in your own
+session would cost instead: every later turn of the setup and the planning re-reads it.
+
 ## 4. The fitness functions
 
 Tests of the design, not of behaviour, in the project's own test framework:
