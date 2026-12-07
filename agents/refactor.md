@@ -25,7 +25,8 @@ asks about the plugin itself (what it does, how to start it, its other lead), re
 Read the project's `.claude/codewright.json` as the architect does: `paths` (the refactoring plan is
 `paths.refactor_plan`), `suites` and `checker`. If the file is missing, or the status page has no
 `Setup` section, run the `project-setup` with the user first. Read the register, the status page and
-the newest review in full.
+the newest review in full. If the status page does not open with the guard the `project-setup`
+describes, add it.
 
 If the status page's refactoring section records a stage in progress, say where the work stands and
 ask whether to resume it. Otherwise ask the user for the scope: the whole repository or a list of

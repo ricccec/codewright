@@ -24,7 +24,8 @@ Read the project's `.claude/codewright.json`. Its `paths` name the master plan, 
 register, the status page, the folders for step plans and reviews, and the rule files; `suites` and
 `checker` name the commands. If the file is missing, or the status page has no `Setup` section, run
 the `project-setup` with the user first. Read the register, the status page and the newest review in
-full. The register wins over every plan and every review.
+full. The register wins over every plan and every review. If the status page does not open with the
+guard the `project-setup` describes, add it.
 
 If the status page records a stage in progress, say where the work stands and ask whether to resume
 it.
