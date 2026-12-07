@@ -1,0 +1,54 @@
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+from codewright_tools.review.catalog import run_message_review, run_review
+from codewright_tools.review.commits import strip_git_comment_lines
+from codewright_tools.review.findings import RuleResult
+from codewright_tools.review.git_access import UTF8
+from codewright_tools.review.report import compute_exit_code, keep_findings, render_table
+
+DEFAULT_RANGE = "HEAD~1..HEAD"
+USAGE_ERROR_EXIT_CODE = 2
+
+
+def parse_arguments(argv: list[str] | None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        prog="codewright-check",
+        description="Check the machine-checkable rules of the codewright conventions and commit rules against a commit range.",
+    )
+    parser.add_argument("--range", dest="range_spec", default=DEFAULT_RANGE, help="A..B, default HEAD~1..HEAD")
+    parser.add_argument("--working-tree", action="store_true", help="also check uncommitted and untracked changes")
+    parser.add_argument(
+        "--message-file",
+        help="check only the commit rules on a message not yet committed (the commit-msg hook), printing findings only",
+    )
+    return parser.parse_args(argv)
+
+
+def run_requested_review(arguments: argparse.Namespace) -> list[RuleResult]:
+    if arguments.message_file:
+        message: str = Path(arguments.message_file).read_text(encoding=UTF8)
+        return run_message_review(strip_git_comment_lines(message))
+    return run_review(arguments.range_spec, arguments.working_tree, Path.cwd())
+
+
+def main(argv: list[str] | None = None) -> int:
+    arguments: argparse.Namespace = parse_arguments(argv)
+    try:
+        results: list[RuleResult] = run_requested_review(arguments)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return USAGE_ERROR_EXIT_CODE
+    except subprocess.CalledProcessError as error:
+        print(error.stderr, file=sys.stderr)
+        return USAGE_ERROR_EXIT_CODE
+    shown: list[RuleResult] = keep_findings(results) if arguments.message_file else results
+    if shown:
+        print(render_table(shown))
+    return compute_exit_code(results)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
