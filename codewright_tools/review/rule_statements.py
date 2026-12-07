@@ -19,7 +19,7 @@ RULE_STATEMENTS: dict[str, str] = {
     "A7c": "a binding of a call to the project's code is annotated with its type",
     "A8a": "no secret or credential file added",
     "A8b": "no new file in the repository root",
-    "A8c": "no new documentation file outside docs/",
+    "A8c": "no new documentation file outside docs/ and the config's paths",
     "A9": "a file holds one or two responsibilities, around 150 lines",
     "A9b": "no test function over 50 lines",
 }

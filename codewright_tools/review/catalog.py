@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from codewright_tools.review.added_comments import AddedComment, collect_added_comments
 from codewright_tools.review.annotation_rule import check_no_unannotated_call_bindings
@@ -26,6 +26,7 @@ from codewright_tools.review.function_length_rule import check_no_oversized_test
 from codewright_tools.review.function_name_rule import check_no_misnamed_functions
 from codewright_tools.review.git_access import split_range
 from codewright_tools.review.inline_exception_rule import check_no_inline_exceptions
+from codewright_tools.review.project_config import list_artifact_paths, read_project_config
 from codewright_tools.review.python_rules import check_no_added_print, check_no_bare_verb_functions, check_no_new_unused_imports
 from codewright_tools.review.review_input import ReviewInput
 
@@ -70,7 +71,9 @@ def build_review_input(range_spec: str, include_working_tree: bool, repo: Path) 
     if include_working_tree:
         changed_files += collect_working_tree_files(repo)
     added_comments: list[AddedComment] = collect_added_comments(changed_files)
-    return ReviewInput(commits, changed_files, added_comments)
+    config: dict[str, object] = read_project_config(repo)
+    artifact_paths: frozenset[PurePosixPath] = list_artifact_paths(config)
+    return ReviewInput(commits, changed_files, added_comments, artifact_paths)
 
 
 def run_review(range_spec: str, include_working_tree: bool, repo: Path) -> list[RuleResult]:

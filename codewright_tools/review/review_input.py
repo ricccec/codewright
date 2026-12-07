@@ -1,4 +1,5 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from pathlib import PurePosixPath
 
 from codewright_tools.review.added_comments import AddedComment
 from codewright_tools.review.changes import ChangedFile
@@ -10,3 +11,4 @@ class ReviewInput:
     commits: list[Commit]
     changed_files: list[ChangedFile]
     added_comments: list[AddedComment]
+    artifact_paths: frozenset[PurePosixPath] = field(default_factory=frozenset)

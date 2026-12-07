@@ -1,38 +1,24 @@
-import json
-import subprocess
 from dataclasses import replace
 from pathlib import Path
 
 from codewright_tools.review.findings import RuleResult, Verdict
-from codewright_tools.review.git_access import UTF8, run_git
+from codewright_tools.review.project_config import CONFIG_RELATIVE_PATH, read_project_config
 from codewright_tools.review.rule_statements import RULE_STATEMENTS
 
-CONFIG_RELATIVE_PATH: Path = Path(".claude/codewright.json")
 DISABLED_RULES_KEY = "checker_disable"
 DISABLED_EVIDENCE = f"disabled by {DISABLED_RULES_KEY} in {CONFIG_RELATIVE_PATH}"
 
 
-def find_repository_root(directory: Path) -> Path:
-    try:
-        root_listing: str = run_git(["rev-parse", "--show-toplevel"], directory)
-    except subprocess.CalledProcessError:
-        return directory
-    return Path(root_listing.strip())
-
-
-def read_disabled_entries(config_path: Path) -> list[object]:
-    config: object = json.loads(config_path.read_text(encoding=UTF8))
-    entries: object = config.get(DISABLED_RULES_KEY, []) if isinstance(config, dict) else []
+def read_disabled_entries(config: dict[str, object]) -> list[object]:
+    entries: object = config.get(DISABLED_RULES_KEY, [])
     if not isinstance(entries, list):
         raise ValueError(f"{CONFIG_RELATIVE_PATH}: {DISABLED_RULES_KEY} must be a list of rule IDs")
     return entries
 
 
 def load_disabled_rule_ids(directory: Path) -> frozenset[str]:
-    config_path: Path = find_repository_root(directory) / CONFIG_RELATIVE_PATH
-    if not config_path.is_file():
-        return frozenset()
-    entries: list[object] = read_disabled_entries(config_path)
+    config: dict[str, object] = read_project_config(directory)
+    entries: list[object] = read_disabled_entries(config)
     unknown: list[str] = sorted(str(entry) for entry in entries if entry not in RULE_STATEMENTS)
     if unknown:
         raise ValueError(f"{CONFIG_RELATIVE_PATH}: {DISABLED_RULES_KEY} names unknown rules: {', '.join(unknown)}")
