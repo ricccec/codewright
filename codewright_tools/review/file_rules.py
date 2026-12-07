@@ -5,7 +5,7 @@ from codewright_tools.review.findings import RuleResult, Verdict, summarize_rule
 from codewright_tools.review.review_input import ReviewInput
 
 SECTION = "General rules"
-SECRET_FILE_NAME = re.compile(r"(^\.env|\.env$|credential|secret|\.pem$|\.key$|id_rsa)", re.IGNORECASE)
+SECRET_FILE_NAME: re.Pattern[str] = re.compile(r"(^\.env|\.env$|credential|secret|\.pem$|\.key$|id_rsa)", re.IGNORECASE)
 TEMPLATE_SUFFIXES: tuple[str, ...] = (".example", ".sample", ".template")
 ROOT_FILES_ALLOWED: frozenset[str] = frozenset(
     {
@@ -31,6 +31,7 @@ ROOT_FILES_ALLOWED: frozenset[str] = frozenset(
 )
 DOCUMENTATION_SUFFIX = ".md"
 DOCUMENTATION_FOLDER = "docs"
+PLUGIN_COMPONENT_FOLDERS: frozenset[str] = frozenset({"agents", "commands", "output-styles", "skills"})
 SIZE_BUDGET_EVIDENCE = "judged by the reviewer, or by the project's own size-budget tests where it has them"
 
 
@@ -52,7 +53,9 @@ def is_root_file(path: str) -> bool:
 
 
 def is_documentation_outside_docs(path: str) -> bool:
-    return path.endswith(DOCUMENTATION_SUFFIX) and DOCUMENTATION_FOLDER not in path.split("/")[:-1]
+    folders: list[str] = path.split("/")[:-1]
+    is_plugin_component: bool = bool(folders) and folders[0] in PLUGIN_COMPONENT_FOLDERS
+    return path.endswith(DOCUMENTATION_SUFFIX) and DOCUMENTATION_FOLDER not in folders and not is_plugin_component
 
 
 def check_no_secret_files(review: ReviewInput) -> RuleResult:

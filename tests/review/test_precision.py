@@ -55,6 +55,19 @@ def test_the_editor_type_checker_config_is_not_a_scratch_root_file(repo: GitRepo
     assert verdict_of(repo.review_since(base_sha), "A8b") == Verdict.PASS
 
 
+def test_a_plugin_skill_or_agent_file_is_not_documentation_outside_docs(repo: GitRepo, base_sha: str) -> None:
+    repo.write("skills/release/SKILL.md", "# release\n")
+    repo.write("agents/reviewer.md", "# reviewer\n")
+    repo.commit("feat(plugin): add the release skill and the reviewer agent" + BODY)
+    assert verdict_of(repo.review_since(base_sha), "A8c") == Verdict.PASS
+
+
+def test_markdown_in_a_nested_skills_folder_is_still_documentation(repo: GitRepo, base_sha: str) -> None:
+    repo.write("service/skills/NOTES.md", "# notes\n")
+    repo.commit("docs(service): add notes" + BODY)
+    assert verdict_of(repo.review_since(base_sha), "A8c") == Verdict.WARN
+
+
 def test_pre_existing_bare_verb_function_is_not_reported(repo: GitRepo, base_sha: str) -> None:
     repo.write("service/src/p.py", "def process(item):\n    return item\n")
     repo.commit("feat(service): add a processor" + BODY)
