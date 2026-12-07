@@ -36,12 +36,11 @@ on your Bash `PATH`.
 
 ## Report and commit
 
-- Write your report to `step-NN-group-N-<stage>-report.md` in the plans folder the prompt names,
-  where `<stage>` is `prepare`, `tests`, `build` or `refactor`. It holds what your mode lists, the
-  files of your work (the list you will commit), the suite counts before and after with the
-  command you ran, the checker output, the commit message you propose, and your open questions. A
-  finding you leave in place is listed, not hidden.
-- Your `READY <stage> <group> round <n>` names the report's path and says in one line what is in
+- Write your report to `step-NN-group-N-prepare-report.md` in the plans folder the prompt names. It
+  holds the moves and test moves listed above, the files of your work (the list you will commit),
+  the suite counts before and after with the command you ran, the checker output, the commit
+  message you propose, and your open questions. A finding you leave in place is listed, not hidden.
+- Your `READY prepare <group> round <n>` names the report's path and says in one line what is in
   it. On a `FIX` round, add a `## Round <n>` section saying how each finding was addressed; never
   rewrite an earlier round.
 - After `APPROVED`, commit as the `commit-rules` skill describes and tell the architect the hash.
