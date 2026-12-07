@@ -6,7 +6,7 @@ from codewright_tools.review.git_access import list_commit_shas, read_commit_mes
 
 SHORT_SHA_LENGTH = 8
 GIT_COMMENT_PREFIX = "#"
-PARAGRAPH_BREAK = re.compile(r"\n\s*\n")
+PARAGRAPH_BREAK: re.Pattern[str] = re.compile(r"\n\s*\n")
 
 
 @dataclass(frozen=True)

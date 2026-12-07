@@ -5,7 +5,7 @@ NEW_FILE_HEADER = "+++ "
 NEW_PATH_PREFIX = "b/"
 NO_FILE = "/dev/null"
 NO_NEWLINE_MARKER = "\\"
-HUNK_HEADER = re.compile(r"^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+HUNK_HEADER: re.Pattern[str] = re.compile(r"^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 DEFAULT_HUNK_LENGTH = 1
 
 

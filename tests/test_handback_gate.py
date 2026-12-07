@@ -65,7 +65,8 @@ def test_report_is_denied_with_the_checker_output_when_the_checker_fails(
     project_dir: Path, state_dir: Path
 ) -> None:
     _write_checker_config(project_dir, "echo 'src/a.py:3 function too long'; exit 1")
-    decision: dict[str, dict[str, str]] = json.loads(_run_gate(project_dir, state_dir, CODER))
+    gate_output: str = _run_gate(project_dir, state_dir, CODER)
+    decision: dict[str, dict[str, str]] = json.loads(gate_output)
     assert decision["hookSpecificOutput"]["permissionDecision"] == "deny"
     assert "src/a.py:3 function too long" in decision["hookSpecificOutput"]["permissionDecisionReason"]
 
@@ -91,5 +92,6 @@ def test_the_checker_can_name_a_command_from_the_plugin_bin_folder(project_dir: 
     (project_dir / "scratch.py").write_text("x = 1\n")
     _write_checker_config(project_dir, "codewright-check --range HEAD..HEAD --working-tree")
     subprocess.run(["git", "commit", "-q", "--allow-empty", "-m", "feat(x): start"], cwd=project_dir, check=True)
-    decision: dict[str, dict[str, str]] = json.loads(_run_gate(project_dir, state_dir, CODER))
+    gate_output: str = _run_gate(project_dir, state_dir, CODER)
+    decision: dict[str, dict[str, str]] = json.loads(gate_output)
     assert "scratch.py" in decision["hookSpecificOutput"]["permissionDecisionReason"]

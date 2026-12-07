@@ -129,6 +129,7 @@ def test_a_failure_detail_cannot_break_the_report_table(project: Path) -> None:
     piped_test: str = "def test_pipe():\n    assert 'a|b' != 'c'\n"
     (project / "tests/test_pipe.py").write_text(piped_test, encoding="utf-8")
     breaks_pipe: Mutant = Mutant("pipe", "tests/test_pipe.py", "!= 'c'", "== 'c'")
-    report: str = render_report(run_session(project, breaks_pipe))
+    results: list[MutantResult] = run_session(project, breaks_pipe)
+    report: str = render_report(results)
     row: str = next(line for line in report.splitlines() if line.startswith("| pipe "))
     assert row.count(" | ") == 3

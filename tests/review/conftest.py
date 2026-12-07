@@ -20,7 +20,7 @@ class GitRepo:
     path: Path
 
     def run_git(self, *arguments: str) -> str:
-        completed = subprocess.run(["git", *arguments], cwd=self.path, capture_output=True, text=True, check=True)
+        completed: subprocess.CompletedProcess[str] = subprocess.run(["git", *arguments], cwd=self.path, capture_output=True, text=True, check=True)
         return completed.stdout.strip()
 
     def write(self, relative_path: str, content: str) -> None:

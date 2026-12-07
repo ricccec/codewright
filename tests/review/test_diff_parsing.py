@@ -28,12 +28,12 @@ diff --git a/fresh.py b/fresh.py
 
 
 def test_added_lines_carry_their_line_numbers_and_ignore_removed_lines() -> None:
-    added = parse_added_lines(DIFF_WITH_TRICKY_LINES)
+    added: dict[str, dict[int, str]] = parse_added_lines(DIFF_WITH_TRICKY_LINES)
     assert added["m.py"] == {2: "++ looks like a header but is added content", 3: "new two", 4: "new three", 11: "y"}
 
 
 def test_deleted_files_contribute_no_added_lines_and_new_files_do() -> None:
-    added = parse_added_lines(DIFF_WITH_TRICKY_LINES)
+    added: dict[str, dict[int, str]] = parse_added_lines(DIFF_WITH_TRICKY_LINES)
     assert "gone.py" not in added
     assert added["fresh.py"] == {1: "one"}
 

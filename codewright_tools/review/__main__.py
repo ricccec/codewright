@@ -14,7 +14,7 @@ USAGE_ERROR_EXIT_CODE = 2
 
 
 def parse_arguments(argv: list[str] | None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
+    parser: argparse.ArgumentParser = argparse.ArgumentParser(
         prog="codewright-check",
         description="Check the machine-checkable rules of the codewright conventions and commit rules against a commit range.",
     )

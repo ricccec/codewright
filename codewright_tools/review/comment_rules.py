@@ -7,10 +7,10 @@ from codewright_tools.review.python_source import is_source_path
 from codewright_tools.review.review_input import ReviewInput
 
 SECTION = "Comments"
-CONSUMER_NAMING = re.compile(
+CONSUMER_NAMING: re.Pattern[str] = re.compile(
     r"\b(used by|called by|called from|consumers?|callers?|added for|for the .{1,30} flow)\b", re.IGNORECASE
 )
-BUG_STORY = re.compile(
+BUG_STORY: re.Pattern[str] = re.compile(
     r"\b(used to be|previously|formerly|was broken|before the fix|bugs?)\b", re.IGNORECASE
 )
 BLOCK_OPENER_SUFFIX = ":"
