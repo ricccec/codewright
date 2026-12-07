@@ -33,8 +33,14 @@ def parse_mutant(raw: dict[str, str]) -> Mutant:
         raise SpecError(f"mutant {raw!r} lacks the key {missing}") from missing
 
 
+def check_workdir_is_relative(workdir: str) -> None:
+    if Path(workdir).is_absolute():
+        raise SpecError(f"workdir {workdir!r} must be relative to the repository root, such as '.'")
+
+
 def parse_spec(raw: dict) -> MutationSpec:
     try:
+        check_workdir_is_relative(raw["workdir"])
         mutants: tuple[Mutant, ...] = tuple(parse_mutant(item) for item in raw["mutants"])
         return MutationSpec(
             raw["workdir"], tuple(raw["command"]), raw.get("timeout_seconds", DEFAULT_TIMEOUT_SECONDS), mutants

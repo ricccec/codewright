@@ -133,3 +133,12 @@ def test_a_failure_detail_cannot_break_the_report_table(project: Path) -> None:
     report: str = render_report(results)
     row: str = next(line for line in report.splitlines() if line.startswith("| pipe "))
     assert row.count(" | ") == 3
+
+
+def test_an_absolute_workdir_is_refused_because_it_would_escape_the_scratch_copy(tmp_path: Path) -> None:
+    spec_path: Path = tmp_path / "spec.json"
+    raw_spec: dict[str, object] = {"workdir": str(tmp_path), "command": ["true"], "mutants": []}
+    spec_text: str = json.dumps(raw_spec)
+    spec_path.write_text(spec_text, encoding="utf-8")
+    with pytest.raises(SpecError, match="relative"):
+        load_spec(spec_path)
