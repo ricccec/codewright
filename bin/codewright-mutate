@@ -3,6 +3,7 @@ import runpy
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True
 PLUGIN_ROOT: Path = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PLUGIN_ROOT))
 runpy.run_module("codewright_tools.mutation", run_name="__main__", alter_sys=True)
