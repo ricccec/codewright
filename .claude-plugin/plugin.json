@@ -1,7 +1,7 @@
 {
   "name": "codewright",
   "version": "0.1.0",
-  "description": "An architect session drives a staged build: step plan, preparatory refactoring, red tests, build, review. The architect spawns the coder, refactorer and test writer as subagents.",
+  "description": "Two leads for disciplined work on a codebase. The architect drives a staged build: step plan, preparatory refactoring, red tests, build, review. The refactoring lead surveys the code for smells and runs behaviour-preserving refactorings. The leads spawn the coder, groundworker, test writer and smell scouts as subagents.",
   "author": {
     "name": "ricccec"
   },
