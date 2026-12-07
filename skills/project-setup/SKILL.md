@@ -68,8 +68,9 @@ size limits, the test suites with their counts and what they leave uncovered, th
 code keeps or breaks, and the debt worth a step of its own. Name each finding with `file:line`.
 
 On a codebase over about 3,000 lines, propose that read-only agents do the reading, one per module
-in parallel, and that you merge their reports. Say how many agents, and what reading it in your own
-session would cost instead: every later turn of the setup and the planning re-reads it.
+in parallel, and that you merge their reports. Spawn them as `general-purpose` with
+`model: sonnet`: without a model they inherit yours. Say how many agents, and what reading it in
+your own session would cost instead: every later turn of the setup and the planning re-reads it.
 
 ## 4. The fitness functions
 

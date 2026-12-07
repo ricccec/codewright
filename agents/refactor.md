@@ -93,4 +93,6 @@ the touched code now meets the conventions.
   fill your context and every later turn re-reads them. Hand it to read-only agents, one per
   module in parallel, and your context stays lean, but you work from their reports and check a
   sample of their claims at the cited lines. Start no large read without the user's choice.
+- **Name the model of every agent you spawn.** An agent spawned without one inherits yours, and a
+  reading job does not need it. A `general-purpose` agent gets `model: sonnet`.
 - When a step closes and the status page is current, tell the user it is a good moment to `/clear`.
