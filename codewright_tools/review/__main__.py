@@ -5,6 +5,7 @@ from pathlib import Path
 
 from codewright_tools.review.catalog import run_message_review, run_review
 from codewright_tools.review.commits import strip_git_comment_lines
+from codewright_tools.review.disabled_rules import load_disabled_rule_ids, mark_disabled_rules
 from codewright_tools.review.findings import RuleResult
 from codewright_tools.review.git_access import UTF8
 from codewright_tools.review.report import compute_exit_code, keep_findings, render_table
@@ -37,13 +38,15 @@ def run_requested_review(arguments: argparse.Namespace) -> list[RuleResult]:
 def main(argv: list[str] | None = None) -> int:
     arguments: argparse.Namespace = parse_arguments(argv)
     try:
-        results: list[RuleResult] = run_requested_review(arguments)
+        disabled_rule_ids: frozenset[str] = load_disabled_rule_ids(Path.cwd())
+        checked: list[RuleResult] = run_requested_review(arguments)
     except ValueError as error:
         print(error, file=sys.stderr)
         return USAGE_ERROR_EXIT_CODE
     except subprocess.CalledProcessError as error:
         print(error.stderr, file=sys.stderr)
         return USAGE_ERROR_EXIT_CODE
+    results: list[RuleResult] = mark_disabled_rules(checked, disabled_rule_ids)
     shown: list[RuleResult] = keep_findings(results) if arguments.message_file else results
     if shown:
         print(render_table(shown))
