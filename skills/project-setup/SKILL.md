@@ -72,6 +72,10 @@ in parallel, and that you merge their reports. Spawn them as `general-purpose` w
 `model: sonnet`: without a model they inherit yours. Say how many agents, and what reading it in
 your own session would cost instead: every later turn of the setup and the planning re-reads it.
 
+Under the refactoring lead, skip this part: its smell survey writes the baseline from the same
+reading. Record it under `Setup` as "written by the smell survey", and write the fitness functions'
+architecture tests after the survey, once the register states the boundaries.
+
 ## 4. The fitness functions
 
 Tests of the design, not of behaviour, in the project's own test framework:

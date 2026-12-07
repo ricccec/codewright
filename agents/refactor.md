@@ -33,23 +33,41 @@ folders.
 
 ## 1. Survey
 
+The survey also writes the project's baseline review, so the code is read once, by the scouts, and
+not a second time for the `project-setup`'s baseline part.
+
 - **Partition** the scope into portions of about 3,000 lines, along folder boundaries
-  (`git ls-files` and `wc -l`). Leave out generated, vendored and test files, except for group 8.
-- **Bundle** the smell groups so one scout checks related ones: {1, 7, 9} names, comments and
-  heuristics; {2, 3} functions and duplication; {4, 5} data and classes; {6} control flow. Group 8
-  goes to one scout for the whole scope.
+  (`git ls-files` and `wc -l`). Leave out generated, vendored and test files, except for group 8,
+  and files that are mostly tables or literal data: the conventions exempt them, and a scout would
+  read thousands of lines to find nothing.
+- **Bundle** the smell groups in two, so each portion is read twice and not more: bundle A,
+  {1, 6, 7, 9} names, control flow and dependencies, comments, heuristics, plus the portion's
+  baseline facts; bundle B, {2, 3, 4, 5} functions, duplication, data, classes. Group 8 goes to one
+  scout for the whole scope, which also reports the test suites for the baseline.
 - **Ask first.** Tell the user the portions, the bundles and the number of scouts (portions times
-  four, plus one), and wait for their go: each scout costs a full read of its portion.
-- **Spawn** every `codewright:smell-scout` in the background at once: they are read-only, so they
-  may run in parallel. Each prompt names the portion's files, the group files, the rule files and
-  the `CLAUDE.md` files of the portion.
+  two, plus one, plus the merger), and wait for their go: each scout costs a full read of its
+  portion.
+- **Spawn** every `codewright:smell-scout` in the background at once: they write only their report
+  files, so they may run in parallel. Each prompt names the portion's files, the bundle's group
+  files, the rule files, the `CLAUDE.md` files of the portion, and the path of the scout's report
+  file:
+  `<reviews>/<YYYY-MM-DD>-smell-survey/<portion>-<bundle>.md`. A bundle A or group 8 prompt also
+  asks for the baseline facts.
+- **Merge** once every scout has handed back: spawn one `codewright:survey-merger` in the
+  background with the survey folder, the date and the reviews folder. A scout hands back one line;
+  the reports stay on disk, and only the merger reads them all.
 
 ## 2. Verify
 
-A scout's finding is a pointer. Read every `high` finding at its location, and at least one in five
-of the others, and drop or correct what does not hold. Merge duplicates across scouts. Write the
-merged table, with a verified mark per row and the outcome of the sampling, to
-`<reviews>/<YYYY-MM-DD>-smell-survey.md`.
+A scout's finding is a pointer, and so is the merger's table. Read the merged survey and the draft
+baseline. Read every `high` finding at its location, and at least one in five of the others, and
+drop or correct what does not hold. Mark each row of `<reviews>/<YYYY-MM-DD>-smell-survey.md` as
+verified, dropped or sampled-and-held, and write the outcome of the sampling under the table. Check
+the baseline's sizes and suite counts by running them, then record it under `Setup` on the status
+page as the project's baseline review.
+
+Once the register states the boundaries the code must keep, which this survey and the master plan
+usually settle, propose the architecture tests of the `project-setup`'s fitness functions.
 
 ## 3. Master plan
 

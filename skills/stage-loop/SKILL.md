@@ -43,9 +43,10 @@ profile: the roles share one working tree.
 ## Spawning and resuming
 
 - Spawn each role by its plugin name, as the agent type: `codewright:coder`,
-  `codewright:groundworker`, `codewright:test-writer`, `codewright:smell-scout`. A project may
-  have its own agent with the same short name (a `coder`, a `test-writer`); never spawn it for a
-  stage. It does not know these modes, and the report gate does not check its report.
+  `codewright:groundworker`, `codewright:test-writer`, `codewright:smell-scout`,
+  `codewright:survey-merger`. A project may have its own agent with the same short name (a
+  `coder`, a `test-writer`); never spawn it for a stage. It does not know these modes, and the
+  report gate does not check its report.
 - Spawn every role in the background (`run_in_background: true`). The plugin's report gate applies
   only to a report delivered by a background subagent: if the project's `.claude/codewright.json`
   names a `checker` command, a role's report is sent back with the checker's findings until it
