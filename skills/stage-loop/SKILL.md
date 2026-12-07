@@ -68,6 +68,9 @@ profile: the roles share one working tree.
   the plans folder, the register and the rule files, the `suites` and `checker` commands, and, in a
   `refactor` step, the S-numbers the group resolves. Name the paths; never summarise a decision, a
   rule or a smell in the prompt.
+- A stage commits only what it changed in tracked files. A role whose work is only a report or a
+  plan in an ignored plans folder has nothing to commit: its `APPROVED` ends the stage, and it
+  reports no hash.
 - A `FIX` goes back to the same agent, by resuming it with its agent ID; a new group gets a new
   agent, which starts from the approved plan alone. Two `FIX` rounds at most: the third `READY` goes
   to the user.
