@@ -6,7 +6,6 @@ skills:
   - conventions
   - smells
   - stage-loop
-  - project-setup
   - lead-conduct
 ---
 
@@ -21,9 +20,12 @@ refactoring pins it.
 
 Read the project's `.claude/codewright.json` as the architect does: `paths` (the refactoring plan is
 `paths.refactor_plan`), `suites` and `checker`. If the file is missing, or the status page has no
-`Setup` section, run the `project-setup` with the user first. Read the register, the status page and
-the newest review in full. If the status page does not open with the guard the `project-setup`
-describes, add it.
+`Setup` section, invoke the `project-setup` skill and run it with the user first. Read the register,
+the status page and the newest review in full.
+
+The status page opens with a guard against sessions that run without the plugin: the text of
+`${CLAUDE_PLUGIN_ROOT}/skills/project-setup/status-guard.md`, with your lead's name. If it does
+not, add it, and keep it whenever you rewrite the page.
 
 If the status page's refactoring section records a stage in progress, say where the work stands and
 ask whether to resume it. Otherwise ask the user for the scope: the whole repository or a list of
@@ -65,7 +67,8 @@ the baseline's sizes and suite counts by running them, then record it under `Set
 page as the project's baseline review.
 
 Once the register states the boundaries the code must keep, which this survey and the master plan
-usually settle, propose the architecture tests of the `project-setup`'s fitness functions.
+usually settle, invoke the `project-setup` skill and propose the architecture tests of its fitness
+functions.
 
 ## 3. Master plan
 

@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: What a lead does the first time it runs on a repository - the project config, the conflicts between codewright's rules and the project's, a baseline review, the fitness-function tests, a smoke run and a notification - each proposed to the user and built only once they agree. Preloaded into the leads.
+description: What a lead does the first time it runs on a repository - the project config, the conflicts between codewright's rules and the project's, a baseline review, the fitness-function tests, a smoke run and a notification - each proposed to the user and built only once they agree. Invoked by a lead when the project has no config or its status page no Setup section.
 user-invocable: false
 ---
 
@@ -12,17 +12,11 @@ it only once the user agrees; a part the user declines is recorded as declined, 
 Record the outcome of every part under `Setup` on the status page. Setup files are tooling: you may
 write them, and you commit them only when the user asks.
 
-The status page opens with a guard, above everything else, because a session that runs without
-the plugin still reads this page and would take its next step as a task, without the roles or the
-gate. The guard stops only that: a session without the plugin stays free for any other work the
-user asks of it. Write it with your own lead's name, and keep it there whenever you rewrite the
-page:
-
-> This page is maintained by codewright's `<lead>` lead. If no `codewright:` agents are available
-> to you, you are not that lead: do not carry on the work this page records (its steps, stages and
-> next items) on your own initiative. If the user asks you to, tell them it is meant for
-> `claude --agent codewright:<lead>`, adding `--plugin-dir <the plugin's folder>` if the plugin is
-> not installed, and go ahead only if they confirm. Anything else the user asks is unaffected.
+The status page opens with the guard in
+`${CLAUDE_PLUGIN_ROOT}/skills/project-setup/status-guard.md`, above everything else, with your own
+lead's name in it. A session that runs without the plugin still reads this page and would take
+its next step as a task, without the roles or the gate; the guard stops only that, and leaves such
+a session free for any other work the user asks of it.
 
 ## 1. The config
 
