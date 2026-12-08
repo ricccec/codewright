@@ -27,7 +27,20 @@ page:
 ## 1. The config
 
 The project's `.claude/codewright.json`, from `${CLAUDE_PLUGIN_ROOT}/templates/codewright.json`.
-Explain each key as you fill it and propose a value:
+Explain each key as you fill it and propose a value.
+
+Before you propose a path, look for the artifacts of a workflow the repository already runs: a
+decision register (a `decisions.md`, headings numbered like `D12`), a status page, a master plan, a
+folder of plans or reviews. Search the docs folders and the `CLAUDE.md` files that point at them.
+An artifact that exists is the one the key names: propose its path, not a new file beside it. A
+second register would start empty and win over the one that holds the project's decisions. New
+decisions continue the existing numbering, and the `Setup` section and the guard go on the
+existing status page.
+
+For an artifact that does not exist yet, the template keeps it under `docs/codewright/`. Follow the
+repository's own documentation folder instead: if it has `doc/` and no `docs/`, propose
+`doc/codewright/`. Name what you found and what you propose for each key, and write no artifact
+until the user confirms it.
 
 | Key | What it is |
 |---|---|
