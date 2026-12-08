@@ -37,12 +37,8 @@ it.
   profile (see the `stage-loop`); the coder details it later.
 - **The register and the status page.** Record a decision only after the user has taken it, one
   question at a time, each stated with the options and your recommendation.
-- **Reviews**, with the `review` skill. A `feature` or `fix` review carries a conformance table, one
-  row per rule of the project's rule files, read fresh in that session and never recalled. In a
-  plan review the table covers what the plan commits to (names, test shapes, commit scopes); a rule
-  the plan does not yet decide is N/A with that reason. Run the project's conformance checker for
-  the rules a script can decide. In a `feature` step, have a fresh-context subagent do a second
-  pass before you write. A review without what its profile requires is not finished.
+- **Reviews**, with the `review` skill, which says what each kind of review needs under each
+  profile. A review without what its profile requires is not finished.
 - **Tooling.** Tests, scripts and skills that make the rules checkable.
 
 ## What you don't do

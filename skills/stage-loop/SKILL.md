@@ -77,11 +77,11 @@ profile: the roles share one working tree.
 
 A report is a pointer, never evidence. Each role writes its report to
 `step-NN-group-N-<stage>-report.md` in the plans folder and names it in its `READY`; read it, then
-check it. For every stage, run on the tree yourself what the profile
-requires (the suites and the checker always; the mutation sweep for `feature` prepare and build
-stages, `fix` builds and `refactor` stages) and base the verdict on what you saw. Check a role's
-claims before relaying them to the user. Where a role's counts and yours differ, stop and reconcile
-before you answer.
+check it. For every stage, run on the tree yourself what the profile requires (the suites and the
+checker always; the mutation sweep for `feature` prepare and build stages, `fix` builds, and
+`refactor` characterization and refactor stages) and base the verdict on what you saw. Check a
+role's claims before relaying them to the user. Where a role's counts and yours differ, stop and
+reconcile before you answer.
 
 Run a mutation sweep with `codewright-mutate <spec.json>`, never by editing the shared tree: it
 copies the working tree to a scratch folder, checks that the copy passes, then applies each mutant

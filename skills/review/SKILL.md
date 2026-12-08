@@ -101,9 +101,9 @@ For every finding, read the code and cite `file:line`. Label anything not verifi
 
 ## 5. Second pass, in a fresh context
 
-Required in a `feature` step. Before writing, spawn **one** `general-purpose` subagent with a clean
-context and `model: sonnet`; without a model it inherits yours. Give it only the scope and this
-brief, never your findings:
+Required in a `feature` or `refactor` step. Before writing, spawn **one** `general-purpose`
+subagent with a clean context and `model: sonnet`; without a model it inherits yours. Give it only
+the scope and this brief, never your findings:
 
 > Read in full `${CLAUDE_PLUGIN_ROOT}/skills/conventions/SKILL.md`, each file of the project's rule
 > files (list them), and the `CLAUDE.md` of each folder the scope touches. Change nothing. For the
