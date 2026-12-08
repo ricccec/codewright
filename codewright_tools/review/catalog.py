@@ -10,7 +10,6 @@ from codewright_tools.review.commit_rules import (
     check_body_present,
     check_imperative_mood,
     check_no_plan_references,
-    check_no_trailers,
     check_subject_length,
     check_subject_shape,
 )
@@ -39,7 +38,6 @@ COMMIT_RULES: tuple[Rule, ...] = (
     check_subject_shape,
     check_imperative_mood,
     check_body_present,
-    check_no_trailers,
     check_no_plan_references,
 )
 

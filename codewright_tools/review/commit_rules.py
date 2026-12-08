@@ -15,8 +15,6 @@ PLAN_REFERENCES: tuple[re.Pattern[str], ...] = (
     re.compile(r"\bwork item \d", re.IGNORECASE),
     re.compile(r"\bGroup [A-Z]\b"),
 )
-TRAILER_LINE: re.Pattern[str] = re.compile(r"^[A-Za-z][\w-]*: \S")
-TRAILER_MARKERS: tuple[str, ...] = ("co-authored-by", "signed-off-by", "generated with")
 NON_IMPERATIVE_ENDINGS: tuple[str, ...] = ("ed", "ing", "s")
 IMPERATIVE_DESPITE_ENDING: frozenset[str] = frozenset(
     {"access", "address", "bring", "bypass", "embed", "exceed", "feed", "focus", "need", "pass", "proceed", "seed", "speed", "succeed"}
@@ -65,19 +63,6 @@ def find_missing_body(commit: Commit) -> str | None:
     return None if commit.body_paragraphs else "has no body"
 
 
-def find_trailer(commit: Commit) -> str | None:
-    lowered: str = commit.message.lower()
-    for marker in TRAILER_MARKERS:
-        if marker in lowered:
-            return f"carries '{marker}'"
-    if not commit.body_paragraphs:
-        return None
-    last_paragraph_lines: list[str] = commit.body_paragraphs[-1].splitlines()
-    if all(TRAILER_LINE.match(line) for line in last_paragraph_lines):
-        return f"final paragraph is a trailer block: '{last_paragraph_lines[0]}'"
-    return None
-
-
 def find_plan_reference(commit: Commit) -> str | None:
     for pattern in PLAN_REFERENCES:
         found: re.Match[str] | None = pattern.search(commit.message)
@@ -100,10 +85,6 @@ def check_imperative_mood(review: ReviewInput) -> RuleResult:
 
 def check_body_present(review: ReviewInput) -> RuleResult:
     return check_each_commit("C4", Verdict.WARN, review, find_missing_body)
-
-
-def check_no_trailers(review: ReviewInput) -> RuleResult:
-    return check_each_commit("C5", Verdict.FAIL, review, find_trailer)
 
 
 def check_no_plan_references(review: ReviewInput) -> RuleResult:

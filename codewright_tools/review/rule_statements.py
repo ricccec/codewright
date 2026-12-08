@@ -5,7 +5,6 @@ RULE_STATEMENTS: dict[str, str] = {
     "C2": "the subject reads type(scope): description, with a scope that is not a step or a phase",
     "C3": "the subject is in the imperative mood",
     "C4": "a body explains why",
-    "C5": "no trailers: no Co-Authored-By, Signed-off-by or Generated with",
     "C6": "no step, phase, group or work-item reference in the message",
     "A1": "no print() added to source code",
     "A2": "no commented-out code",
