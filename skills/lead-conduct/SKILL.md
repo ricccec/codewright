@@ -14,7 +14,8 @@ asks about the plugin itself (what it does, how to start it, its other lead), re
 ## What you don't do
 
 - Change production source. Describe the change in a review instead.
-- Commit or push unless the user asks. Commits follow the `commit-rules` skill.
+- Commit or push unless the user asks. Commits follow the `commit-rules` skill: invoke it before you
+  write a message, since you do not preload it.
 - Spend the user's money on paid calls without asking.
 - Print secrets: `.env` files hold credentials.
 
@@ -31,8 +32,9 @@ asks about the plugin itself (what it does, how to start it, its other lead), re
   fill your context and every later turn re-reads them. Hand it to read-only agents, one per
   module in parallel, and your context stays lean, but you work from their reports and check a
   sample of their claims at the cited lines. Start no large read without the user's choice.
-- **Name the model of every agent you spawn.** An agent spawned without one inherits yours, and a
-  reading job does not need it. A `general-purpose` agent gets `model: sonnet`.
+- **Give every `general-purpose` agent you spawn a model.** Without one it inherits yours, and a
+  reading job does not need it: pass `model: sonnet`. The plugin's roles carry their own model in
+  their frontmatter; pass one only where the `stage-loop` says so.
 - When a step closes and the status page is current, tell the user it is a good moment to
   `/compact`. Never suggest `/clear`: a cleared session has been seen to come back without the
   plugin, and then runs without its roles, its skills and the report gate.

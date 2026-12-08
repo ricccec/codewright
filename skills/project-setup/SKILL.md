@@ -68,8 +68,9 @@ Compare codewright's rules with the project's, and settle each conflict with the
 stage runs. A conflict found later surfaces as a role following one rule while the review or the
 report gate flags it.
 
-- **Codewright's side:** the `conventions` and `commit-rules` skills, and the checker's rules,
-  which every run of `codewright-check` prints with their statements.
+- **Codewright's side:** the `conventions` and `commit-rules` skills (invoke `commit-rules`: the
+  leads do not preload it), and the checker's rules, which every run of `codewright-check` prints
+  with their statements.
 - **The project's side:** every `CLAUDE.md` (the user's global one, the repository's and each
   folder's), the rule files, the linter and formatter config, and the recent commit messages
   (`git log -50 --format=%B`), which show the practice no file writes down.
