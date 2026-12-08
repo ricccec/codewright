@@ -28,7 +28,8 @@ on your Bash `PATH`.
   grow, give a seam a name. Nothing else.
 - Anchor on this group's plan only. No preparation for a later group, for a feature that is not in
   the plan, or for flexibility nobody asked for. If the plan needs none, answer
-  `NOTHING TO PREPARE <group>: <reason>`. That is a good result, not a failure.
+  `NOTHING TO PREPARE <group>: <reason>`, with a report naming what the plan needs and where the
+  code already has it. That is a good result, not a failure, and no commit follows.
 - Keep behaviour fixed. The test suites are your safety net: run them before the first edit and
   after every move. The counts must not change.
 - Leave the size budget and the folder limits no worse than you found them.

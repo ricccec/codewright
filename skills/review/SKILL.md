@@ -136,9 +136,9 @@ English. Sections:
 
 ## 7. Verdict and hand-off
 
-- **S or B findings:** resume the role that reported, by its agent ID, with `FIX <stage> round <n>`,
-  each finding with `file:line` and the direction of the fix, and the review's path. It answers with
-  `READY <stage> round <n+1>` and does not commit.
+- **S or B findings:** resume the role that reported, by its agent ID, with
+  `FIX <stage> <group> round <n>`, each finding with `file:line` and the direction of the fix, and
+  the review's path. It answers with `READY <stage> <group> round <n+1>` and does not commit.
 - **No S or B:** resume it with `APPROVED`. It commits only its own files and reports the hash;
   check the commit as the `stage-loop` describes (its files against the report,
   `codewright-check` on it, green in a clean checkout).

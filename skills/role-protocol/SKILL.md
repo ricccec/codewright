@@ -20,6 +20,9 @@ you stop.
 - Your `READY <stage> <group> round <n>` names the report's path and says in one line what is in
   it. On a `FIX` round, add a `## Round <n>` section saying how each finding was addressed; never
   rewrite an earlier round.
+- When you cannot finish without the lead's answer (a test you believe is wrong, a plan line the
+  register contradicts), write the question in your report, send `HOLD <stage> <group>` with the
+  report's path, and stop. The lead answers by resuming you.
 - Two `FIX` rounds at most. The third `READY` goes to the user through the lead.
 
 ## Commit

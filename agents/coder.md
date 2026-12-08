@@ -47,7 +47,10 @@ one the refactoring does not move. Group smells that share files, so no group's 
 another group's boundary.
 
 A group must carry everything its roles need. A later role starts from this plan alone.
-Report `READY plan <step> round <n>`.
+
+The plan is DETAIL's report: hand back `READY plan <step> round <n>` with its path. After
+`APPROVED`, commit it only if the plans folder is tracked; otherwise there is nothing to commit, and
+you say so.
 
 ## Mode BUILD
 
@@ -60,7 +63,7 @@ behaviour, so the suite counts must not change.
 1. Run the suites first and record the counts.
 2. Implement the group, matching the surrounding code's naming and idiom.
 3. Remove the `xfail` marker from each test as your code makes it pass, and edit nothing else in
-   those tests. A test you believe is wrong is not edited; ask the lead.
+   those tests. A test you believe is wrong is not edited: send `HOLD`.
 4. Pin every invariant you introduce with a test, then break it on purpose, watch its test fail for
    its own reason, and revert.
 5. Run the suites and the project's conformance checker. Fix every failure before you report.

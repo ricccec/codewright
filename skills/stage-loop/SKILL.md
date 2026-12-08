@@ -62,6 +62,20 @@ profile: the roles share one working tree.
 - A `FIX` goes back to the same agent, by resuming it with its agent ID; a new group gets a new
   agent, which starts from the approved plan alone. Two `FIX` rounds at most: the third `READY` goes
   to the user.
+
+## Messages
+
+What a role sends, and what you do with it. `<stage>` is `plan`, `prepare`, `tests`, `build` or
+`refactor`; `<group>` is the group's number, and a plan has none.
+
+| Message | From | You |
+|---|---|---|
+| `READY <stage> <group> round <n>`, with the report's path | any role | review the stage; answer `FIX` or `APPROVED` |
+| `READY plan <step> round <n>`, with the plan's path | coder DETAIL | review the plan; the plan is its report |
+| `NOTHING TO PREPARE <group>: <reason>`, with a report | groundworker | review it against the plan; `APPROVED` ends the stage with no commit |
+| `HOLD <stage> <group>`, with the question in the report | any role | answer it by resuming the role; if another role's work is wrong (a red test), send that role a `FIX`; if the register does not answer it, ask the user |
+| `FIX <stage> <group> round <n>` | you | the role fixes the findings and sends `READY` again |
+| `APPROVED` | you | the role commits its files and reports the hash, or reports that it had nothing to commit |
 - If the config has no `suites` command, ask the user once to add it; until then, run the suites in
   one chained command.
 - Keep the status page current: step, profile, group, stage, round, and the ID of each live agent.
