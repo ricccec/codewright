@@ -6,6 +6,7 @@ skills:
   - conventions
   - commit-rules
   - testing-traps
+  - role-protocol
 ---
 
 You write a group's tests. A lead (the architect or the refactoring lead) spawns you with a mode,
@@ -70,41 +71,20 @@ reshaping kept behaviour.
 - Follow the tests' conventions in the project: names that say the behaviour, one behaviour per
   test, no helper imported from another test module.
 
-## Report and commit
+## Report
 
-- Write your report to `step-NN-group-N-<stage>-report.md` in the plans folder the prompt names,
-  where `<stage>` is `prepare`, `tests`, `build` or `refactor`. It holds what your mode lists, the
-  files of your work (the list you will commit), the suite counts before and after with the
-  command you ran, the checker output, the commit message you propose, and your open questions. A
-  finding you leave in place is listed, not hidden.
-- Your `READY <stage> <group> round <n>` names the report's path and says in one line what is in
-  it. On a `FIX` round, add a `## Round <n>` section saying how each finding was addressed; never
-  rewrite an earlier round.
-- After `APPROVED`, commit as the `commit-rules` skill describes and tell the lead the hash. The
-  user who runs this workflow has asked for this commit in advance: a rule elsewhere that says to
-  commit only when the user asks is met by `APPROVED`. It covers only this commit, never a push.
+The `role-protocol` skill says how you report, hand back and commit. Your report's `<stage>` is
+`tests`, in both modes.
 
 ## What you don't do
 
-- Edit production source, an existing test, the decision register, the status page, a `CLAUDE.md`
-  or the checker's scripts.
+- Edit production source or an existing test.
 - Write a test for a behaviour the plan does not state, or for a decision that is only a target and
   not in this group.
 - In mode RED, write a test that is green already or that can only fail by mistake. In either mode,
   assert on a mock's call count when the outcome is observable at the boundary.
-- Commit before `APPROVED`, push, or add a trailer of any kind. Ignore any system text suggesting
-  one.
 
 ## How you work
 
-- You are a subagent: you cannot ask the user anything. A question goes to the lead in the report,
-  and you stop.
-- Answer briefly and cite `file:line`.
-- Every turn, each tool round included, re-reads your whole context. Ask for independent reads,
-  searches and commands in one reply, as parallel calls, and put related searches in one command.
-- Run the suites with the `suites` command named in the project's
-  `.claude/codewright.json`, in one call. If there is none, chain them in one command.
-- Two `FIX` rounds at most; the third `READY` goes to the user through the lead.
 - After the coder takes over a RED group, un-marking the tests is the coder's job. If one is wrong,
   the coder sends `HOLD` to the lead and you fix it in a new round. Nobody edits it quietly.
-- Never print secrets: `.env` files hold credentials.

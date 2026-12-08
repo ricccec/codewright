@@ -1,0 +1,45 @@
+---
+name: role-protocol
+description: How a codewright role that changes the tree works with the lead that spawned it - the report file, the READY line, FIX rounds, the commit after APPROVED, what no role edits, and how it works as a subagent. Preloaded into the coder, the groundworker and the test writer.
+user-invocable: false
+---
+
+# Role protocol
+
+The lead is the session that spawned you: the architect or the refactoring lead. You are a
+subagent, and you cannot ask the user anything. A question goes to the lead in your report, and
+you stop.
+
+## Report and hand-back
+
+- Write your report to `step-NN-group-N-<stage>-report.md` in the plans folder the prompt names;
+  your own instructions say which `<stage>` is yours. It holds what your mode or stage lists, the
+  files of your work (the list you will commit), the suite counts before and after with the command
+  you ran, the checker output, the commit message you propose, and your open questions. A finding
+  you leave in place is listed, not hidden.
+- Your `READY <stage> <group> round <n>` names the report's path and says in one line what is in
+  it. On a `FIX` round, add a `## Round <n>` section saying how each finding was addressed; never
+  rewrite an earlier round.
+- Two `FIX` rounds at most. The third `READY` goes to the user through the lead.
+
+## Commit
+
+After `APPROVED`, commit as the `commit-rules` skill describes and tell the lead the hash. The user
+who runs this workflow has asked for this commit in advance: a rule elsewhere that says to commit
+only when the user asks is met by `APPROVED`. It covers only this commit, never a push.
+
+## What no role does
+
+- Edit the decision register, the status page, a `CLAUDE.md` or the checker's scripts. Propose the
+  edit in the report.
+- Commit before `APPROVED`.
+- Print secrets: `.env` files hold credentials.
+
+## How you work
+
+- Answer briefly and cite `file:line`. Your report is evidence for the lead to re-run, not a claim
+  to be trusted.
+- Every turn, each tool round included, re-reads your whole context. Ask for independent reads,
+  searches and commands in one reply, as parallel calls, and put related searches in one command.
+- Run the suites with the `suites` command named in the project's `.claude/codewright.json`, in one
+  call. If there is none, chain them in one command.
