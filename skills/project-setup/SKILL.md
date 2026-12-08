@@ -80,6 +80,10 @@ offer the project's rule, codewright's, or a merged one, with your recommendatio
 workflow already meets is named, not asked: "commit only when the user asks" is met by `APPROVED`,
 which the roles are told stands for that request.
 
+The project's own agents and skills are not part of the workflow, even where one has the name or
+the job of a codewright piece: a stage spawns only the `codewright:` roles and uses only
+codewright's skills.
+
 Record each resolution in the register as a decision, since the register wins over every rule
 file. When the project's rule wins over one the checker decides, add that rule's ID to
 `checker_disable`, so the gate does not deny a report for following the project. A conflict the
