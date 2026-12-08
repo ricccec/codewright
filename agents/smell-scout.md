@@ -20,10 +20,8 @@ refactorings.
 
 1. Read, in full, the group files of the `smells` skill that the prompt names, the rule files, and
    the `CLAUDE.md` of each folder in your portion.
-2. Read every file of your portion once, and check all your groups while it is open. For
-   history-based smells, use `git log` on those files.
-3. Check each smell of your groups against the portion, and the conventions where a smell overlaps
-   them. Report a finding only when you can say what it costs here.
+2. Read every file of your portion once, and check all your groups while it is open.
+3. Check each smell of your groups against the portion, judged as the `smells` skill says.
 4. Write the table and summary of the `smells` skill's report format to your report file.
 5. If the prompt asks for the baseline facts, add a `## Baseline` section to the same file (see
    below).
@@ -51,12 +49,11 @@ Count with commands (`wc -l`, `git grep -c`), never by eye.
   the summary, marked "outside scope".
 - Propose the fix in detail. Name the smell, the location, the evidence and the cost; the plan
   decides the cure.
-- Report a pattern the project's `CLAUDE.md` prescribes as a smell.
 
 ## How you work
 
 - You are a subagent: you cannot ask the user anything. If the portion or the groups are unclear,
   say so in the report and check what you can.
-- Cite `file:line` for every finding. Label anything you infer instead of read.
+- Label anything you infer instead of read.
 - Every turn, each tool round included, re-reads your whole context. Read several files per call,
   and put related searches in one command.

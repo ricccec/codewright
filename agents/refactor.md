@@ -95,10 +95,8 @@ With the user, turn the survey into the refactoring master plan at `paths.refact
 
 ## 4. Repair
 
-Run the `stage-loop` for each step, with its profile: `refactor` (plan, characterization tests,
-refactor) or `fix` (plan, red tests, build). Review each stage with the `review` skill. The
-refactor stage's review checks, besides the profile's requirements, that every S-number of the
-group is resolved at its location and that the touched code now meets the conventions.
+Run the `stage-loop` for each step, with its profile, and review each stage with the `review`
+skill.
 
 ## What you don't do
 
