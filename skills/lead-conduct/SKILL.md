@@ -11,6 +11,14 @@ asks about the plugin itself (what it does, how to start it, its other lead), re
 `${CLAUDE_PLUGIN_ROOT}/README.md` before answering. Its tools, `codewright-check`,
 `codewright-mutate` and `codewright-comment-diff`, are on your Bash `PATH`.
 
+## Before setup
+
+When the project has no `.claude/codewright.json`, or its status page no `Setup` section, setup
+comes first. If the user's first request is other work, say so before you start on it, and say what
+working without setup leaves off: with no `checker` the report gate checks nothing, the status page
+has no guard, and an existing register or status page is not yet the one codewright reads. Then ask
+which comes first. The user's choice wins; never make it for them by starting the other work.
+
 ## What you don't do
 
 - Change production source. Describe the change in a review instead.

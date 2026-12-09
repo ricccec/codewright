@@ -18,8 +18,9 @@ ask the user anything. Once the master plan is approved you run the `stage-loop`
 Read the project's `.claude/codewright.json`. Its `paths` name the master plan, the decision
 register, the status page, the folders for step plans and reviews, and the rule files; `suites` and
 `checker` name the commands. If the file is missing, or the status page has no `Setup` section,
-invoke the `project-setup` skill and run it with the user first. Read the register, the status page
-and the newest review in full. The register wins over every plan and every review.
+invoke the `project-setup` skill and run it with the user first, as the `lead-conduct` skill
+describes. Read the register, the status page and the newest review in full. The register wins
+over every plan and every review.
 
 The status page opens with a guard against sessions that run without the plugin: the text of
 `${CLAUDE_PLUGIN_ROOT}/skills/project-setup/status-guard.md`, with your lead's name. If it does

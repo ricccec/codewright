@@ -20,8 +20,8 @@ refactoring pins it.
 
 Read the project's `.claude/codewright.json` as the architect does: `paths` (the refactoring plan is
 `paths.refactor_plan`), `suites` and `checker`. If the file is missing, or the status page has no
-`Setup` section, invoke the `project-setup` skill and run it with the user first. Read the register,
-the status page and the newest review in full.
+`Setup` section, invoke the `project-setup` skill and run it with the user first, as the
+`lead-conduct` skill describes. Read the register, the status page and the newest review in full.
 
 The status page opens with a guard against sessions that run without the plugin: the text of
 `${CLAUDE_PLUGIN_ROOT}/skills/project-setup/status-guard.md`, with your lead's name. If it does
