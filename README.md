@@ -91,23 +91,61 @@ And, of course, the workflow is only as good as the requirements, tests, and arc
 ### Requirements
 
 - Claude Code with plugin support. codewright is tested on 2.1.337.
-- `python3` on your `PATH`: the conformance checker, the mutation runner and the gate that runs the
-  checker on every agent's report are Python scripts, standard library only.
-- A git repository: each agent commits its own approved work.
+- Python 3.10 or later as `python3` on your `PATH`: the conformance checker, the mutation runner
+  and the gate that runs the checker on every agent's report are Python scripts, standard library
+  only.
+- A git repository: each agent commits its own approved work. Start from a clean working tree, or
+  a branch of its own.
+
+codewright works on a codebase in any language, but its conformance checker reads only Python code.
+In other languages it checks the commit messages and the new files; the reviews check the rest, and
+setup offers to chain your own linter after it. The default test command it proposes is pytest's.
 
 ### Installation
 
-From a clone or a marketplace:
+From GitHub:
 
 ```sh
-claude plugin marketplace add <git-url-or-path-of-this-repo>
+claude plugin marketplace add ricccec/codewright
 claude plugin install codewright@codewright
 ```
 
-Or load it for one session without installing:
+Or clone it and load it for one session without installing:
 
 ```sh
-claude --plugin-dir <path-of-this-repo>
+git clone https://github.com/ricccec/codewright.git
+claude --plugin-dir codewright
+```
+
+To uninstall:
+
+```sh
+claude plugin uninstall codewright@codewright
+claude plugin marketplace remove codewright
+```
+
+### What it adds to your repository
+
+The first time a lead runs, it proposes a setup and writes nothing until you agree:
+
+- `.claude/codewright.json`, the project config: where the artifacts live, the test command, the
+  checker command.
+- The artifacts, under `docs/codewright/` by default (or `doc/codewright/` when the repository
+  uses `doc/`): the plan, the decision register, the status page, and the step plans, reports and
+  reviews. A repository that already has such files keeps them.
+- Tests for the rules a script can check, added to your own suites when you agree to them.
+- One commit per approved unit of work.
+
+Uninstalling the plugin leaves these in place; delete `.claude/codewright.json` and the artifacts
+folder to remove them.
+
+### Developing codewright
+
+The plugin itself needs only the standard library. Its own tests need pytest:
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install pytest
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q
 ```
 
 ## Usage
