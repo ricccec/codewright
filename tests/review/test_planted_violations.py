@@ -21,7 +21,7 @@ def planted(rule_id: str, expected: Verdict, files: dict[str, str] | None = None
 
 PLANTS: dict[str, Planted] = {
     "C1-long-subject": planted("C1", Verdict.FAIL, message="fix(service): " + "x" * 90 + GOOD_BODY),
-    "C2-no-scope": planted("C2", Verdict.FAIL, message="fix the greeting" + GOOD_BODY),
+    "C2-no-type": planted("C2", Verdict.FAIL, message="fix the greeting" + GOOD_BODY),
     "C2-phase-scope": planted("C2", Verdict.FAIL, message="fix(9a,9b): keep the greeting" + GOOD_BODY),
     "C2-step-scope": planted("C2", Verdict.FAIL, message="fix(step2): keep the greeting" + GOOD_BODY),
     "C3-past-tense": planted("C3", Verdict.WARN, message="fix(service): fixed the greeting" + GOOD_BODY),

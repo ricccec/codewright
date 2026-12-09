@@ -7,7 +7,7 @@ from codewright_tools.review.review_input import ReviewInput
 
 SECTION = "Commits"
 MAX_SUBJECT_LENGTH = 99
-SUBJECT_SHAPE: re.Pattern[str] = re.compile(r"^(?P<type>[a-z]+)\((?P<scope>[^)]+)\): (?P<text>\S.*)$")
+SUBJECT_SHAPE: re.Pattern[str] = re.compile(r"^(?P<type>[a-z]+)(\((?P<scope>[^)]+)\))?: (?P<text>\S.*)$")
 PLAN_SCOPE: re.Pattern[str] = re.compile(r"\b(step|phase|plan)(\b|\d)|\b\d+[a-z]\b", re.IGNORECASE)
 PLAN_REFERENCES: tuple[re.Pattern[str], ...] = (
     re.compile(r"\bsteps?\s+\d", re.IGNORECASE),
@@ -43,8 +43,9 @@ def find_bad_subject_shape(commit: Commit) -> str | None:
     shape: re.Match[str] | None = SUBJECT_SHAPE.match(commit.subject)
     if not shape:
         return "subject is not type(scope): text"
-    if PLAN_SCOPE.search(shape.group("scope")):
-        return f"scope '{shape.group('scope')}' names a plan step or phase"
+    scope: str | None = shape.group("scope")
+    if scope and PLAN_SCOPE.search(scope):
+        return f"scope '{scope}' names a plan step or phase"
     return None
 
 

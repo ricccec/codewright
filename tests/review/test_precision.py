@@ -257,6 +257,12 @@ def test_merge_commits_are_ignored_by_commit_rules(repo: GitRepo, base_sha: str)
     assert verdict_of(repo.review_since(base_sha), "C2") == Verdict.PASS
 
 
+def test_subject_without_a_scope_passes_the_shape_rule(repo: GitRepo, base_sha: str) -> None:
+    repo.write("README.md", "# Service\n")
+    repo.commit("docs: describe the service in the readme" + BODY)
+    assert verdict_of(repo.review_since(base_sha), "C2") == Verdict.PASS
+
+
 def test_commented_out_code_ignores_prose_and_annotations(repo: GitRepo, base_sha: str) -> None:
     content: str = "# Note: this table is sorted\n# TODO: split this\n# the retry loop\ndef build_y():\n    return 1\n"
     repo.write("service/src/prose.py", content)

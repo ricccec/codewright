@@ -2,7 +2,7 @@
 
 RULE_STATEMENTS: dict[str, str] = {
     "C1": "the subject is under 100 characters",
-    "C2": "the subject reads type(scope): description, with a scope that is not a step or a phase",
+    "C2": "the subject reads type(scope): description, with a scope that is not a step or a phase; type: description where no single module fits",
     "C3": "the subject is in the imperative mood",
     "C4": "a body explains why",
     "C6": "no step, phase, group or work-item reference in the message",

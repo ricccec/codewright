@@ -32,7 +32,7 @@ the length, the mood, the body and the plan wording, not whether the body is goo
   | `revert` | undoing an earlier commit |
 
   When a commit mixes kinds, the type names the one that matters most and the body mentions the
-  rest.
+  rest. The scope may be left out only when no single module fits: `docs: …`.
 - **Imperative mood.** The description completes "this commit will…": "add", not "added" or
   "adds".
 - **Subject under 100 characters**, type and scope included. Measure it with a command
