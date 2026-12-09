@@ -1,10 +1,12 @@
 import json
+import os
 import subprocess
 from pathlib import Path, PurePosixPath
 
 from codewright_tools.review.git_access import UTF8, run_git
 
 CONFIG_RELATIVE_PATH: Path = Path(".claude/codewright.json")
+PROJECT_CONFIG_VARIABLE = "CODEWRIGHT_CONFIG"
 PATHS_KEY = "paths"
 ARTIFACT_PATH_KEYS: tuple[str, ...] = ("master_plan", "refactor_plan", "decisions", "status", "plans", "reviews")
 
@@ -17,8 +19,15 @@ def find_repository_root(directory: Path) -> Path:
     return Path(root_listing.strip())
 
 
+def find_config_path(directory: Path) -> Path:
+    from_environment: str | None = os.environ.get(PROJECT_CONFIG_VARIABLE)
+    if from_environment:
+        return Path(from_environment)
+    return find_repository_root(directory) / CONFIG_RELATIVE_PATH
+
+
 def read_project_config(directory: Path) -> dict[str, object]:
-    config_path: Path = find_repository_root(directory) / CONFIG_RELATIVE_PATH
+    config_path: Path = find_config_path(directory)
     if not config_path.is_file():
         return {}
     config: object = json.loads(config_path.read_text(encoding=UTF8))

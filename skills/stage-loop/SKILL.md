@@ -53,8 +53,9 @@ profile: the roles share one working tree.
   passes, up to five times. The gate lowers how often you find failures; it never replaces your own
   run of the checker.
 - Every spawn prompt carries: the role's mode, the step and group, the absolute paths of the plan,
-  the plans folder, the register and the rule files, the `suites` and `checker` commands, and, in a
-  `refactor` step, the S-numbers the group resolves. Name the paths; never summarise a decision, a
+  the plans folder, the register and the rule files, the `suites` and `checker` commands, the
+  absolute path of each repository when the config lists `repositories`, and, in a `refactor`
+  step, the S-numbers the group resolves. Name the paths; never summarise a decision, a
   rule or a smell in the prompt.
 - A stage commits only what it changed in tracked files. A role whose work is only a report or a
   plan in an ignored plans folder has nothing to commit: its `APPROVED` ends the stage, and it
@@ -105,7 +106,9 @@ refused, since it would run the tests on the real tree), `command` (the test com
 `timeout_seconds` and `mutants`, each with `name`, `file`, `old` (a string that occurs exactly once)
 and `new`. Read the failure detail of every killed mutant: it must fail on the assertion the test
 was written for. A mutant that kills the run with an import error, a crash or a 500 proves nothing;
-replace it with one that fails for its reason.
+replace it with one that fails for its reason. It copies only the repository it runs in: run it in
+the repository of the mutated file, with a test command that imports that copy, since tests that
+load the file from a sibling's install see the real one and let every mutant survive.
 
 When a role reports its commit hash, check the commit before the next stage starts:
 `git show --stat <hash>` lists exactly the files of its report, and a count that differs from the
@@ -113,6 +116,14 @@ report's is a stop to reconcile, never a detail; `codewright-check --range <hash
 FAIL; and the commit is green on its own, in a clean checkout
 (`git worktree add <scratch> <hash>`, then the `suites` command there): the shared tree's untracked
 files can hide a file the commit forgot.
+
+When the config lists `repositories`, a role commits once in each repository it touched and reports
+each hash with its repository. Check each commit in its own repository (`git -C <repo>`), and run
+the checker there with `CODEWRIGHT_CONFIG=<project>/.claude/codewright.json`, which carries the
+project's `checker_disable`. A clean checkout of one repository would still run against its
+siblings' working trees, so check for a forgotten file instead: before you spawn the role, keep
+`git -C <repo> status --porcelain --untracked-files=all` for each repository; after its commits,
+each listing holds nothing the earlier one did not.
 
 ## Escalation to the user
 

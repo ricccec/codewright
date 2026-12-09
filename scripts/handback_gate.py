@@ -1,8 +1,9 @@
-"""Denies a role's report while the project's conformance checker fails.
+"""Denies a role's report while the project's conformance checker fails in any of its repositories.
 
-Runs as a PreToolUse hook on the SubagentHandback tool. Reads the hook input on stdin and prints a
-deny decision on stdout when the checker named in the project's config exits non-zero. Prints
-nothing, which allows the report, in every other case.
+Runs as a PreToolUse hook on the SubagentHandback tool. Reads the hook input on stdin and runs the
+checker named in the project's config in each repository the config lists, or in the project alone
+when it lists none. Prints a deny decision on stdout when a run exits non-zero, and nothing, which
+allows the report, in every other case.
 """
 
 import json
@@ -13,13 +14,15 @@ from pathlib import Path
 from typing import Any
 
 from role_state import (
+    CONFIG_RELATIVE_PATH,
     ROLE_AGENT_TYPES,
-    UNTRACKED_SNAPSHOT_FOLDER,
     find_agent_state_path,
     find_project_dir,
+    find_repository_dirs,
+    find_untracked_snapshot_path,
+    read_project_config,
 )
 
-CONFIG_RELATIVE_PATH: Path = Path(".claude") / "codewright.json"
 CHECKER_CONFIG_KEY: str = "checker"
 MAX_DENIALS_PER_AGENT: int = 5
 CHECKER_TIMEOUT_SECONDS: int = 300
@@ -27,6 +30,7 @@ MAX_REASON_CHARACTERS: int = 4000
 PLUGIN_BIN_DIR: Path = Path(__file__).resolve().parent.parent / "bin"
 DENIAL_COUNTER_FOLDER: str = "handback-denials"
 UNTRACKED_SNAPSHOT_VARIABLE: str = "CODEWRIGHT_UNTRACKED_AT_START"
+PROJECT_CONFIG_VARIABLE: str = "CODEWRIGHT_CONFIG"
 
 
 def _read_hook_input() -> dict[str, Any]:
@@ -34,31 +38,27 @@ def _read_hook_input() -> dict[str, Any]:
     return hook_input
 
 
-def _find_checker_command(project_dir: Path) -> str | None:
-    config_path: Path = project_dir / CONFIG_RELATIVE_PATH
-    if not config_path.is_file():
-        return None
-    config: dict[str, Any] = json.loads(config_path.read_text())
-    checker_command: str | None = config.get(CHECKER_CONFIG_KEY)
-    return checker_command
-
-
-def _build_checker_environment(agent_id: str) -> dict[str, str]:
+def _build_checker_environment(project_dir: Path, agent_id: str, repository_dir: Path) -> dict[str, str]:
     search_path: str = os.pathsep.join([str(PLUGIN_BIN_DIR), os.environ.get("PATH", "")])
-    environment: dict[str, str] = {**os.environ, "PATH": search_path}
-    snapshot_path: Path = find_agent_state_path(UNTRACKED_SNAPSHOT_FOLDER, agent_id)
+    environment: dict[str, str] = {
+        **os.environ,
+        "PATH": search_path,
+        PROJECT_CONFIG_VARIABLE: str(project_dir / CONFIG_RELATIVE_PATH),
+    }
+    snapshot_path: Path = find_untracked_snapshot_path(agent_id, repository_dir)
     if snapshot_path.is_file():
         environment[UNTRACKED_SNAPSHOT_VARIABLE] = str(snapshot_path)
     return environment
 
 
-def _run_checker(command: str, project_dir: Path, agent_id: str) -> tuple[bool, str]:
-    environment: dict[str, str] = _build_checker_environment(agent_id)
+def _run_checker(command: str, repository_dir: Path, environment: dict[str, str]) -> tuple[bool, str]:
+    if not repository_dir.is_dir():
+        return False, f"The repository {repository_dir} named in {CONFIG_RELATIVE_PATH} does not exist."
     try:
         completed: subprocess.CompletedProcess[str] = subprocess.run(
             command,
             shell=True,
-            cwd=project_dir,
+            cwd=repository_dir,
             capture_output=True,
             text=True,
             env=environment,
@@ -67,6 +67,25 @@ def _run_checker(command: str, project_dir: Path, agent_id: str) -> tuple[bool, 
     except subprocess.TimeoutExpired:
         return False, f"The checker did not finish within {CHECKER_TIMEOUT_SECONDS} seconds."
     return completed.returncode == 0, completed.stdout + completed.stderr
+
+
+def _collect_checker_failures(
+    command: str, project_dir: Path, agent_id: str, repository_dirs: list[Path]
+) -> list[tuple[Path, str]]:
+    failures: list[tuple[Path, str]] = []
+    for repository_dir in repository_dirs:
+        environment: dict[str, str] = _build_checker_environment(project_dir, agent_id, repository_dir)
+        checker_passed, checker_output = _run_checker(command, repository_dir, environment)
+        if not checker_passed:
+            failures.append((repository_dir, checker_output))
+    return failures
+
+
+def _join_checker_failures(failures: list[tuple[Path, str]], repository_count: int) -> str:
+    if repository_count == 1:
+        return failures[0][1]
+    sections: list[str] = [f"## {repository_dir}\n{output}" for repository_dir, output in failures]
+    return "\n".join(sections)
 
 
 def _denial_counter_path(agent_id: str) -> Path:
@@ -107,16 +126,21 @@ def main() -> int:
     if hook_input.get("agent_type") not in ROLE_AGENT_TYPES:
         return 0
     project_dir: Path = find_project_dir(hook_input)
-    checker_command: str | None = _find_checker_command(project_dir)
+    config: dict[str, Any] = read_project_config(project_dir)
+    checker_command: str | None = config.get(CHECKER_CONFIG_KEY)
     if checker_command is None:
         return 0
     agent_id: str = hook_input["agent_id"]
     denials_so_far: int = _count_denials(agent_id)
     if denials_so_far >= MAX_DENIALS_PER_AGENT:
         return 0
-    checker_passed, checker_output = _run_checker(checker_command, project_dir, agent_id)
-    if checker_passed:
+    repository_dirs: list[Path] = find_repository_dirs(project_dir, config)
+    failures: list[tuple[Path, str]] = _collect_checker_failures(
+        checker_command, project_dir, agent_id, repository_dirs
+    )
+    if not failures:
         return 0
+    checker_output: str = _join_checker_failures(failures, len(repository_dirs))
     _record_denial(agent_id, denials_so_far)
     _print_denial(_build_denial_reason(checker_output, denials_so_far))
     return 0

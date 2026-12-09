@@ -63,7 +63,8 @@ Stage reviews go in the plans folder.
 ## 2. Pin the scope
 
 - Resolve it to something fixed: a commit range (`git log --oneline A..B`) or the working tree
-  (`git diff` plus untracked files). Record the SHAs, or "working tree at <HEAD>".
+  (`git diff` plus untracked files). Record the SHAs, or "working tree at <HEAD>". When the config
+  lists `repositories`, pin it in each one, and run the checker in each as the `stage-loop` says.
 - Review only that scope. Problems that already existed in the touched files go in a separate
   pre-existing list and do not block.
 

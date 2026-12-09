@@ -58,6 +58,10 @@ the length, the mood, the body and the plan wording, not whether the body is goo
    instead of amending on your own.
 6. Never push.
 
+When the prompt names several repositories, take these steps in each one your work touched, with
+`git -C <repository>`: one commit per repository, each with its own message, and tell the lead
+every hash with its repository.
+
 ## When a pre-commit hook fails on formatting
 
 Never retry with `--no-verify`. Split the work into two commits, so the feature's diff holds only

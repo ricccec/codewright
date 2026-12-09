@@ -14,7 +14,8 @@ you stop.
 
 - Write your report to `step-NN-group-N-<stage>-report.md` in the plans folder the prompt names;
   your own instructions say which `<stage>` is yours. It holds what your mode or stage lists, the
-  files of your work (the list you will commit), the suite counts before and after with the command
+  files of your work (the list you will commit, grouped by repository when the prompt names
+  several), the suite counts before and after with the command
   you ran, the checker output, the commit message you propose, and your open questions. A finding
   you leave in place is listed, not hidden.
 - Your `READY <stage> <group> round <n>` names the report's path and says in one line what is in

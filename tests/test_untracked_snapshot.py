@@ -44,13 +44,21 @@ def state_dir(tmp_path: Path) -> Path:
     return tmp_path / "state"
 
 
-@pytest.fixture
-def snapshot_path(state_dir: Path) -> Path:
-    return state_dir / "untracked-at-start" / "agent-1"
+def _read_snapshots(state_dir: Path) -> list[list[str]]:
+    agent_dir: Path = state_dir / "untracked-at-start" / "agent-1"
+    if not agent_dir.is_dir():
+        return []
+    return sorted(snapshot.read_text().splitlines() for snapshot in agent_dir.iterdir())
+
+
+def _init_repository(repository_dir: Path, untracked_file: str) -> None:
+    repository_dir.mkdir(exist_ok=True)
+    subprocess.run(["git", "init", "-q"], cwd=repository_dir, check=True)
+    (repository_dir / untracked_file).write_text("")
 
 
 def test_a_role_gets_a_snapshot_of_the_untracked_files_but_not_the_ignored_ones(
-    project_dir: Path, state_dir: Path, snapshot_path: Path
+    project_dir: Path, state_dir: Path
 ) -> None:
     subprocess.run(["git", "init", "-q"], cwd=project_dir, check=True)
     (project_dir / ".gitignore").write_text("build/\n")
@@ -59,19 +67,27 @@ def test_a_role_gets_a_snapshot_of_the_untracked_files_but_not_the_ignored_ones(
     (project_dir / "informative").mkdir()
     (project_dir / "informative" / "adr_mapping.xlsx").write_text("")
     _run_snapshot_hook(project_dir, state_dir, "codewright:coder")
-    assert snapshot_path.read_text().splitlines() == [".gitignore", "informative/adr_mapping.xlsx"]
+    assert _read_snapshots(state_dir) == [[".gitignore", "informative/adr_mapping.xlsx"]]
 
 
-def test_an_agent_that_is_not_a_role_gets_no_snapshot(
-    project_dir: Path, state_dir: Path, snapshot_path: Path
+def test_a_role_gets_one_snapshot_per_repository_the_config_lists(
+    project_dir: Path, state_dir: Path, tmp_path: Path
 ) -> None:
+    _init_repository(project_dir, "hub_notes.txt")
+    _init_repository(tmp_path / "sibling", "sibling_notes.txt")
+    (project_dir / ".claude").mkdir()
+    config: dict[str, list[str]] = {"repositories": [".", "../sibling"]}
+    (project_dir / ".claude" / "codewright.json").write_text(json.dumps(config))
+    _run_snapshot_hook(project_dir, state_dir, "codewright:coder")
+    assert _read_snapshots(state_dir) == [[".claude/codewright.json", "hub_notes.txt"], ["sibling_notes.txt"]]
+
+
+def test_an_agent_that_is_not_a_role_gets_no_snapshot(project_dir: Path, state_dir: Path) -> None:
     subprocess.run(["git", "init", "-q"], cwd=project_dir, check=True)
     _run_snapshot_hook(project_dir, state_dir, "general-purpose")
-    assert not snapshot_path.exists()
+    assert _read_snapshots(state_dir) == []
 
 
-def test_a_project_outside_git_gets_no_snapshot(
-    project_dir: Path, state_dir: Path, snapshot_path: Path
-) -> None:
+def test_a_project_outside_git_gets_no_snapshot(project_dir: Path, state_dir: Path) -> None:
     _run_snapshot_hook(project_dir, state_dir, "codewright:test-writer")
-    assert not snapshot_path.exists()
+    assert _read_snapshots(state_dir) == []

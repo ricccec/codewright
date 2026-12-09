@@ -49,7 +49,14 @@ until the user confirms it.
 | `checker_disable` | optional: the IDs of the checker's rules the project overrides (part 2). Each one reports N/A with the reason, and an ID the checker does not know stops it with an error |
 | `smoke` | optional: the command of the smoke run (part 5) |
 | `smoke_every` | optional: the smoke gate's cadence, in steps |
+| `repositories` | optional: the git repositories the work spans, relative to this one (`"."` for itself); without it, this repository alone. The report gate runs `checker` in each |
 | `notify` | optional: a command run when the session needs the user (part 6); it gets the message in `CODEWRIGHT_NOTIFICATION` |
+
+When the work spans sibling repositories (a `CLAUDE.md` that names them, a workspace of separate
+checkouts), propose `repositories`, with this one included if work lands here too; the config and
+the artifacts stay in this one. A role edits a sibling only if the session can reach it: check
+that `permissions.additionalDirectories` in `.claude/settings.local.json` lists each one, and
+propose adding those it lacks. Without that, a role's edit there waits on a prompt it cannot answer.
 
 When the repository holds code in a language other than Python, say so before you propose
 `checker`: the conventions still apply, but no script will check the code against them, only the
