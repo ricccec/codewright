@@ -122,6 +122,8 @@ claude --agent codewright:arch
 claude --agent codewright:refactor
 ```
 
+If something looks off, see [Troubleshooting](docs/troubleshooting.md).
+
 ### Architect
 
 Tell the architect what you want to build. It will work out the master plan with you, one step at a time, delegate the planning and implementation of each step, and keep you informed of progress.
