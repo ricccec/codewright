@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: What a lead does the first time it runs on a repository - the project config, the conflicts between codewright's rules and the project's, a baseline review, the fitness-function tests, a smoke run and a notification - each proposed to the user and built only once they agree. Invoked by a lead when the project has no config or its status page no Setup section.
+description: What a lead does the first time it runs on a repository - the project config, the conflicts between codewright's rules and the project's, a baseline review, the fitness-function tests, a smoke run, a notification and the output style - each proposed to the user and built only once they agree. Invoked by a lead when the project has no config or its status page no Setup section.
 user-invocable: false
 ---
 
@@ -127,3 +127,10 @@ Ask whether the user wants a signal when the session needs them. Propose a sound
 desktop notification that shows the message, so a user away from the terminal both hears it and
 sees why; offer a sound alone, a chat message or nothing as alternatives.
 Write the command as `notify`; the plugin's Notification hook runs it.
+
+## 7. The output style
+
+Propose the built-in Concise output style for the sessions in this repository: a lead reports at
+every stage, and the user reads each report. Write `"outputStyle": "Concise"` to
+`.claude/settings.local.json`, keeping the keys it already has. It leaves the user's other
+repositories on their own style.
