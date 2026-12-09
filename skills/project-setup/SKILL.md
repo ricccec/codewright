@@ -36,6 +36,17 @@ repository's own documentation folder instead: if it has `doc/` and no `docs/`, 
 `doc/codewright/`. Name what you found and what you propose for each key, and write no artifact
 until the user confirms it.
 
+Ask whether the user wants codewright's files committed with the project. Then run
+`git check-ignore -v` on `.claude/codewright.json` and on each artifact path you propose. If the
+`.gitignore` matches the answer, move on; if not, name the mismatch (the rule that ignores a file
+the user wants committed, or a file that would be committed against their wish) and propose the
+change. A file inside an ignored folder needs the folder's contents ignored instead, `**/.claude/*`
+in place of `**/.claude`, before `!**/.claude/codewright.json` can bring it back. A committed
+config holds paths relative to the repository; one outside it, such as the user's global
+`CLAUDE.md`, works only on this machine: say so. Whatever the answer, propose ignoring the plans
+folder: its step plans, reports and stage reviews are throwaway, and it is never committed unless
+the user asks for that specifically. Record the answer under `Setup`.
+
 | Key | What it is |
 |---|---|
 | `paths.master_plan` | the architect's master plan: one short entry per step, each with its profile |
