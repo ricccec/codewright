@@ -3,12 +3,12 @@
   "owner": {
     "name": "ricccec"
   },
-  "description": "The codewright plugin: an architect-led staged build for Claude Code.",
+  "description": "An opinionated plugin for bringing structure, discipline, and maintainability to complex software projects.",
   "plugins": [
     {
       "name": "codewright",
       "source": "./",
-      "description": "An architect session drives a staged build: step plan, preparatory refactoring, red tests, build, review."
+      "description": "Two leads for disciplined work on a codebase: an architect drives a staged build, and a refactoring lead surveys the code for smells and runs behaviour-preserving refactorings."
     }
   ]
 }
