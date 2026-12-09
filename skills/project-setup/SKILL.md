@@ -123,6 +123,7 @@ each run.
 
 ## 6. The notification
 
-Ask whether the user wants a signal when the session needs them, and with what: a sound
-(`afplay /System/Library/Sounds/Glass.aiff` on macOS), a desktop notification, a chat message.
+Ask whether the user wants a signal when the session needs them. Propose a sound together with a
+desktop notification that shows the message, so a user away from the terminal both hears it and
+sees why; offer a sound alone, a chat message or nothing as alternatives.
 Write the command as `notify`; the plugin's Notification hook runs it.
