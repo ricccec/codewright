@@ -113,6 +113,9 @@ On a codebase over about 3,000 lines, propose that read-only agents do the readi
 in parallel, and that you merge their reports. Spawn them as `general-purpose` with
 `model: sonnet`: without a model they inherit yours. Say how many agents, and what reading it in
 your own session would cost instead: every later turn of the setup and the planning re-reads it.
+Each agent's prompt names its module and the absolute paths of the conventions skill
+(`${CLAUDE_PLUGIN_ROOT}/skills/conventions/SKILL.md`) and of each file under `paths.rule_files`,
+for it to read in full; never summarise a rule in the prompt, since a paraphrase drops rules.
 
 Under the refactoring lead, skip this part: its smell survey writes the baseline from the same
 reading. Record it under `Setup` as "written by the smell survey", and write the fitness functions'
