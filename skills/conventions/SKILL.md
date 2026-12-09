@@ -1,6 +1,6 @@
 ---
 name: conventions
-description: Default code conventions of the staged build: expressions, functions, file size, folders, comments and Python typing. Preloaded into every role. A project's own CLAUDE.md adds to these and wins where it differs.
+description: "Default code conventions of the staged build: expressions, functions, file size, folders, comments and Python typing. Preloaded into every role. A project's own CLAUDE.md adds to these and wins where it differs."
 user-invocable: false
 ---
 
