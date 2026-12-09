@@ -62,20 +62,24 @@ CONTENT_RULES: tuple[Rule, ...] = (
 RULES: tuple[Rule, ...] = COMMIT_RULES + CONTENT_RULES
 
 
-def build_review_input(range_spec: str, include_working_tree: bool, repo: Path) -> ReviewInput:
+def build_review_input(
+    range_spec: str, include_working_tree: bool, repo: Path, untracked_at_start: frozenset[str]
+) -> ReviewInput:
     base, target = split_range(range_spec)
     commits: list[Commit] = load_commits(range_spec, repo)
     changed_files: list[ChangedFile] = collect_changed_files(base, target, repo)
     if include_working_tree:
-        changed_files += collect_working_tree_files(repo)
+        changed_files += collect_working_tree_files(repo, untracked_at_start)
     added_comments: list[AddedComment] = collect_added_comments(changed_files)
     config: dict[str, object] = read_project_config(repo)
     artifact_paths: frozenset[PurePosixPath] = list_artifact_paths(config)
     return ReviewInput(commits, changed_files, added_comments, artifact_paths)
 
 
-def run_review(range_spec: str, include_working_tree: bool, repo: Path) -> list[RuleResult]:
-    review: ReviewInput = build_review_input(range_spec, include_working_tree, repo)
+def run_review(
+    range_spec: str, include_working_tree: bool, repo: Path, untracked_at_start: frozenset[str] = frozenset()
+) -> list[RuleResult]:
+    review: ReviewInput = build_review_input(range_spec, include_working_tree, repo, untracked_at_start)
     return [rule(review) for rule in RULES]
 
 

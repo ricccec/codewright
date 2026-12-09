@@ -9,33 +9,29 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 from typing import Any
 
-ROLE_AGENT_TYPES: frozenset[str] = frozenset(
-    {
-        "codewright:coder",
-        "codewright:groundworker",
-        "codewright:test-writer",
-    }
+from role_state import (
+    ROLE_AGENT_TYPES,
+    UNTRACKED_SNAPSHOT_FOLDER,
+    find_agent_state_path,
+    find_project_dir,
 )
+
 CONFIG_RELATIVE_PATH: Path = Path(".claude") / "codewright.json"
 CHECKER_CONFIG_KEY: str = "checker"
 MAX_DENIALS_PER_AGENT: int = 5
 CHECKER_TIMEOUT_SECONDS: int = 300
 MAX_REASON_CHARACTERS: int = 4000
 PLUGIN_BIN_DIR: Path = Path(__file__).resolve().parent.parent / "bin"
+DENIAL_COUNTER_FOLDER: str = "handback-denials"
+UNTRACKED_SNAPSHOT_VARIABLE: str = "CODEWRIGHT_UNTRACKED_AT_START"
 
 
 def _read_hook_input() -> dict[str, Any]:
     hook_input: dict[str, Any] = json.load(sys.stdin)
     return hook_input
-
-
-def _find_project_dir(hook_input: dict[str, Any]) -> Path:
-    from_environment: str | None = os.environ.get("CLAUDE_PROJECT_DIR")
-    return Path(from_environment or hook_input["cwd"])
 
 
 def _find_checker_command(project_dir: Path) -> str | None:
@@ -47,13 +43,17 @@ def _find_checker_command(project_dir: Path) -> str | None:
     return checker_command
 
 
-def _build_checker_environment() -> dict[str, str]:
+def _build_checker_environment(agent_id: str) -> dict[str, str]:
     search_path: str = os.pathsep.join([str(PLUGIN_BIN_DIR), os.environ.get("PATH", "")])
-    return {**os.environ, "PATH": search_path}
+    environment: dict[str, str] = {**os.environ, "PATH": search_path}
+    snapshot_path: Path = find_agent_state_path(UNTRACKED_SNAPSHOT_FOLDER, agent_id)
+    if snapshot_path.is_file():
+        environment[UNTRACKED_SNAPSHOT_VARIABLE] = str(snapshot_path)
+    return environment
 
 
-def _run_checker(command: str, project_dir: Path) -> tuple[bool, str]:
-    environment: dict[str, str] = _build_checker_environment()
+def _run_checker(command: str, project_dir: Path, agent_id: str) -> tuple[bool, str]:
+    environment: dict[str, str] = _build_checker_environment(agent_id)
     try:
         completed: subprocess.CompletedProcess[str] = subprocess.run(
             command,
@@ -70,10 +70,7 @@ def _run_checker(command: str, project_dir: Path) -> tuple[bool, str]:
 
 
 def _denial_counter_path(agent_id: str) -> Path:
-    state_root: str = os.environ.get("CLAUDE_PLUGIN_DATA") or tempfile.gettempdir()
-    state_dir: Path = Path(state_root) / "handback-denials"
-    state_dir.mkdir(parents=True, exist_ok=True)
-    return state_dir / agent_id
+    return find_agent_state_path(DENIAL_COUNTER_FOLDER, agent_id)
 
 
 def _count_denials(agent_id: str) -> int:
@@ -109,7 +106,7 @@ def main() -> int:
     hook_input: dict[str, Any] = _read_hook_input()
     if hook_input.get("agent_type") not in ROLE_AGENT_TYPES:
         return 0
-    project_dir: Path = _find_project_dir(hook_input)
+    project_dir: Path = find_project_dir(hook_input)
     checker_command: str | None = _find_checker_command(project_dir)
     if checker_command is None:
         return 0
@@ -117,7 +114,7 @@ def main() -> int:
     denials_so_far: int = _count_denials(agent_id)
     if denials_so_far >= MAX_DENIALS_PER_AGENT:
         return 0
-    checker_passed, checker_output = _run_checker(checker_command, project_dir)
+    checker_passed, checker_output = _run_checker(checker_command, project_dir, agent_id)
     if checker_passed:
         return 0
     _record_denial(agent_id, denials_so_far)

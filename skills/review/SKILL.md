@@ -78,7 +78,9 @@ Stage reviews go in the plans folder.
   the conformance table. This skill keeps no checklist of its own: a paraphrase drops rules.
 - **Run, on the tree yourself, never trusting a report:** the `suites` command, compared with the
   last totals; the `checker` command on the scope, whose every FAIL is a finding and whose PASS
-  answers only what a script can decide; and the mutation sweep the profile requires, with
+  answers only what a script can decide (an untracked file the role's report does not list is the
+  user's, outside the scope: a FAIL on it is no finding, and the file stays untouched); and the
+  mutation sweep the profile requires, with
   `codewright-mutate` as the `stage-loop` describes. A mutant must fail its test for its own
   reason: read its failure detail; one that crashes the run proves nothing.
 - **The role's report** (`step-NN-group-N-<stage>-report.md`): its counts, file list and claims

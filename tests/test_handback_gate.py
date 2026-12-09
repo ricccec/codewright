@@ -95,3 +95,14 @@ def test_the_checker_can_name_a_command_from_the_plugin_bin_folder(project_dir: 
     gate_output: str = _run_gate(project_dir, state_dir, CODER)
     decision: dict[str, dict[str, str]] = json.loads(gate_output)
     assert "scratch.py" in decision["hookSpecificOutput"]["permissionDecisionReason"]
+
+
+def test_the_checker_skips_the_untracked_files_in_the_role_snapshot(project_dir: Path, state_dir: Path) -> None:
+    subprocess.run(["git", "init", "-q"], cwd=project_dir, check=True)
+    (project_dir / "adr_mapping.xlsx").write_text("")
+    _write_checker_config(project_dir, "codewright-check --range HEAD..HEAD --working-tree")
+    subprocess.run(["git", "commit", "-q", "--allow-empty", "-m", "feat(x): start"], cwd=project_dir, check=True)
+    snapshot_dir: Path = state_dir / "untracked-at-start"
+    snapshot_dir.mkdir(parents=True)
+    (snapshot_dir / "agent-1").write_text("adr_mapping.xlsx\n")
+    assert _run_gate(project_dir, state_dir, CODER) == ""

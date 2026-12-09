@@ -77,6 +77,21 @@ def test_working_tree_flag_adds_uncommitted_and_untracked_changes(repo: GitRepo,
     assert verdict_of(with_tree, "A1") == Verdict.FAIL
 
 
+def test_cli_skips_the_untracked_files_listed_in_the_snapshot_and_checks_the_rest(
+    repo: GitRepo, tmp_path: Path, monkeypatch, capsys
+) -> None:
+    repo.write("adr_mapping.xlsx", "user's own file")
+    repo.write("scratch.py", "x = 1\n")
+    snapshot: Path = tmp_path / "untracked-at-start"
+    snapshot.write_text("adr_mapping.xlsx\n", encoding="utf-8")
+    monkeypatch.setenv("CODEWRIGHT_UNTRACKED_AT_START", str(snapshot))
+    monkeypatch.chdir(repo.path)
+    assert main(["--range", "HEAD..HEAD", "--working-tree"]) == 1
+    root_row: str = next(line for line in capsys.readouterr().out.splitlines() if line.startswith("| A8b "))
+    assert "scratch.py" in root_row
+    assert "adr_mapping.xlsx" not in root_row
+
+
 GIT_COMMENT_BLOCK = "\n# Please enter the commit message for your changes.\n# Lines starting with '#' will be ignored.\n"
 
 

@@ -1,4 +1,5 @@
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -12,6 +13,7 @@ from codewright_tools.review.report import compute_exit_code, keep_findings, ren
 
 DEFAULT_RANGE = "HEAD~1..HEAD"
 USAGE_ERROR_EXIT_CODE = 2
+UNTRACKED_SNAPSHOT_VARIABLE = "CODEWRIGHT_UNTRACKED_AT_START"
 
 
 def parse_arguments(argv: list[str] | None) -> argparse.Namespace:
@@ -28,11 +30,19 @@ def parse_arguments(argv: list[str] | None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def read_untracked_at_start() -> frozenset[str]:
+    snapshot_path: str | None = os.environ.get(UNTRACKED_SNAPSHOT_VARIABLE)
+    if not snapshot_path:
+        return frozenset()
+    return frozenset(Path(snapshot_path).read_text(encoding=UTF8).splitlines())
+
+
 def run_requested_review(arguments: argparse.Namespace) -> list[RuleResult]:
     if arguments.message_file:
         message: str = Path(arguments.message_file).read_text(encoding=UTF8)
         return run_message_review(strip_git_comment_lines(message))
-    return run_review(arguments.range_spec, arguments.working_tree, Path.cwd())
+    untracked_at_start: frozenset[str] = read_untracked_at_start()
+    return run_review(arguments.range_spec, arguments.working_tree, Path.cwd(), untracked_at_start)
 
 
 def main(argv: list[str] | None = None) -> int:

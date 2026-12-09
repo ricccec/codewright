@@ -56,9 +56,11 @@ def collect_changed_files(base: str, target: str | None, repo: Path) -> list[Cha
     ]
 
 
-def collect_untracked_files(repo: Path) -> list[ChangedFile]:
+def collect_untracked_files(repo: Path, untracked_at_start: frozenset[str]) -> list[ChangedFile]:
     untracked: list[ChangedFile] = []
     for path in list_untracked_paths(repo):
+        if path in untracked_at_start:
+            continue
         is_python: bool = path.endswith(PYTHON_SUFFIX)
         source: str = read_working_tree_file(path, repo).removeprefix(BYTE_ORDER_MARK) if is_python else ""
         added_lines: dict[int, str] = dict(enumerate(source.splitlines(), start=1))
@@ -66,6 +68,6 @@ def collect_untracked_files(repo: Path) -> list[ChangedFile]:
     return untracked
 
 
-def collect_working_tree_files(repo: Path) -> list[ChangedFile]:
+def collect_working_tree_files(repo: Path, untracked_at_start: frozenset[str]) -> list[ChangedFile]:
     tracked: list[ChangedFile] = collect_changed_files(WORKING_TREE_BASE, None, repo)
-    return tracked + collect_untracked_files(repo)
+    return tracked + collect_untracked_files(repo, untracked_at_start)
