@@ -12,3 +12,4 @@ class ReviewInput:
     changed_files: list[ChangedFile]
     added_comments: list[AddedComment]
     artifact_paths: frozenset[PurePosixPath] = field(default_factory=frozenset)
+    decision_ids: frozenset[str] = field(default_factory=frozenset)

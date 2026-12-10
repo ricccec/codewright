@@ -40,7 +40,7 @@ def read_untracked_at_start() -> frozenset[str]:
 def run_requested_review(arguments: argparse.Namespace) -> list[RuleResult]:
     if arguments.message_file:
         message: str = Path(arguments.message_file).read_text(encoding=UTF8)
-        return run_message_review(strip_git_comment_lines(message))
+        return run_message_review(strip_git_comment_lines(message), Path.cwd())
     untracked_at_start: frozenset[str] = read_untracked_at_start()
     return run_review(arguments.range_spec, arguments.working_tree, Path.cwd(), untracked_at_start)
 

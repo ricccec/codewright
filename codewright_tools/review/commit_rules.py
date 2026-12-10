@@ -1,7 +1,9 @@
 import re
 from collections.abc import Callable
+from functools import partial
 
 from codewright_tools.review.commits import Commit
+from codewright_tools.review.decision_register import DECISION_ID_WORD
 from codewright_tools.review.findings import RuleResult, Verdict, summarize_rule
 from codewright_tools.review.review_input import ReviewInput
 
@@ -72,6 +74,17 @@ def find_plan_reference(commit: Commit) -> str | None:
     return None
 
 
+def find_decision_reference(commit: Commit, decision_ids: frozenset[str]) -> str | None:
+    for word in DECISION_ID_WORD.findall(commit.message):
+        if word in decision_ids:
+            return f"cites decision '{word}' by its ID"
+    return None
+
+
+def find_plan_or_decision_reference(commit: Commit, decision_ids: frozenset[str]) -> str | None:
+    return find_plan_reference(commit) or find_decision_reference(commit, decision_ids)
+
+
 def check_subject_length(review: ReviewInput) -> RuleResult:
     return check_each_commit("C1", Verdict.FAIL, review, find_overlong_subject)
 
@@ -89,4 +102,5 @@ def check_body_present(review: ReviewInput) -> RuleResult:
 
 
 def check_no_plan_references(review: ReviewInput) -> RuleResult:
-    return check_each_commit("C6", Verdict.FAIL, review, find_plan_reference)
+    find_problem: ProblemFinder = partial(find_plan_or_decision_reference, decision_ids=review.decision_ids)
+    return check_each_commit("C6", Verdict.FAIL, review, find_problem)

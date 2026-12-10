@@ -14,6 +14,7 @@ from codewright_tools.review.commit_rules import (
     check_subject_shape,
 )
 from codewright_tools.review.commits import Commit, load_commits, parse_commit_message
+from codewright_tools.review.decision_register import read_decision_ids
 from codewright_tools.review.file_rules import (
     check_no_new_documentation,
     check_no_new_root_files,
@@ -73,7 +74,8 @@ def build_review_input(
     added_comments: list[AddedComment] = collect_added_comments(changed_files)
     config: dict[str, object] = read_project_config(repo)
     artifact_paths: frozenset[PurePosixPath] = list_artifact_paths(config)
-    return ReviewInput(commits, changed_files, added_comments, artifact_paths)
+    decision_ids: frozenset[str] = read_decision_ids(repo, config)
+    return ReviewInput(commits, changed_files, added_comments, artifact_paths, decision_ids)
 
 
 def run_review(
@@ -83,7 +85,9 @@ def run_review(
     return [rule(review) for rule in RULES]
 
 
-def run_message_review(message: str) -> list[RuleResult]:
+def run_message_review(message: str, directory: Path) -> list[RuleResult]:
     pending_commit: Commit = parse_commit_message(PENDING_COMMIT_LABEL, message)
-    review: ReviewInput = ReviewInput([pending_commit], [], [])
+    config: dict[str, object] = read_project_config(directory)
+    decision_ids: frozenset[str] = read_decision_ids(directory, config)
+    review: ReviewInput = ReviewInput([pending_commit], [], [], decision_ids=decision_ids)
     return [rule(review) for rule in COMMIT_RULES]

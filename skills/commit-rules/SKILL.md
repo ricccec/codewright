@@ -10,7 +10,8 @@ These are the defaults. The project's own `CLAUDE.md` adds to them and wins wher
 unless a decision in the register settles that conflict otherwise. A rule the project overrides is
 listed in the config's `checker_disable`, and the checker skips it.
 `codewright-check --message-file <file>` checks a message before you commit; it decides the shape,
-the length, the mood, the body and the plan wording, not whether the body is good.
+the length, the mood, the body, the plan wording and the register's decision IDs, not whether the
+body is good.
 
 ## The message
 
@@ -42,7 +43,8 @@ the length, the mood, the body and the plan wording, not whether the body is goo
   changed; it can never show what was broken.
 - **The scope is a module, package, feature or component**: a name that still means something in a
   year. Never a step, a group, a phase or a plan's name, in the scope or anywhere in the message;
-  plans are throwaway, history is not. Cite a decision of the register by its ID instead.
+  plans are throwaway, history is not. Never cite a register's decision ID either: state the
+  decision in the body, in words, and only where it says something the rest of the body does not.
 
 ## Making the commit
 
