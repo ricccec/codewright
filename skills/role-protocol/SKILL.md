@@ -28,9 +28,10 @@ you stop.
 
 ## Commit
 
-After `APPROVED`, commit as the `commit-rules` skill describes and tell the lead the hash. The user
-who runs this workflow has asked for this commit in advance: a rule elsewhere that says to commit
-only when the user asks is met by `APPROVED`. It covers only this commit, never a push.
+After `APPROVED`, commit as the `commit-rules` skill describes and tell the lead the hash, unless
+your spawn prompt says not to commit. The user who runs this workflow has asked for this commit in
+advance: a rule elsewhere that says to commit only when the user asks is met by `APPROVED`. It
+covers only this commit, never a push.
 
 ## What no role does
 

@@ -90,8 +90,12 @@ report gate flags it.
 A rule only one side has is no conflict: the project's rules add to codewright's. For each conflict,
 say what each side says with its `file:line` and what a role would do differently under each, then
 offer the project's rule, codewright's, or a merged one, with your recommendation. A user rule the
-workflow already meets is named, not asked: "commit only when the user asks" is met by `APPROVED`,
-which the roles are told stands for that request.
+workflow already meets is named, not asked.
+
+"Commit only when the user asks" is the exception: ask whether the roles may commit their own
+approved work, each commit after your `APPROVED`, never a push, and record the answer under
+`Setup`. Claude Code's permission check reads only the user's messages in the session, not the
+register: without the user's own yes, it blocks the `APPROVED` that tells a role to commit.
 
 The project's own agents and skills are not part of the workflow, even where one has the name or
 the job of a codewright piece: a stage spawns only the `codewright:` roles and uses only

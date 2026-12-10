@@ -57,6 +57,10 @@ profile: the roles share one working tree.
   absolute path of each repository when the config lists `repositories`, and, in a `refactor`
   step, the S-numbers the group resolves. Name the paths; never summarise a decision, a
   rule or a smell in the prompt.
+- When the `Setup` section records that the roles commit, ask the user once per session, before
+  the first `APPROVED` that commits: "the roles commit their approved work, without pushing; still
+  fine?". A new session's permission check has not seen the earlier answer. If the user says no,
+  tell each role in its spawn prompt not to commit, and bring each approved commit to the user.
 - A stage commits only what it changed in tracked files. A role whose work is only a report or a
   plan in an ignored plans folder has nothing to commit: its `APPROVED` ends the stage, and it
   reports no hash.
