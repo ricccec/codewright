@@ -90,6 +90,10 @@ commenting. A header comment states intent plus anything genuinely non-obvious o
   that the imports do not have, and the comment rots as soon as that caller changes.
 - **Don't preamble a fix with the story of the bug.** History goes in the commit body. The code
   should read as though it had always been right.
+- **No workflow references in the code.** No decision ID of the register, and no step, group or
+  plan name, in a comment, a test name, a marker's reason or an assertion message: say the rule in
+  words. The register and the plans are working files, and their IDs mean nothing to a reader of
+  the code.
 - **One narrow exception:** prose recording a **measurement or a falsification**, a fact that cost
   work to find and that the code cannot show, may stay. It licenses that fact alone, not a changelog
   entry at every fix site, and not naming a consumer.

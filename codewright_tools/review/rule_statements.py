@@ -21,4 +21,5 @@ RULE_STATEMENTS: dict[str, str] = {
     "A8c": "no new documentation file outside docs/ and the config's paths",
     "A9": "a file holds one or two responsibilities, around 150 lines",
     "A9b": "no test function over 50 lines",
+    "A10": "no decision ID of the register in code, comments, tests or their messages: say it in words",
 }

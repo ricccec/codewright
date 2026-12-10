@@ -14,6 +14,7 @@ from codewright_tools.review.commit_rules import (
     check_subject_shape,
 )
 from codewright_tools.review.commits import Commit, load_commits, parse_commit_message
+from codewright_tools.review.decision_reference_rule import check_no_decision_ids_in_files
 from codewright_tools.review.decision_register import read_decision_ids
 from codewright_tools.review.file_rules import (
     check_no_new_documentation,
@@ -48,6 +49,7 @@ CONTENT_RULES: tuple[Rule, ...] = (
     check_no_new_unused_imports,
     check_no_consumer_named,
     check_no_bug_story,
+    check_no_decision_ids_in_files,
     check_no_bare_verb_functions,
     check_no_misnamed_functions,
     check_no_nested_calls_in_tests,

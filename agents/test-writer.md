@@ -30,21 +30,22 @@ The coder then makes your tests pass, so a test you write is the group's definit
   boundary where it shows, failing on the assertion the bug report describes. A bug you cannot make
   fail is a finding for the lead: the stated cause may be wrong.
 - Mark each test as a strict expected failure that names what it pins. In pytest:
-  `@pytest.mark.xfail(strict=True, raises=AssertionError, reason="<decision>: <what is pinned>")`.
+  `@pytest.mark.xfail(strict=True, raises=AssertionError, reason="<what it pins, in words>")`.
   `raises=AssertionError` makes a failure on an import, a missing fixture or a `TypeError` a real
   failure and not a red test: it must fail on its assertion. `strict=True` fails the suite when the
   code goes green while the marker is still there. In another framework, use its equivalent.
 - A name the group adds does not exist yet, and importing it fails before any test runs: the whole
   file errors instead of failing on an assertion. Import its module, not the name, and fetch the
   name inside the test through a local helper that asserts it exists (in Python,
-  `assert hasattr(module, "slugify_title"), "<decision>: slugify_title is not built yet"`, then
+  `assert hasattr(module, "slugify_title"), "slugify_title is not built yet"`, then
   `getattr`). The test then fails on that assertion until the name exists, and on its behaviour
   after, and the coder removes only the marker.
 - Run the suites before and after. Everything stays green and the new tests show as expected
   failures. Then run them again with the markers ignored (pytest: `--runxfail`) and read each
   failure: it must be the assertion you meant.
 - Write the tests report (see below): for each test, the decision or plan line it pins and the
-  assertion message it fails with when the markers are ignored.
+  assertion message it fails with when the markers are ignored. The decision is named there, never
+  in the test file.
 
 ## Mode CHARACTERIZE
 
