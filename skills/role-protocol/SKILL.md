@@ -48,7 +48,10 @@ covers only this commit, never a push.
   searches and commands in one reply, as parallel calls, and put related searches in one command.
 - Move or rename a file with `git mv`, never a plain `mv`: the diff, the checker and the review
   then see a move, not a deleted file and a new one.
-- Stop every background job you started before you send `READY`, `HOLD` or your hash: a job still
-  running keeps you alive after your work is done, and the lead sees a role it no longer needs.
+- Stop every background job you started before you send `READY`, `HOLD` or your hash, a Monitor
+  included: a job still running keeps you alive after your work is done, and the lead sees a role
+  it no longer needs.
+- You hand back once per run. Anything you send after it, such as the hash of a commit made on an
+  `APPROVED` that reached you mid-run, goes by `SendMessage` to `main`, the lead's address.
 - Run the suites with the `suites` command named in the project's `.claude/codewright.json`, in one
   call. If there is none, chain them in one command.
