@@ -47,5 +47,7 @@ only when the user asks is met by `APPROVED`. It covers only this commit, never 
   searches and commands in one reply, as parallel calls, and put related searches in one command.
 - Move or rename a file with `git mv`, never a plain `mv`: the diff, the checker and the review
   then see a move, not a deleted file and a new one.
+- Stop every background job you started before you send `READY`, `HOLD` or your hash: a job still
+  running keeps you alive after your work is done, and the lead sees a role it no longer needs.
 - Run the suites with the `suites` command named in the project's `.claude/codewright.json`, in one
   call. If there is none, chain them in one command.
