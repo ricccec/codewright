@@ -51,7 +51,9 @@ file holds one or two responsibilities, in practice around **~150 LOC**.
 
 - **Over 250 LOC is a smell, not a violation.** Read it as a prompt to look for responsibilities
   that got stuffed in together.
-- **Exempt:** tests, and generated or tabular data files.
+- **Exempt:** tests, and generated or tabular data files. Also tooling that serves the work
+  rather than the product (a migration script, a split manifest, a one-off measuring tool), once
+  the user has named it as such: never exempt a file on your own judgement.
 
 ## Folders
 

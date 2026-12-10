@@ -129,7 +129,9 @@ Tests of the design, not of behaviour, in the project's own test framework:
   limits and holds an allowlist of those over them today, each with its recorded size. It fails
   when a listed entry grows, or when a new one goes over. An entry that shrinks has its size lowered
   in the same change; one that drops under the limit leaves the list. Nobody raises a recorded
-  size, and the roles stop and ask instead.
+  size, and the roles stop and ask instead. Before writing it, list the files that may be tooling
+  rather than product (`scripts/`, `tools/`, a file nothing in the product imports) and ask the
+  user which are; the budget skips those, and the test names each skipped path with its reason.
 - **Architecture tests** for each boundary the register states: what may import what, what a layer
   may not know. A boundary the code breaks today is a strict expected failure naming the decision,
   so the step that fixes it removes the marker.
