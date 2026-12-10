@@ -54,7 +54,10 @@ body is good.
    none of those belong in your commit unless your report lists them.
 3. Never commit a secret: no `.env` file, key, token or credential, even if the tree has one.
 4. `git add` the new files of the list, then `git commit -- <pathspec>` naming every file. A
-   pathspec commit fails on an untracked file, so the `add` comes first.
+   pathspec commit fails on an untracked file, so the `add` comes first. A pathspec commit takes
+   each named file from the working tree, so it cannot stop tracking a file that stays on disk:
+   for that, `git rm --cached` it, check that `git diff --cached --name-only` lists only your
+   files, and commit with no pathspec.
 5. Check the commit: `git show --stat HEAD` lists exactly your files, and
    `codewright-check --range HEAD~1..HEAD` has no FAIL. If either does not hold, say so to the lead
    instead of amending on your own.
