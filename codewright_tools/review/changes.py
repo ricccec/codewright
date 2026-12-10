@@ -7,6 +7,7 @@ from codewright_tools.review.git_access import (
     read_diff,
     read_file_at_revision,
     read_name_status,
+    use_scratch_index_with_intent_to_add,
     WORKING_TREE_BASE,
 )
 
@@ -56,18 +57,9 @@ def collect_changed_files(base: str, target: str | None, repo: Path) -> list[Cha
     ]
 
 
-def collect_untracked_files(repo: Path, untracked_at_start: frozenset[str]) -> list[ChangedFile]:
-    untracked: list[ChangedFile] = []
-    for path in list_untracked_paths(repo):
-        if path in untracked_at_start:
-            continue
-        is_python: bool = path.endswith(PYTHON_SUFFIX)
-        source: str = read_working_tree_file(path, repo).removeprefix(BYTE_ORDER_MARK) if is_python else ""
-        added_lines: dict[int, str] = dict(enumerate(source.splitlines(), start=1))
-        untracked.append(ChangedFile(path, True, "", source, added_lines))
-    return untracked
-
-
 def collect_working_tree_files(repo: Path, untracked_at_start: frozenset[str]) -> list[ChangedFile]:
-    tracked: list[ChangedFile] = collect_changed_files(WORKING_TREE_BASE, None, repo)
-    return tracked + collect_untracked_files(repo, untracked_at_start)
+    new_paths: list[str] = [path for path in list_untracked_paths(repo) if path not in untracked_at_start]
+    if not new_paths:
+        return collect_changed_files(WORKING_TREE_BASE, None, repo)
+    with use_scratch_index_with_intent_to_add(new_paths, repo):
+        return collect_changed_files(WORKING_TREE_BASE, None, repo)

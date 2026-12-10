@@ -1,9 +1,16 @@
+import os
+import shutil
 import subprocess
+import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 UTF8 = "utf-8"
 RANGE_SEPARATOR = ".."
 WORKING_TREE_BASE = "HEAD"
+INDEX_FILE_VARIABLE = "GIT_INDEX_FILE"
+SCRATCH_INDEX_NAME = "index"
 
 
 def run_git(arguments: list[str], repo: Path) -> str:
@@ -47,3 +54,22 @@ def read_name_status(base: str, target: str | None, repo: Path) -> str:
 def list_untracked_paths(repo: Path) -> list[str]:
     listing: str = run_git(["ls-files", "--others", "--exclude-standard"], repo)
     return listing.splitlines()
+
+
+@contextmanager
+def use_scratch_index_with_intent_to_add(paths: list[str], repo: Path) -> Iterator[None]:
+    real_index: Path = repo / run_git(["rev-parse", "--git-path", "index"], repo).strip()
+    previous_index: str | None = os.environ.get(INDEX_FILE_VARIABLE)
+    with tempfile.TemporaryDirectory() as scratch_folder:
+        scratch_index: Path = Path(scratch_folder) / SCRATCH_INDEX_NAME
+        if real_index.is_file():
+            shutil.copyfile(real_index, scratch_index)
+        os.environ[INDEX_FILE_VARIABLE] = str(scratch_index)
+        try:
+            run_git(["add", "--intent-to-add", "--", *paths], repo)
+            yield
+        finally:
+            if previous_index is None:
+                os.environ.pop(INDEX_FILE_VARIABLE, None)
+            else:
+                os.environ[INDEX_FILE_VARIABLE] = previous_index

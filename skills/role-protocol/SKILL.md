@@ -45,5 +45,7 @@ only when the user asks is met by `APPROVED`. It covers only this commit, never 
   to be trusted.
 - Every turn, each tool round included, re-reads your whole context. Ask for independent reads,
   searches and commands in one reply, as parallel calls, and put related searches in one command.
+- Move or rename a file with `git mv`, never a plain `mv`: the diff, the checker and the review
+  then see a move, not a deleted file and a new one.
 - Run the suites with the `suites` command named in the project's `.claude/codewright.json`, in one
   call. If there is none, chain them in one command.
