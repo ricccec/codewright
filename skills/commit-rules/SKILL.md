@@ -67,10 +67,11 @@ When the prompt names several repositories, take these steps in each one your wo
 `git -C <repository>`: one commit per repository, each with its own message, and tell the lead
 every hash with its repository.
 
-## When a pre-commit hook fails on formatting
+## When a pre-commit hook fails
 
-Never retry with `--no-verify`. Split the work into two commits, so the feature's diff holds only
-the feature:
+Never use `--no-verify`, and never propose it.
+
+On formatting, split the work into two commits, so the feature's diff holds only the feature:
 
 1. Copy each failing file aside.
 2. `git checkout HEAD -- <file>`, run the formatter with its write flag on that file, and commit it
@@ -78,5 +79,6 @@ the feature:
 3. Copy your version back, run the formatter again, and commit your work. The formatter is
    deterministic, so this diff shows only your change.
 
-This applies to formatter failures only. A type-check, lint or test failure is a real problem: fix
-it, don't split around it.
+A type-check, lint or test failure is a real problem: fix it, don't split around it. If you
+believe its errors predate your change, show it: run the same check on the `HEAD` version of the
+files and compare the two outputs. Then stop without committing, and give the lead both outputs.

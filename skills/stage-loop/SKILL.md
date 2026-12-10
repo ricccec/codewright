@@ -134,4 +134,7 @@ ASCII"), then the options and your recommendation, one question at a time. Escal
 - a `READY` that reaches round 3;
 - a decision the register, the status page and the project's docs do not answer;
 - an edit to the register or a `CLAUDE.md`, an install or a push;
+- a hook that blocks a commit on errors outside the role's change: recommend fixing their cause,
+  and skip the hook only when the user asks for it in their own words, recording it on the status
+  page;
 - a finding you and a role disagree on after one exchange.
