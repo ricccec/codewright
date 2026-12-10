@@ -134,6 +134,12 @@ Tests of the design, not of behaviour, in the project's own test framework:
   may not know. A boundary the code breaks today is a strict expected failure naming the decision,
   so the step that fixes it removes the marker.
 
+When the config lists `repositories`, the tests live in this repository and measure every
+repository in its language: one allowlist, run by `suites`. A step that shrinks a sibling's entry
+then commits the lowered size here too. A repository in another language gets its own size budget
+and architecture tests, in its own framework: function sizes and imports need that language's
+parser. Say which repositories each test covers.
+
 ## 5. The smoke run
 
 A command that starts the system as a user meets it and runs a few end-to-end scenarios, each
