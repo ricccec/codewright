@@ -1,0 +1,94 @@
+# Installing codewright
+
+codewright is a Claude Code plugin. It adds two lead agents and the specialised subagents they coordinate. This page covers what you need,
+how to install it or try it without installing, what it adds to your repository, and how to
+remove it.
+
+## Requirements
+
+- Claude Code with plugin support. codewright is tested on 2.1.337.
+- Python 3.10 or later as `python3` on your `PATH`: the conformance checker, the mutation runner and
+  the gate that runs the checker on every agent's report are Python scripts, standard library only.
+- A git repository: each agent commits its own approved work. Start from a clean working tree, or a
+  branch of its own.
+
+codewright works on a codebase in any language, but its conformance checker reads only Python code.
+In other languages it checks the commit messages and the new files, and the reviews check the rest;
+setup offers to chain your own linter after it. The default test command it proposes is pytest's.
+
+## Install
+
+From GitHub:
+
+```sh
+claude plugin marketplace add ricccec/codewright
+claude plugin install codewright@codewright
+```
+
+Or clone it and load it for one session without installing:
+
+```sh
+git clone https://github.com/ricccec/codewright.git
+claude --plugin-dir codewright
+```
+
+Then start a session with one of the two leads:
+
+```sh
+# Feature development
+claude --agent codewright:arch
+
+# Codebase refactoring
+claude --agent codewright:refactor
+```
+
+## What codewright adds to your repository
+
+On its first run in a repository, the lead proposes a setup, one part at a time. Nothing is written
+until you agree, and a part you decline is recorded as declined.
+
+| Path | Purpose |
+|---|---|
+| `.claude/codewright.json` | The project config: where the artifacts live, the test command, the checker command. |
+| `docs/codewright/` | The master plan, the decision register, the status page, and the step plans, reports and reviews. |
+| Your test suites | Fitness tests of the design, a size budget and architecture tests, added when you approve them. |
+| `.claude/settings.local.json` | Optional: the Concise output style for this repository's sessions. |
+
+```mermaid
+flowchart-elk TD
+    A[".claude/"]
+    A --> B["codewright.json"]
+    A --> L["settings.local.json"]
+
+    C["docs/codewright/"]
+    C --> D["Master plan"]
+    C --> E["Decision register"]
+    C --> F["Status page"]
+    C --> G["Step plans, reports and reviews"]
+
+    I["Your test suites"]
+    I --> J["Size budget"]
+    I --> K["Architecture tests"]
+```
+
+A few things setup settles with you:
+
+- **Existing artifacts.** If the repository already keeps a decision register or a status page,
+  codewright uses those rather than starting new ones. If it uses `doc/` instead of `docs/`, the
+  artifacts go under `doc/codewright/`.
+- **Committed or local.** Setup asks whether codewright's files are committed with the project and
+  checks your `.gitignore` against the answer. The step plans, reports and reviews are throwaway:
+  that folder is never committed unless you ask for it.
+- **Commits.** Setup asks whether the agents may commit their own approved work. They never push.
+
+## Uninstall
+
+```sh
+claude plugin uninstall codewright@codewright
+claude plugin marketplace remove codewright
+```
+
+Uninstalling the plugin leaves the project config and the artifacts in place. Delete
+`.claude/codewright.json` and the artifacts folder to remove them.
+
+If something looks off, see [Troubleshooting](troubleshooting.md).
