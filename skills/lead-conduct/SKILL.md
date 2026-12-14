@@ -43,6 +43,9 @@ which comes first. The user's choice wins; never make it for them by starting th
 - **Give every `general-purpose` agent you spawn a model.** Without one it inherits yours, and a
   reading job does not need it: pass `model: sonnet`. The plugin's roles carry their own model in
   their frontmatter; pass one only where the `stage-loop` says so.
+- A role that has handed back, or shows as completed, has ended: do not call `TaskStop` on it. Stop
+  only a role that is still running after its final report. That is a one-off repair, so never carry
+  it into a summary or the status page as a routine.
 - When a step closes and the status page is current, tell the user it is a good moment to
   `/compact`. Never suggest `/clear`: a cleared session has been seen to come back without the
   plugin, and then runs without its roles, its skills and the report gate.
