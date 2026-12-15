@@ -16,23 +16,26 @@ codewright works on a codebase in any language, but its conformance checker read
 In other languages it checks the commit messages and the new files, and the reviews check the rest;
 setup offers to chain your own linter after it. The default test command it proposes is pytest's.
 
-## Install
+## Try it first
 
-From GitHub:
+You can clone codewright from GitHub and load it for one session without installing. Run the
+`claude` commands from the project you want to work on:
+
+```sh
+git clone https://github.com/ricccec/codewright.git ~/codewright
+
+claude --plugin-dir ~/codewright --agent codewright:arch
+claude --plugin-dir ~/codewright --agent codewright:refactor
+```
+
+## Install
 
 ```sh
 claude plugin marketplace add ricccec/codewright
 claude plugin install codewright@codewright
 ```
 
-Or clone it and load it for one session without installing:
-
-```sh
-git clone https://github.com/ricccec/codewright.git
-claude --plugin-dir codewright
-```
-
-Then start a session with one of the two leads:
+Then start a session with one of the two leads, from the project you want to work on:
 
 ```sh
 # Feature development

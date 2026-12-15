@@ -1,12 +1,36 @@
-# codewright
+<div align="center">
 
-An opinionated Claude Code plugin for bringing structure, discipline, and maintainability to complex software projects.
+# Codewright
 
+An opinionated Claude Code plugin for complex software projects.
+
+[Install](#install) • [Getting started](#getting-started) • [How it works](#how-it-works) • [Manifesto](docs/manifesto.md)
+
+</div>
+
+---
+
+### Table of Contents
+- [Introduction](#introduction)
+- [The problem with coding agents](#the-problem-with-coding-agents)
+- [Install](#install)
+  - [Requirements](#requirements)
+- [Getting started](#getting-started)
+- [How it works](#how-it-works)
+- [Contributing](#contributing)
+- [Docs](#docs)
+- [License](#license)
+
+# Introduction
+
+**Codewright** is an opinionated Claude Code plugin for bringing structure, discipline, and maintainability to complex software projects.
+
+> [!CAUTION]
 > Handle with care: once unleashed onto your codebase, codewright can work for hours without human intervention. It might drain your weekly budget in a few sessions and make your token count explode.
 
-If you think you know what you're doing, jump to [Getting Started](#getting-started) or learn about codewright's [workflow](docs/workflow.md). Keep reading otherwise.
+If you think you know what you're doing, jump to [Getting started](#getting-started) or learn about codewright's [workflow](docs/workflow.md). Keep reading otherwise.
 
-## The problem with coding agents
+# The problem with coding agents
 
 AI coding tools dramatically lower the cost of producing code. But generating code and producing working, maintainable software are two very different things.
 
@@ -24,7 +48,14 @@ AI makes this problem considerably worse. What used to take a team of developers
 
 This is the fundamental idea behind codewright. Read more in [the ideas behind codewright](docs/manifesto.md).
 
-## Getting started
+# Install
+
+```sh
+claude plugin marketplace add ricccec/codewright
+claude plugin install codewright@codewright
+```
+
+See the [installation guide](docs/installation.md#try-it-first) to load codewright without installing it. If something looks off, please check our [Troubleshooting](docs/troubleshooting.md).
 
 ### Requirements
 
@@ -32,21 +63,13 @@ This is the fundamental idea behind codewright. Read more in [the ideas behind c
 - Python 3.10+ (`python3` on your `PATH`).
 - A git repository with a clean working tree.
 
-codewright works with codebases in any language, but its conformance checker currently analyzes
-Python code; other languages rely on commit checks, new-file checks, and independent agent reviews.
-During the initial setup, the lead offers to chain your own linter after it. The default proposed
-test command is `pytest`.
+> [!IMPORTANT]
+> codewright works with codebases in any language, but its conformance checker currently analyzes
+> Python code; other languages rely on commit checks, new-file checks, and independent agent reviews.
+> During the initial setup, the lead offers to chain your own linter after it. The default proposed
+> test command is `pytest`.
 
-### Installation
-
-From GitHub:
-
-```sh
-claude plugin marketplace add ricccec/codewright
-claude plugin install codewright@codewright
-```
-
-### Start a session
+# Getting started
 
 ```sh
 # Feature development
@@ -58,9 +81,7 @@ claude --agent codewright:refactor
 
 Describe what you want to build or improve. codewright will help define the scope, establish a plan, and coordinate the work.
 
-See the [installation guide](docs/installation.md) to load codewright without installing it. If something looks off, please check our [Troubleshooting](docs/troubleshooting.md).
-
-## How it works
+# How it works
 
 codewright treats software development as a sequence of small, independently reviewable units of work.
 
@@ -68,30 +89,44 @@ A project is organized into **steps**, each containing one or more **groups**. E
 
 ```mermaid
 flowchart-elk TD
-    A["1. PLAN<br/>Define the step's groups and acceptance criteria"]
-    B["2. PREPARE<br/>Refactor w/o changing behavior, to make the upcoming change easier"]
-    C["3. TEST<br/>Write failing tests"]
-    D["4. BUILD<br/>Implement the functionality until the tests pass"]
-    E["5. REVIEW<br/>Independent verification"]
-    F{"Approved?"}
-    G["FIX<br/>Address review findings"]
-    H["COMMIT<br/>Accept the changes"]
+    P["Project"]
+    P --> S1["Step 1"]
+    P --> S2["Step 2"]
+    P --> S3["Step 3"]
 
-    A --> B --> C --> D --> E --> F
-    F -->|No| G --> E
-    F -->|Yes| H
+    S1 --> G11["Group 1"]
+    S1 --> G12["Group 2"]
+    S1 --> G13["Group 3"]
+
+    G11 --> I1["Implementation"]
+    G11 --> I2["Tests"]
+    G11 --> I3["Review"]
 ```
 
 Groups are handled by small teams of specialized agents, orchestrated by an architect who reports to you. The architect maintains the master plan, tracks progress, and records important decisions.
+
+```mermaid
+flowchart-elk TD
+    H(["You"])
+    A["Architect"]
+    R["Specialized agents"]
+    C[("Your codebase")]
+
+    H <--> A
+    A --> R
+    R <--> C
+    A -->|"Plan · Progress · Decisions"| H
+```
 
 Work can be rejected and sent back for corrections, with **up to two fix rounds before unresolved issues are handed back to you.**
 
 See the [workflow documentation](docs/workflow.md) for more details.
 
+> [!TIP]
 > codewright is designed for complex development tasks, not every coding session.
 > Its workflow introduces additional agents, reviews, tests, and coordination overhead. This costs time and tokens.
 
-## Contributing
+# Contributing
 
 The plugin itself uses only the Python standard library. Its test suite requires pytest.
 
@@ -102,6 +137,13 @@ python3 -m venv .venv
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q
 ```
 
-## License
+# Docs
+
+1. [Installing codewright](docs/installation.md)
+2. [The codewright workflow](docs/workflow.md)
+3. [The ideas behind codewright](docs/manifesto.md)
+4. [Troubleshooting](docs/troubleshooting.md)
+
+# License
 
 MIT
