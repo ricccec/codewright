@@ -40,14 +40,14 @@ enough for one commit. Every group goes through the same cycle:
 
 ```mermaid
 flowchart-elk TD
-    A["1. PLAN<br/>Define the step's groups and acceptance criteria"]
-    B["2. PREPARE<br/Refactor without changing behavior"]
-    C["3. TEST<br/>Write failing tests"]
-    D["4. BUILD<br/>Implement the functionality until the tests pass"]
-    E["5. REVIEW<br/>Independent verification"]
+    A["1. PLAN"]
+    B["2. PREPARE"]
+    C["3. TEST"]
+    D["4. BUILD"]
+    E["5. REVIEW"]
     F{"Approved?"}
-    G["FIX<br/>Address review findings"]
-    H["COMMIT<br/>Accept the changes"]
+    G["FIX"]
+    H["COMMIT"]
 
     A --> B --> C --> D --> E --> F
     F -->|No| G --> E
