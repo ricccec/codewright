@@ -54,6 +54,7 @@ profile: the roles share one working tree.
   run of the checker.
 - Every spawn prompt carries: the role's mode, the step and group, the absolute paths of the plan,
   the plans folder, the register and the rule files, the `suites` and `checker` commands, the
+  last suite totals from the status page as the role's baseline, the
   absolute path of each repository when the config lists `repositories`, and, in a `refactor`
   step, the S-numbers the group resolves. Name the paths; never summarise a decision, a
   rule or a smell in the prompt.
@@ -103,6 +104,12 @@ checker always; the mutation sweep for `feature` prepare and build stages, `fix`
 role's claims before relaying them to the user. Where a role's counts and yours differ, stop and
 reconcile before you answer.
 
+Run the review's suites in a review copy, never in the shared tree: `git worktree add --detach
+<scratch> HEAD`, copy into it each file the role's report lists, delete each file it lists as
+deleted, and run the `suites` command there. A file the report forgot is missing from the copy, so
+the run fails as a clean checkout would, and the shared tree's untracked files cannot hide it. Make
+a new copy for each round, and keep the approved round's copy until its commit is checked.
+
 Run a mutation sweep with `codewright-mutate <spec.json>`, never by editing the shared tree: it
 copies the working tree to a scratch folder, checks that the copy passes, then applies each mutant
 there. The spec names `workdir` (relative to the repository root, usually `"."`; an absolute path is
@@ -117,15 +124,18 @@ load the file from a sibling's install see the real one and let every mutant sur
 When a role reports its commit hash, check the commit before the next stage starts:
 `git show --stat <hash>` lists exactly the files of its report, and a count that differs from the
 report's is a stop to reconcile, never a detail; `codewright-check --range <hash>~1..<hash>` has no
-FAIL; and the commit is green on its own, in a clean checkout
-(`git worktree add <scratch> <hash>`, then the `suites` command there): the shared tree's untracked
-files can hide a file the commit forgot.
+FAIL; and the commit holds exactly the tree you reviewed: `git -C <scratch> add -A`, then
+`git -C <scratch> diff --cached --quiet <hash>` succeeds. The suites already passed on that tree, so
+they do not run again; remove the copy. A commit that differs from the copy (a hook rewrote a file,
+a change slipped in) is checked again: the `suites` command in a fresh `git worktree add <scratch>
+<hash>`.
 
 When the config lists `repositories`, a role commits once in each repository it touched and reports
 each hash with its repository. Check each commit in its own repository (`git -C <repo>`), and run
 the checker there with `CODEWRIGHT_CONFIG=<project>/.claude/codewright.json`, which carries the
-project's `checker_disable`. A clean checkout of one repository would still run against its
-siblings' working trees, so check for a forgotten file instead: before you spawn the role, keep
+project's `checker_disable`. A review copy of one repository would still run against its
+siblings' working trees, so run the review's suites in the shared trees and check for a forgotten
+file instead: before you spawn the role, keep
 `git -C <repo> status --porcelain --untracked-files=all` for each repository; after its commits,
 each listing holds nothing the earlier one did not.
 

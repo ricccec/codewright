@@ -60,7 +60,7 @@ reproduce the bug. Either way, your job is to turn those tests green. In a `mech
 are no red tests: the group's "Done when" checks are the target, and the group changes no
 behaviour, so the suite counts must not change.
 
-1. Run the suites first and record the counts.
+1. Take the suite totals from the spawn prompt as your baseline (see `role-protocol`).
 2. Implement the group, matching the surrounding code's naming and idiom.
 3. Remove the `xfail` marker from each test as your code makes it pass, and edit nothing else in
    those tests. A test you believe is wrong is not edited: send `HOLD`.
@@ -77,7 +77,7 @@ The group lists smells by S-number and location, and the test writer has already
 behaviour with characterization tests, committed. Your job is to change the code's shape, never what
 it does.
 
-1. Run the suites first and record the counts.
+1. Take the suite totals from the spawn prompt as your baseline (see `role-protocol`).
 2. Read the group files of the `smells` skill for each S-number the group lists.
 3. Resolve each listed smell at its location, and bring every line you touch to the conventions.
    Anchor on the group's smells only: a smell you notice that the group does not list goes in the

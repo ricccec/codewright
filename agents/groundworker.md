@@ -30,8 +30,8 @@ on your Bash `PATH`.
   the plan, or for flexibility nobody asked for. If the plan needs none, answer
   `NOTHING TO PREPARE <group>: <reason>`, with a report naming what the plan needs and where the
   code already has it. That is a good result, not a failure, and no commit follows.
-- Keep behaviour fixed. The test suites are your safety net: run them before the first edit and
-  after every move. The counts must not change.
+- Keep behaviour fixed. The test suites are your safety net: the spawn prompt gives their totals
+  (see `role-protocol`), and you run them after every move. The counts must not change.
 - Leave the size budget and the folder limits no worse than you found them.
 - Write the prepare report (see below): each move with the plan line that needs it, and any
   mechanical test moves.

@@ -40,7 +40,7 @@ The coder then makes your tests pass, so a test you write is the group's definit
   `assert hasattr(module, "slugify_title"), "slugify_title is not built yet"`, then
   `getattr`). The test then fails on that assertion until the name exists, and on its behaviour
   after, and the coder removes only the marker.
-- Run the suites before and after. Everything stays green and the new tests show as expected
+- Run the suites after, against the totals in the spawn prompt. Everything stays green and the new tests show as expected
   failures. Then run them again with the markers ignored (pytest: `--runxfail`) and read each
   failure: it must be the assertion you meant.
 - Write the tests report (see below): for each test, the decision or plan line it pins and the

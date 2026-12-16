@@ -77,8 +77,8 @@ Stage reviews go in the plans folder.
   skill (`${CLAUDE_PLUGIN_ROOT}/skills/conventions/SKILL.md`), each file under `paths.rule_files`,
   and the `CLAUDE.md` of every folder the scope touches. Their headings and bullets are the rows of
   the conformance table. This skill keeps no checklist of its own: a paraphrase drops rules.
-- **Run, on the tree yourself, never trusting a report:** the `suites` command, compared with the
-  last totals; the `checker` command on the scope, whose every FAIL is a finding and whose PASS
+- **Run, on the tree yourself, never trusting a report:** the `suites` command, in the review copy
+  the `stage-loop` describes, compared with the last totals; the `checker` command on the scope, whose every FAIL is a finding and whose PASS
   answers only what a script can decide (an untracked file the role's report does not list is the
   user's, outside the scope: a FAIL on it is no finding, and the file stays untouched); and the
   mutation sweep the profile requires, with
@@ -144,7 +144,7 @@ English. Sections:
   the review's path. It answers with `READY <stage> <group> round <n+1>` and does not commit.
 - **No S or B:** resume it with `APPROVED`. It commits only its own files and reports the hash;
   check the commit as the `stage-loop` describes (its files against the report,
-  `codewright-check` on it, green in a clean checkout).
+  `codewright-check` on it, its tree equal to the review copy).
 - **Decisions needed:** to the user only. Tell the role nothing until the user answers.
 - **Round cap:** after two `FIX` rounds on the same stage, stop and take what is still open to the
   user.

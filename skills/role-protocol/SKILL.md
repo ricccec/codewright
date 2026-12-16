@@ -53,5 +53,8 @@ covers only this commit, never a push.
   it no longer needs.
 - You hand back once per run. Anything you send after it, such as the hash of a commit made on an
   `APPROVED` that reached you mid-run, goes by `SendMessage` to `main`, the lead's address.
+- Your baseline is the suite totals in the lead's spawn prompt, measured on the commit you start
+  from: do not run the suites before your first edit. If the prompt gives no totals, or the working
+  tree holds changes you did not make, run them once first and record the counts.
 - Run the suites with the `suites` command named in the project's `.claude/codewright.json`, in one
   call. If there is none, chain them in one command.
