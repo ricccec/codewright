@@ -152,3 +152,7 @@ ASCII"), then the options and your recommendation, one question at a time. Escal
   and skip the hook only when the user asks for it in their own words, recording it on the status
   page;
 - a finding you and a role disagree on after one exchange.
+
+Nothing else waits for the user. When a step is done, report it and start the next step of the
+approved master plan without asking. Stop only for what needs the user: a decision, an escalation
+above, a manual check, a failure, a paid run (see the smoke gate), or the end of the plan.
