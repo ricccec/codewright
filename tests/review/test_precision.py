@@ -218,6 +218,31 @@ def test_oversized_test_function_is_reported_only_when_it_grows(repo: GitRepo, b
     assert verdict_of(repo.review_since(after_other_base), "A9b") == Verdict.WARN
 
 
+def test_two_nested_containers_and_named_aliases_are_not_a11_findings(repo: GitRepo, base_sha: str) -> None:
+    content: str = (
+        "from typing import NewType, TypeAlias\n\n"
+        "CustomerId = NewType('CustomerId', str)\n"
+        "OrdersByCustomer: TypeAlias = dict[CustomerId, list[int]]\n"
+        "type OrdersByRegion = dict[str, OrdersByCustomer]\n\n\n"
+        "def count_orders(orders: dict[str, OrdersByCustomer], lines: dict[str, list[int]]) -> int:\n"
+        "    return len(orders) + len(lines)\n"
+    )
+    repo.write("service/src/orders.py", content)
+    repo.commit("feat(service): add the order counter" + BODY)
+    assert verdict_of(repo.review_since(base_sha), "A11") == Verdict.PASS
+
+
+def test_pre_existing_nested_annotation_is_not_reported(repo: GitRepo, base_sha: str) -> None:
+    nested: str = "def count_orders(orders: dict[str, dict[str, list[int]]]) -> int:\n    return len(orders)\n"
+    repo.write("service/src/orders.py", nested)
+    repo.commit("feat(service): add the order counter" + BODY)
+    follow_up_base: str = repo.run_git("rev-parse", "HEAD")
+    repo.write("service/src/orders.py", nested + "\n\ndef build_y() -> int:\n    return 1\n")
+    repo.commit("feat(service): add another builder" + BODY)
+    assert verdict_of(repo.review_since(follow_up_base), "A11") == Verdict.PASS
+    assert verdict_of(repo.review_since(base_sha), "A11") == Verdict.WARN
+
+
 def test_bound_raised_and_expected_exceptions_are_not_a7b_findings(repo: GitRepo, base_sha: str) -> None:
     content: str = (
         "import pytest\nfrom unittest.mock import AsyncMock\n\n\n"

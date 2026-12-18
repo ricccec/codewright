@@ -111,6 +111,11 @@ Applies to every `.py` file.
 - **Types are documentation.** Annotate every parameter and every return. Use the most specific
   type that is true: a domain type beats a primitive, and a primitive beats nothing (`MapId` over
   `str`, `Literal["a", "b"]` over `str`, a `TypedDict` or dataclass over `dict[str, Any]`).
+- **Name what a container holds.** A key or an element that stands for a domain concept gets a
+  domain type (`CustomerId = NewType("CustomerId", str)`). An annotation never nests three
+  containers: name the inner ones with a type alias that says what they hold
+  (`OrdersByCustomer = dict[CustomerId, list[Order]]`), so `dict[Region, OrdersByCustomer]` says
+  what `dict[str, dict[str, list[Order]]]` hides.
 - **Type an injected dependency as its interface** (a `Protocol` or an ABC), not as a concrete class
   or `Any`.
 - **Declare the interface on the implementation.** Subclass the `Protocol` or ABC explicitly, even

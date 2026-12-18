@@ -27,6 +27,7 @@ from codewright_tools.review.function_length_rule import check_no_oversized_test
 from codewright_tools.review.function_name_rule import check_no_misnamed_functions
 from codewright_tools.review.git_access import split_range
 from codewright_tools.review.inline_exception_rule import check_no_inline_exceptions
+from codewright_tools.review.nested_container_rule import check_no_deeply_nested_containers
 from codewright_tools.review.project_config import list_artifact_paths, read_project_config
 from codewright_tools.review.python_rules import check_no_added_print, check_no_bare_verb_functions, check_no_new_unused_imports
 from codewright_tools.review.review_input import ReviewInput
@@ -55,6 +56,7 @@ CONTENT_RULES: tuple[Rule, ...] = (
     check_no_nested_calls_in_tests,
     check_no_unannotated_call_bindings,
     check_no_inline_exceptions,
+    check_no_deeply_nested_containers,
     check_no_oversized_test_functions,
     check_no_secret_files,
     check_no_new_root_files,

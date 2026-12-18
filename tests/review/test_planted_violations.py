@@ -87,6 +87,21 @@ PLANTS: dict[str, Planted] = {
         Verdict.WARN,
         {"service/src/handler.py": "def build_response(make):\n    return make(NotFoundException('gone'))\n"},
     ),
+    "A11-nested-parameter": planted(
+        "A11",
+        Verdict.WARN,
+        {"service/src/orders.py": "def count_orders(orders: dict[str, dict[str, list[int]]]) -> int:\n    return len(orders)\n"},
+    ),
+    "A11-nested-return": planted(
+        "A11",
+        Verdict.WARN,
+        {"service/src/orders.py": "from typing import Mapping\n\n\ndef read_orders() -> Mapping[str, list[tuple[int, int]]]:\n    return {}\n"},
+    ),
+    "A11-nested-binding-in-optional": planted(
+        "A11",
+        Verdict.WARN,
+        {"service/src/orders.py": "ORDERS: dict[str, dict[str, set[int]] | None] = {}\n"},
+    ),
     "A9b-oversized-test-function": planted(
         "A9b", Verdict.WARN, {"service/tests/test_long.py": "def test_x():\n" + "    assert True\n" * 60}
     ),

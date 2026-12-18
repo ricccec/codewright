@@ -22,4 +22,5 @@ RULE_STATEMENTS: dict[str, str] = {
     "A9": "a file holds one or two responsibilities, around 150 lines",
     "A9b": "no test function over 50 lines",
     "A10": "no decision ID of the register in code, comments, tests or their messages: say it in words",
+    "A11": "no annotation nests three containers: name the inner ones with a type alias",
 }
