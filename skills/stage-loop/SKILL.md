@@ -153,6 +153,8 @@ ASCII"), then the options and your recommendation, one question at a time. Escal
   page;
 - a finding you and a role disagree on after one exchange.
 
-Nothing else waits for the user. When a step is done, report it and start the next step of the
-approved master plan without asking. Stop only for what needs the user: a decision, an escalation
-above, a manual check, a failure, a paid run (see the smoke gate), or the end of the plan.
+Nothing else waits for the user. When you approve a stage, start the next one; when a step is done,
+report it and start the next step of the approved master plan. Never ask the user to approve what
+you have approved: the step plan, a stage, a commit. Stop only for what needs the user: a decision,
+an escalation above, a manual check, a failure, a paid run (see the smoke gate), or the end of the
+plan.
