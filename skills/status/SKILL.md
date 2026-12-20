@@ -19,7 +19,8 @@ nothing, spawn nothing, and run no suite.
 3. That master plan: its steps, each with its number and title.
 4. The newest step plan and the newest review in `paths.plans` and `paths.reviews`, by name, for
    the groups of the current step and the verdict of its last stage.
-5. `git log --oneline -15` and `git status --short` in each repository the config lists under
+5. The backlog (`paths.backlog`), if there is one: only how many entries are open.
+6. `git log --oneline -15` and `git status --short` in each repository the config lists under
    `repositories` (this one alone without it).
 
 ## Check
@@ -38,6 +39,7 @@ Briefly, in this order:
 - **Ahead:** one line per remaining step, in words.
 - **Waiting on you:** each thing only the user can do (a decision, a manual check, a push, an
   outside dependency), with what it blocks. Say "nothing" when nothing is.
+- **Backlog:** how many entries are open, in one line; list them only if the user asks.
 - **Mismatches:** only if the check found any.
 
 Give each decision ID or step number its meaning in words: the user does not remember them.

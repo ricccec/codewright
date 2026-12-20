@@ -8,7 +8,7 @@ from codewright_tools.review.git_access import UTF8, run_git
 CONFIG_RELATIVE_PATH: Path = Path(".claude/codewright.json")
 PROJECT_CONFIG_VARIABLE = "CODEWRIGHT_CONFIG"
 PATHS_KEY = "paths"
-ARTIFACT_PATH_KEYS: tuple[str, ...] = ("master_plan", "refactor_plan", "decisions", "status", "plans", "reviews")
+ARTIFACT_PATH_KEYS: tuple[str, ...] = ("master_plan", "refactor_plan", "decisions", "status", "backlog", "plans", "reviews")
 
 
 def find_repository_root(directory: Path) -> Path:

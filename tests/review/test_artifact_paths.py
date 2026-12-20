@@ -9,6 +9,7 @@ DOC_LAYOUT_PATHS: dict[str, str] = {
     "master_plan": "doc/codewright/plan.md",
     "decisions": "doc/codewright/decisions.md",
     "status": "doc/codewright/status.md",
+    "backlog": "doc/codewright/backlog.md",
     "plans": "doc/codewright/reviews/plans",
     "reviews": "doc/codewright/reviews",
 }
@@ -22,6 +23,7 @@ def write_config_paths(repo: GitRepo, paths: object) -> None:
 def test_artifacts_written_where_the_config_says_are_not_documentation_outside_docs(repo: GitRepo, base_sha: str) -> None:
     write_config_paths(repo, DOC_LAYOUT_PATHS)
     repo.write("doc/codewright/status.md", "# status\n")
+    repo.write("doc/codewright/backlog.md", "# backlog\n")
     repo.write("doc/codewright/reviews/2026-12-07-baseline.md", "# baseline\n")
     repo.write("doc/codewright/reviews/plans/step-01-plan.md", "# plan\n")
     repo.commit("docs(workflow): add the status page and the baseline review" + GOOD_BODY)

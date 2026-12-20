@@ -75,7 +75,8 @@ functions.
 
 ## 3. Master plan
 
-With the user, turn the survey into the refactoring master plan at `paths.refactor_plan`:
+With the user, turn the survey into the refactoring master plan at `paths.refactor_plan`, and go
+through the backlog's open entries with them, as the `backlog` skill describes:
 
 - **Steps** group related findings by area and by smell. Each step lists its S-numbers with their
   locations, the files it touches, the boundary the characterization tests will pin, and its risk.

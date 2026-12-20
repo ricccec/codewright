@@ -157,4 +157,8 @@ Nothing else waits for the user. When you approve a stage, start the next one; w
 report it and start the next step of the approved master plan. Never ask the user to approve what
 you have approved: the step plan, a stage, a commit. Stop only for what needs the user: a decision,
 an escalation above, a manual check, a failure, a paid run (see the smoke gate), or the end of the
-plan.
+plan, where you also list the backlog's open entries.
+
+An idea the user raises that the master plan does not hold, or that they want later, goes in the
+backlog with the `backlog` skill. Record it and carry on: it changes neither the plan nor the stage
+in progress until the user takes it into a plan.

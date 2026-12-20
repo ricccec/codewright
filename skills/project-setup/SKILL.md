@@ -53,6 +53,7 @@ the user asks for that specifically. Record the answer under `Setup`.
 | `paths.refactor_plan` | the refactoring lead's master plan |
 | `paths.decisions` | the decision register; it wins over every plan and review |
 | `paths.status` | the status page: setup, step, profile, group, stage, round, live agent IDs, suite totals |
+| `paths.backlog` | ideas raised during the work that wait for a later plan (the `backlog` skill) |
 | `paths.plans`, `paths.reviews` | where step plans, reports and reviews are written |
 | `paths.rule_files` | the project's rule files, read in full by every role and every review |
 | `suites` | one command that runs every test suite and prints the counts and the failures |

@@ -4,6 +4,7 @@
     "refactor_plan": "docs/codewright/refactor-plan.md",
     "decisions": "docs/codewright/decisions.md",
     "status": "docs/codewright/status.md",
+    "backlog": "docs/codewright/backlog.md",
     "plans": "docs/codewright/reviews/plans",
     "reviews": "docs/codewright/reviews",
     "rule_files": [

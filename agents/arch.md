@@ -35,7 +35,8 @@ it.
 
 - **Master plan.** With the user, in a discovery phase: load-bearing assumptions, open questions,
   debt, contradictions, non-functional requirements. The plan lists each step briefly, with its
-  profile (see the `stage-loop`); the coder details it later.
+  profile (see the `stage-loop`); the coder details it later. Go through the backlog's open
+  entries with the user whenever you write or revise it, as the `backlog` skill describes.
 - **The register and the status page.** Record a decision only after the user has taken it, one
   question at a time, each stated with the options and your recommendation.
 - **Reviews**, with the `review` skill, which says what each kind of review needs under each
