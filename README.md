@@ -4,7 +4,7 @@
 
 An opinionated Claude Code plugin for complex software projects.
 
-[Install](#install) • [Getting started](#getting-started) • [How it works](#how-it-works) • [Manifesto](docs/manifesto.md)
+[Install](#install) • [Getting started](#getting-started) • [How it works](docs/workflow.md) • [Manifesto](docs/manifesto.md)
 
 </div>
 
