@@ -1,8 +1,6 @@
 <div align="center">
 
-# Codewright
-
-An opinionated Claude Code plugin for complex software projects.
+<img src="docs/assets/codewright-banner.png" alt="Codewright: an opinionated Claude Code plugin for complex software projects" width="100%">
 
 [Install](#install) • [Getting started](#getting-started) • [How it works](docs/workflow.md) • [Manifesto](docs/manifesto.md)
 
