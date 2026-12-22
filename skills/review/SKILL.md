@@ -1,7 +1,7 @@
 ---
 name: review
 description: Review one stage of the staged build (milestone plan, prepare or refactor, red or characterization tests, build outcome) or an ad hoc scope (commit range, branch, working tree) against the decision register, the conventions and the project's rule files. Writes a review file with a conformance table and ends with FIX, APPROVED or a question for the user.
-argument-hint: "<plan|prepare|refactor|tests|outcome> <milestone> [change] | <commit range> | working tree"
+user-invocable: false
 ---
 
 # Review
