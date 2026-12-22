@@ -140,7 +140,8 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q
 1. [Installing codewright](docs/installation.md)
 2. [The codewright workflow](docs/workflow.md)
 3. [The ideas behind codewright](docs/manifesto.md)
-4. [Troubleshooting](docs/troubleshooting.md)
+4. [Frequently asked questions](docs/faq.md)
+5. [Troubleshooting](docs/troubleshooting.md)
 
 # License
 
