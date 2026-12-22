@@ -2,7 +2,7 @@
 
 <img src="docs/assets/codewright-banner.png" alt="Codewright: an opinionated Claude Code plugin for complex software projects" width="100%">
 
-[Install](#install) • [Getting started](#getting-started) • [How it works](docs/workflow.md) • [Manifesto](docs/manifesto.md)
+[Install](#install) • [Getting started](#getting-started) • [How it works](docs/workflow.md) • [Manifesto](docs/manifesto.md) • [FAQ](docs/faq.md)
 
 </div>
 
