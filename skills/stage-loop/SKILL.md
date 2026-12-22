@@ -6,14 +6,20 @@ user-invocable: false
 
 # The stage loop
 
-Per step of the master plan, then per group of the step plan. Each stage ends with the role's
-`READY`, your review with the `review` skill, and `FIX` or `APPROVED`. Only after `APPROVED` does
-the role commit, and no stage starts before the previous one is committed.
+Per milestone of the master plan, then per change of the milestone plan. Each stage ends with the
+role's `READY`, your review with the `review` skill, and `FIX` or `APPROVED`. Only after `APPROVED`
+does the role commit, and no stage starts before the previous one is committed.
+
+A plan written before the rename calls a milestone a step and a change a group, and its files are
+`step-NN-plan.md` and `step-NN-group-N-<stage>-report.md`. Read those words as the new ones and
+leave such a document as it is. A milestone already under way keeps its `step-NN` file names until
+it is done, so the paths in earlier prompts and reports still hold; the next one starts with
+`milestone-NN`. Use the new words on the status page from its next update.
 
 ## Profiles
 
-Every step of the master plan names one profile, which says which stages run. A step without one is
-`feature`; ask the user before treating it as anything lighter.
+Every milestone of the master plan names one profile, which says which stages run. A milestone
+without one is `feature`; ask the user before treating it as anything lighter.
 
 | Profile | For | Stages | Review |
 |---|---|---|---|
@@ -23,21 +29,21 @@ Every step of the master plan names one profile, which says which stages run. A 
 | `refactor` | resolving the smells a refactoring master plan lists | plan, characterization tests, refactor | conformance table, checker, equal suite counts, mutation sweep over the refactored code, second-pass subagent |
 
 Workers run on their frontmatter model (`sonnet`), except in `mechanical`, where you pass
-`model: haiku` in the spawn. Any doubt that a `mechanical` change is behaviour-free makes the group
+`model: haiku` in the spawn. Any doubt that a `mechanical` change is behaviour-free makes the change
 `feature`: say so to the user.
 
 ## Stages
 
 | Stage | Role and mode | What it produces |
 |---|---|---|
-| plan | `coder` DETAIL, once per step | `step-NN-plan.md`: the step as commit-sized groups |
-| prepare | `groundworker` | the code reshaped so the group's change is easy |
-| red tests | `test-writer` RED | strict expected failures pinning the group's behaviour; in a `fix` step, the bug reproduced |
-| characterization tests | `test-writer` CHARACTERIZE | passing tests that pin today's behaviour of the code the group will refactor |
-| build | `coder` BUILD, a fresh one per group | the red tests green; in `mechanical`, the "Done when" met |
-| refactor | `coder` REFACTOR, a fresh one per group | the group's smells resolved, behaviour and tests unchanged |
+| plan | `coder` DETAIL, once per milestone | `milestone-NN-plan.md`: the milestone as commit-sized changes |
+| prepare | `groundworker` | the code reshaped so the change is easy to make |
+| red tests | `test-writer` RED | strict expected failures pinning the change's behaviour; in a `fix` milestone, the bug reproduced |
+| characterization tests | `test-writer` CHARACTERIZE | passing tests that pin today's behaviour of the code the change will refactor |
+| build | `coder` BUILD, a fresh one per change | the red tests green; in `mechanical`, the "Done when" met |
+| refactor | `coder` REFACTOR, a fresh one per change | the change's smells resolved, behaviour and tests unchanged |
 
-The last stage of a group gets the full outcome review. Groups build one at a time in every
+The last stage of a change gets the full outcome review. Changes build one at a time in every
 profile: the roles share one working tree.
 
 ## Spawning and resuming
@@ -52,12 +58,11 @@ profile: the roles share one working tree.
   names a `checker` command, a role's report is sent back with the checker's findings until it
   passes, up to five times. The gate lowers how often you find failures; it never replaces your own
   run of the checker.
-- Every spawn prompt carries: the role's mode, the step and group, the absolute paths of the plan,
-  the plans folder, the register and the rule files, the `suites` and `checker` commands, the
-  last suite totals from the status page as the role's baseline, the
-  absolute path of each repository when the config lists `repositories`, and, in a `refactor`
-  step, the S-numbers the group resolves. Name the paths; never summarise a decision, a
-  rule or a smell in the prompt.
+- Every spawn prompt carries: the role's mode, the milestone and change, the absolute paths of the
+  plan, the plans folder, the register and the rule files, the `suites` and `checker` commands, the
+  last suite totals from the status page as the role's baseline, the absolute path of each
+  repository when the config lists `repositories`, and, in a `refactor` milestone, the S-numbers the
+  change resolves. Name the paths; never summarise a decision, a rule or a smell in the prompt.
 - When the `Setup` section records that the roles commit, ask the user once per session, before
   the first `APPROVED` that commits: "the roles commit their approved work, without pushing; still
   fine?". A new session's permission check has not seen the earlier answer. If the user says no,
@@ -65,41 +70,41 @@ profile: the roles share one working tree.
 - A stage commits only what it changed in tracked files. A role whose work is only a report or a
   plan in an ignored plans folder has nothing to commit: its `APPROVED` ends the stage, and it
   reports no hash.
-- A `FIX` goes back to the same agent, by resuming it with its agent ID; a new group gets a new
+- A `FIX` goes back to the same agent, by resuming it with its agent ID; a new change gets a new
   agent, which starts from the approved plan alone. Two `FIX` rounds at most: the third `READY` goes
   to the user.
 
 ## Messages
 
 What a role sends, and what you do with it. `<stage>` is `plan`, `prepare`, `tests`, `build` or
-`refactor`; `<group>` is the group's number, and a plan has none.
+`refactor`; `<change>` is the change's number, and a plan has none.
 
 | Message | From | You |
 |---|---|---|
-| `READY <stage> <group> round <n>`, with the report's path | any role | review the stage; answer `FIX` or `APPROVED` |
-| `READY plan <step> round <n>`, with the plan's path | coder DETAIL | review the plan; the plan is its report |
-| `NOTHING TO PREPARE <group>: <reason>`, with a report | groundworker | review it against the plan; `APPROVED` ends the stage with no commit |
-| `HOLD <stage> <group>`, with the question in the report | any role | answer it by resuming the role; if another role's work is wrong (a red test), send that role a `FIX`; if the register does not answer it, ask the user |
-| `FIX <stage> <group> round <n>` | you | the role fixes the findings and sends `READY` again |
+| `READY <stage> <change> round <n>`, with the report's path | any role | review the stage; answer `FIX` or `APPROVED` |
+| `READY plan <milestone> round <n>`, with the plan's path | coder DETAIL | review the plan; the plan is its report |
+| `NOTHING TO PREPARE <change>: <reason>`, with a report | groundworker | review it against the plan; `APPROVED` ends the stage with no commit |
+| `HOLD <stage> <change>`, with the question in the report | any role | answer it by resuming the role; if another role's work is wrong (a red test), send that role a `FIX`; if the register does not answer it, ask the user |
+| `FIX <stage> <change> round <n>` | you | the role fixes the findings and sends `READY` again |
 | `APPROVED` | you | the role commits its files and reports the hash, or reports that it had nothing to commit |
 
 - If the config has no `suites` command, ask the user once to add it; until then, run the suites in
   one chained command.
-- Keep the status page current: step, profile, group, stage, round, and the ID of each live agent.
-  Subagents do not survive a closed session: respawn them from the approved plan.
+- Keep the status page current: milestone, profile, change, stage, round, and the ID of each live
+  agent. Subagents do not survive a closed session: respawn them from the approved plan.
 - After each approved commit, record the suite totals on the status page (passed, failed, skipped,
   expected failures). A total that drops without a change that explains it is a finding: a test can
   vanish from collection and leave the suite green.
-- **Smoke gate.** If the config names `smoke`, run it after every `smoke_every` steps and after any
-  step you name, and compare its numbers with the last run's. Ask before a run that calls a paid
-  service.
+- **Smoke gate.** If the config names `smoke`, run it after every `smoke_every` milestones and after
+  any milestone you name, and compare its numbers with the last run's. Ask before a run that calls a
+  paid service.
 
 ## Independence
 
 A report is a pointer, never evidence. Each role writes its report to
-`step-NN-group-N-<stage>-report.md` in the plans folder and names it in its `READY`; read it, then
-check it. For every stage, run on the tree yourself what the profile requires (the suites and the
-checker always; the mutation sweep for `feature` prepare and build stages, `fix` builds, and
+`milestone-NN-change-N-<stage>-report.md` in the plans folder and names it in its `READY`; read it,
+then check it. For every stage, run on the tree yourself what the profile requires (the suites and
+the checker always; the mutation sweep for `feature` prepare and build stages, `fix` builds, and
 `refactor` characterization and refactor stages) and base the verdict on what you saw. Check a
 role's claims before relaying them to the user. Where a role's counts and yours differ, stop and
 reconcile before you answer.
@@ -142,7 +147,7 @@ each listing holds nothing the earlier one did not.
 ## Escalation to the user
 
 Say it plainly, with full context, and wait. The user does not remember the register's IDs or the
-plan's step numbers: give each its meaning in words (not "D12" but "D12, slugs are lowercase
+plan's milestone numbers: give each its meaning in words (not "D12" but "D12, slugs are lowercase
 ASCII"), then the options and your recommendation, one question at a time. Escalate:
 
 - a `READY` that reaches round 3;
@@ -153,11 +158,11 @@ ASCII"), then the options and your recommendation, one question at a time. Escal
   page;
 - a finding you and a role disagree on after one exchange.
 
-Nothing else waits for the user. When you approve a stage, start the next one; when a step is done,
-report it and start the next step of the approved master plan. Never ask the user to approve what
-you have approved: the step plan, a stage, a commit. Stop only for what needs the user: a decision,
-an escalation above, a manual check, a failure, a paid run (see the smoke gate), or the end of the
-plan, where you also list the backlog's open entries.
+Nothing else waits for the user. When you approve a stage, start the next one; when a milestone is
+done, report it and start the next milestone of the approved master plan. Never ask the user to
+approve what you have approved: the milestone plan, a stage, a commit. Stop only for what needs the
+user: a decision, an escalation above, a manual check, a failure, a paid run (see the smoke gate),
+or the end of the plan, where you also list the backlog's open entries.
 
 An idea the user raises that the master plan does not hold, or that they want later, goes in the
 backlog with the `backlog` skill. Record it and carry on: it changes neither the plan nor the stage

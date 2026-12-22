@@ -7,8 +7,9 @@ argument-hint: "<the idea>"
 # Backlog
 
 The backlog keeps the ideas that come up during the work and do not belong to the current master
-plan: a feature for later, a refactoring a step made visible, a question to revisit. It is not the
-decision register, which holds what is settled, nor the status page, which holds the work in hand.
+plan: a feature for later, a refactoring a milestone made visible, a question to revisit. It is not
+the decision register, which holds what is settled, nor the status page, which holds the work in
+hand.
 
 ## Where it is
 
@@ -26,7 +27,7 @@ Append an entry, numbered after the last one:
 ```markdown
 ## B<n>. <the idea in a few words>
 
-- **Added:** <date>, during <the step and stage in words, or "between plans">
+- **Added:** <date>, during <the milestone and stage in words, or "between plans">
 - **Idea:** <what it is, in the user's terms, with the files or areas it touches if named>
 - **Why:** <what it would improve, or the problem it answers>
 - **State:** open
@@ -36,7 +37,7 @@ Answer in one line: the entry's number and title, and that the build carries on.
 
 ## Keep it
 
-- **State** is `open`, `planned: <the step of the master plan that takes it>`, or
+- **State** is `open`, `planned: <the milestone of the master plan that takes it>`, or
   `dropped: <the user's reason>`. Only the user plans or drops an entry; never delete one.
 - **When a master plan is written or revised**, go through the open entries with the user, one at
   a time: take it into the plan, or leave it open.

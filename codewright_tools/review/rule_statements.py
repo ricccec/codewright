@@ -2,10 +2,10 @@
 
 RULE_STATEMENTS: dict[str, str] = {
     "C1": "the subject is under 100 characters",
-    "C2": "the subject reads type(scope): description, with a scope that is not a step or a phase; type: description where no single module fits",
+    "C2": "the subject reads type(scope): description, with a scope that is not a milestone, a step or a phase; type: description where no single module fits",
     "C3": "the subject is in the imperative mood",
     "C4": "a body explains why",
-    "C6": "no step, phase, group or work-item reference, and no decision ID of the register, in the message",
+    "C6": "no milestone, step, phase, change, group or work-item reference, and no decision ID of the register, in the message",
     "A1": "no print() added to source code",
     "A2": "no commented-out code",
     "A3": "no new unused import",

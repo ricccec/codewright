@@ -33,10 +33,10 @@ The *architect* is the only agent you talk to. It keeps the master plan, records
 take in the decision register, and keeps the status page current, so a later session can pick up
 where this one stopped.
 
-## Steps and groups
+## Milestones and changes
 
-The master plan is a list of **steps**. Each step is split into **groups**, each one a change small
-enough for one commit. Every group goes through the same cycle:
+The master plan is a list of **milestones**. Each milestone is split into **changes**, each small
+enough for one commit. Every change goes through the same cycle:
 
 ```mermaid
 flowchart-elk TD
@@ -54,13 +54,15 @@ flowchart-elk TD
     F -->|Yes| H
 ```
 
-1. **Plan:** once per step, the *architect* hands the step to a *coder*, which breaks it into groups
-   and writes their implementation plan. The *architect* reviews and approves it.
-2. **Prepare:** the *groundworker* reshapes the existing code to make the upcoming change easier, without changing behavior.
-3. **Test:** the *test writer* writes tests for the behaviour the plan states. They must initially fail.
+1. **Plan:** once per milestone, the *architect* hands the milestone to a *coder*, which breaks it
+   into changes and writes their implementation plan. The *architect* reviews and approves it.
+2. **Prepare:** the *groundworker* reshapes the existing code to make the upcoming change easier,
+   without changing behavior.
+3. **Test:** the *test writer* writes tests for the behaviour the plan states. They must initially
+   fail.
 4. **Build:** a fresh *coder* agent implements the functionality until the tests pass.
-5. **Review:** the *architect* checks the result itself. It runs the tests and the checker, plants deliberate bugs to see the tests catch them and goes through the
-   project's rules one by one.
+5. **Review:** the *architect* checks the result itself. It runs the tests and the checker, plants
+   deliberate bugs to see the tests catch them and goes through the project's rules one by one.
 6. **Approve:** commit the changes only after explicit architectural approval.
 
 Every stage ends with a review. Work that doesn't pass goes back to the coding agent with the
@@ -68,13 +70,13 @@ findings, **up to two fix rounds; after that, what is still open comes to you.**
 
 ### The first session
 
-The first time codewright runs in a repository, it proposes a setup before any other work: the project
-config, how codewright's rules fit with the project's own, a baseline review of the code, the
-fitness tests, an optional smoke run and notification. See the
-[installation guide](installation.md) for what it adds to your repository.
+The first time codewright runs in a repository, it proposes a setup before any other work: the
+project config, how codewright's rules fit with the project's own, a baseline review of the code,
+the fitness tests, an optional smoke run and notification. See the [installation
+guide](installation.md) for what it adds to your repository.
 
 ### Profiles
-Not every step needs every stage. Each step of the master plan names a profile:
+Not every milestone needs every stage. Each milestone of the master plan names a profile:
 
 | Profile | For | Stages |
 |---|---|---|
@@ -83,8 +85,9 @@ Not every step needs every stage. Each step of the master plan names a profile:
 | `mechanical` | renames, moves, translations: no behaviour change | plan, build |
 | `refactor` | resolving the smells a refactoring plan lists | plan, tests that pin today's behaviour, refactor |
 
-A step without a profile is a `feature` step. A `feature` or `refactor` review also gets a second
-pass from a reviewer with a fresh context, which sees the change but not the architect's findings.
+A milestone without a profile is a `feature` milestone. A `feature` or `refactor` review also gets a
+second pass from a reviewer with a fresh context, which sees the change but not the architect's
+findings.
 
 ## The two leads
 
@@ -111,8 +114,8 @@ flowchart-elk TD
 claude --agent codewright:arch
 ```
 
-Tell the architect what you want to build. It works out the master plan with you, one step at a
-time, delegates the planning and the implementation of each step, and keeps you informed of
+Tell the architect what you want to build. It works out the master plan with you, one milestone at a
+time, delegates the planning and the implementation of each milestone, and keeps you informed of
 progress. You can also ask it to resume existing work: it reads the status page and tells you where
 things stand.
 
@@ -124,9 +127,10 @@ claude --agent codewright:refactor
 
 Tell the refactoring lead which part of the codebase you want to improve. It agrees the scope with
 you and proposes how many scouts to send. The scouts survey the code for smells, a merger turns
-their reports into one survey, and the lead checks their findings and builds a refactoring plan
-from it with you. Bugs the survey finds are fixed first, as `fix` steps. Each refactoring step then
-pins today's behaviour with tests before any code moves, so it changes structure and nothing else.
+their reports into one survey, and the lead checks their findings and builds a refactoring plan from
+it with you. Bugs the survey finds are fixed first, as `fix` milestones. Each refactoring milestone
+then pins today's behaviour with tests before any code moves, so it changes structure and nothing
+else.
 
 > codewright is designed for complex development tasks, not every coding session. Its workflow adds
 > agents, reviews, tests and coordination, and that costs time and tokens.

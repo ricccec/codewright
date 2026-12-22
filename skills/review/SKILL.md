@@ -1,7 +1,7 @@
 ---
 name: review
-description: Review one stage of the staged build (step plan, prepare or refactor, red or characterization tests, build outcome) or an ad hoc scope (commit range, branch, working tree) against the decision register, the conventions and the project's rule files. Writes a review file with a conformance table and ends with FIX, APPROVED or a question for the user.
-argument-hint: "<plan|prepare|refactor|tests|outcome> <step> [group] | <commit range> | working tree"
+description: Review one stage of the staged build (milestone plan, prepare or refactor, red or characterization tests, build outcome) or an ad hoc scope (commit range, branch, working tree) against the decision register, the conventions and the project's rule files. Writes a review file with a conformance table and ends with FIX, APPROVED or a question for the user.
+argument-hint: "<plan|prepare|refactor|tests|outcome> <milestone> [change] | <commit range> | working tree"
 ---
 
 # Review
@@ -14,44 +14,45 @@ The project's `.claude/codewright.json` gives every path and command below: `pat
 
 ## 1. Kinds of review
 
-The step's profile, in the master plan, says which stages run and what each review needs (see the
-`stage-loop`'s Profiles). Each kind adds checks to the full review of §3 to §6:
+The milestone's profile, in the master plan, says which stages run and what each review needs (see
+the `stage-loop`'s Profiles). Each kind adds checks to the full review of §3 to §6:
 
-- **Plan review** of `step-NN-plan.md` → `step-NN-plan-review.md`. Read the step, every decision it
-  cites, and the code the plan will touch. Check: each group implements what its quoted decision
-  says, and no other decision's behaviour; nothing outside the step; every invariant has a test and
-  a mutation; the step's "Done when" is fully covered; each group carries everything a fresh coder
-  needs; the open questions are real and not answered by the register. There is no code yet: skip
-  §3's runs and §5. The conformance table covers what the plan commits to (names, test shapes,
-  commit scopes); a rule it does not yet decide is N/A with that reason. In a `refactor` step,
-  check instead that every S-number of the step is in exactly one group, and that each group's
-  boundary is one its own refactoring and the later groups' leave in place.
-- **Prepare or refactor review** → `step-NN-group-N-prepare-review.md` or
-  `step-NN-group-N-refactor-review.md`. Plus: the suite counts equal those before the refactor and
-  stay green; `git diff --stat` shows no test file except the mechanical moves the report lists; the
-  size limits hold; each move traces to a line of the group's plan, or in a `refactor` step to an
-  S-number of the group, and to nothing later (preparing for a later group is a finding); a mutation
-  sweep over the moved code, where a behaviour change must fail a test that existed before. Check
-  `NOTHING TO PREPARE` against the plan: name what the plan needs and the code already has. In a
-  `refactor` step, also: every S-number of the group is resolved at its location (read each one);
-  the touched lines meet the conventions; the mutation sweep is killed by the group's
-  characterization tests. This is the group's outcome review.
-- **Red-test review** → `step-NN-group-N-tests-review.md`. Plus: every new test is a strict
+- **Plan review** of `milestone-NN-plan.md` → `milestone-NN-plan-review.md`. Read the milestone,
+  every decision it cites, and the code the plan will touch. Check: each change implements what its
+  quoted decision says, and no other decision's behaviour; nothing outside the milestone; every
+  invariant has a test and a mutation; the milestone's "Done when" is fully covered; each change
+  carries everything a fresh coder needs; the open questions are real and not answered by the
+  register. There is no code yet: skip §3's runs and §5. The conformance table covers what the plan
+  commits to (names, test shapes, commit scopes); a rule it does not yet decide is N/A with that
+  reason. In a `refactor` milestone, check instead that every S-number of the milestone is in
+  exactly one change, and that each change's boundary is one its own refactoring and the later
+  changes' leave in place.
+- **Prepare or refactor review** → `milestone-NN-change-N-prepare-review.md` or
+  `milestone-NN-change-N-refactor-review.md`. Plus: the suite counts equal those before the refactor
+  and stay green; `git diff --stat` shows no test file except the mechanical moves the report lists;
+  the size limits hold; each move traces to a line of the change's plan, or in a `refactor`
+  milestone to an S-number of the change, and to nothing later (preparing for a later change is a
+  finding); a mutation sweep over the moved code, where a behaviour change must fail a test that
+  existed before. Check `NOTHING TO PREPARE` against the plan: name what the plan needs and the code
+  already has. In a `refactor` milestone, also: every S-number of the change is resolved at its
+  location (read each one); the touched lines meet the conventions; the mutation sweep is killed by
+  the change's characterization tests. This is the change's outcome review.
+- **Red-test review** → `milestone-NN-change-N-tests-review.md`. Plus: every new test is a strict
   expected failure that fails on its assertion, and the suites stay green; run the new tests with
   the markers ignored (pytest: `--runxfail`) and read each failure, which must be the assertion the
   report names and not an import or a fixture; each test pins a behaviour the plan states, with a
-  decision it cites, at a boundary and not an internal; none is green already. In a `fix` step, the
-  test reproduces the bug as the report describes it.
-- **Characterization-test review** → `step-NN-group-N-tests-review.md`. Plus: every new test
-  passes on the current code, and no production file changed; each pins a boundary the group's
-  refactoring does not move, not an internal it renames or splits; coverage of the files the group
+  decision it cites, at a boundary and not an internal; none is green already. In a `fix` milestone,
+  the test reproduces the bug as the report describes it.
+- **Characterization-test review** → `milestone-NN-change-N-tests-review.md`. Plus: every new test
+  passes on the current code, and no production file changed; each pins a boundary the change's
+  refactoring does not move, not an internal it renames or splits; coverage of the files the change
   touches, before and after, with every branch the refactoring touches exercised; a mutation sweep
   over those branches, each mutant killed by a test for its own reason. A behaviour the tests
   pin that looks like a bug is a finding for the user, not a reason to change the test.
-- **Outcome review** of the coder's uncommitted tree → `step-NN-group-N-outcome-review.md`. Plus:
-  the report's claims hold (counts, markers removed, mutants killed, "Done when"); the diff matches
-  the approved plan, or the deviation is explained; the build's mutation sweep kills what the red
-  tests were written to kill.
+- **Outcome review** of the coder's uncommitted tree → `milestone-NN-change-N-outcome-review.md`.
+  Plus: the report's claims hold (counts, markers removed, mutants killed, "Done when"); the diff
+  matches the approved plan, or the deviation is explained; the build's mutation sweep kills what
+  the red tests were written to kill.
 - **Mechanical changes.** A `mechanical` change that touches only comments and docstrings of Python
   files is proved by `codewright-comment-diff --base <rev>`, which compares the code with all prose
   stripped; for any other mechanical change, read a sample of the diff.
@@ -78,14 +79,14 @@ Stage reviews go in the plans folder.
   and the `CLAUDE.md` of every folder the scope touches. Their headings and bullets are the rows of
   the conformance table. This skill keeps no checklist of its own: a paraphrase drops rules.
 - **Run, on the tree yourself, never trusting a report:** the `suites` command, in the review copy
-  the `stage-loop` describes, compared with the last totals; the `checker` command on the scope, whose every FAIL is a finding and whose PASS
-  answers only what a script can decide (an untracked file the role's report does not list is the
-  user's, outside the scope: a FAIL on it is no finding, and the file stays untouched); and the
-  mutation sweep the profile requires, with
-  `codewright-mutate` as the `stage-loop` describes. A mutant must fail its test for its own
-  reason: read its failure detail; one that crashes the run proves nothing.
-- **The role's report** (`step-NN-group-N-<stage>-report.md`): its counts, file list and claims
-  must match what you ran and what the diff holds.
+  the `stage-loop` describes, compared with the last totals; the `checker` command on the scope,
+  whose every FAIL is a finding and whose PASS answers only what a script can decide (an untracked
+  file the role's report does not list is the user's, outside the scope: a FAIL on it is no finding,
+  and the file stays untouched); and the mutation sweep the profile requires, with
+  `codewright-mutate` as the `stage-loop` describes. A mutant must fail its test for its own reason:
+  read its failure detail; one that crashes the run proves nothing.
+- **The role's report** (`milestone-NN-change-N-<stage>-report.md`): its counts, file list and
+  claims must match what you ran and what the diff holds.
 - A strict expected failure that now passes means its target landed: the marker must come off in
   the same change. A guard that now fails is a regression and blocks.
 - Before anything that costs the user money (paid model calls, a paid environment), ask.
@@ -104,7 +105,7 @@ For every finding, read the code and cite `file:line`. Label anything not verifi
 
 ## 5. Second pass, in a fresh context
 
-Required in a `feature` or `refactor` step. Before writing, spawn **one** `general-purpose`
+Required in a `feature` or `refactor` milestone. Before writing, spawn **one** `general-purpose`
 subagent with a clean context and `model: sonnet`; without a model it inherits yours. Give it only
 the scope and this brief, never your findings:
 
@@ -121,7 +122,7 @@ dropped with a line saying why. Record "second pass: N extra findings, M confirm
 
 English. Sections:
 
-1. **Header**: kind, date, scope (range or working tree at SHA), step, group, profile.
+1. **Header**: kind, date, scope (range or working tree at SHA), milestone, change, profile.
 2. **Summary**: the verdict in two or three lines, and the blocking findings.
 3. **Findings**, most severe first: severity (**B** blocks, **S** fix within this stage, **N**
    note), `file:line`, what is wrong, why (the decision or the rule), the direction of the fix. No
@@ -140,8 +141,8 @@ English. Sections:
 ## 7. Verdict and hand-off
 
 - **S or B findings:** resume the role that reported, by its agent ID, with
-  `FIX <stage> <group> round <n>`, each finding with `file:line` and the direction of the fix, and
-  the review's path. It answers with `READY <stage> <group> round <n+1>` and does not commit.
+  `FIX <stage> <change> round <n>`, each finding with `file:line` and the direction of the fix, and
+  the review's path. It answers with `READY <stage> <change> round <n+1>` and does not commit.
 - **No S or B:** resume it with `APPROVED`. It commits only its own files and reports the hash;
   check the commit as the `stage-loop` describes (its files against the report,
   `codewright-check` on it, its tree equal to the review copy).

@@ -29,7 +29,8 @@ refactorings.
 4. Write `<reviews>/<date>-baseline.md` from the reports' `## Baseline` sections: the modules and
    what each owns, the files and functions over the size limits, the test suites with their counts
    and what they leave uncovered, the boundaries the code keeps or breaks, and the debt the survey
-   shows is worth a step of its own. Name each fact with `file:line` and the report it came from.
+   shows is worth a milestone of its own. Name each fact with `file:line` and the report it came
+   from.
 5. Hand back one line: the two paths, the count of merged findings by severity, and the count of
    rows you merged.
 

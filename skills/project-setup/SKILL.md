@@ -36,31 +36,31 @@ repository's own documentation folder instead: if it has `doc/` and no `docs/`, 
 `doc/codewright/`. Name what you found and what you propose for each key, and write no artifact
 until the user confirms it.
 
-Ask whether the user wants codewright's files committed with the project. Then run
-`git check-ignore -v` on `.claude/codewright.json` and on each artifact path you propose. If the
-`.gitignore` matches the answer, move on; if not, name the mismatch (the rule that ignores a file
-the user wants committed, or a file that would be committed against their wish) and propose the
-change. A file inside an ignored folder needs the folder's contents ignored instead, `**/.claude/*`
-in place of `**/.claude`, before `!**/.claude/codewright.json` can bring it back. A committed
-config holds paths relative to the repository; one outside it, such as the user's global
-`CLAUDE.md`, works only on this machine: say so. Whatever the answer, propose ignoring the plans
-folder: its step plans, reports and stage reviews are throwaway, and it is never committed unless
-the user asks for that specifically. Record the answer under `Setup`.
+Ask whether the user wants codewright's files committed with the project. Then run `git check-ignore
+-v` on `.claude/codewright.json` and on each artifact path you propose. If the `.gitignore` matches
+the answer, move on; if not, name the mismatch (the rule that ignores a file the user wants
+committed, or a file that would be committed against their wish) and propose the change. A file
+inside an ignored folder needs the folder's contents ignored instead, `**/.claude/*` in place of
+`**/.claude`, before `!**/.claude/codewright.json` can bring it back. A committed config holds paths
+relative to the repository; one outside it, such as the user's global `CLAUDE.md`, works only on
+this machine: say so. Whatever the answer, propose ignoring the plans folder: its milestone plans,
+reports and stage reviews are throwaway, and it is never committed unless the user asks for that
+specifically. Record the answer under `Setup`.
 
 | Key | What it is |
 |---|---|
-| `paths.master_plan` | the architect's master plan: one short entry per step, each with its profile |
+| `paths.master_plan` | the architect's master plan: one short entry per milestone, each with its profile |
 | `paths.refactor_plan` | the refactoring lead's master plan |
 | `paths.decisions` | the decision register; it wins over every plan and review |
-| `paths.status` | the status page: setup, step, profile, group, stage, round, live agent IDs, suite totals |
+| `paths.status` | the status page: setup, milestone, profile, change, stage, round, live agent IDs, suite totals |
 | `paths.backlog` | ideas raised during the work that wait for a later plan (the `backlog` skill) |
-| `paths.plans`, `paths.reviews` | where step plans, reports and reviews are written |
+| `paths.plans`, `paths.reviews` | where milestone plans, reports and reviews are written |
 | `paths.rule_files` | the project's rule files, read in full by every role and every review |
 | `suites` | one command that runs every test suite and prints the counts and the failures |
 | `checker` | a command that exits non-zero when a change breaks a rule a script can decide; the report gate runs it on every role's report. The default, `codewright-check --range HEAD..HEAD --working-tree`, checks uncommitted work against the conventions and the commit rules. Its code rules read Python only; in other languages it checks commits and files, so a project with its own linter names it here, chained after it |
 | `checker_disable` | optional: the IDs of the checker's rules the project overrides (part 2). Each one reports N/A with the reason, and an ID the checker does not know stops it with an error |
 | `smoke` | optional: the command of the smoke run (part 5) |
-| `smoke_every` | optional: the smoke gate's cadence, in steps |
+| `smoke_every` | optional: the smoke gate's cadence, in milestones |
 | `repositories` | optional: the git repositories the work spans, relative to this one (`"."` for itself); without it, this repository alone. The report gate runs `checker` in each |
 | `notify` | optional: a command run when the session needs the user (part 6); it gets the message in `CODEWRIGHT_NOTIFICATION` |
 
@@ -112,7 +112,7 @@ user leaves open stays open on the status page, and no role is spawned until it 
 A review of the code as it is, written to `<reviews>/<YYYY-MM-DD>-baseline.md`, that later reviews
 compare against: the modules and what each owns, the files and functions over the conventions'
 size limits, the test suites with their counts and what they leave uncovered, the boundaries the
-code keeps or breaks, and the debt worth a step of its own. Name each finding with `file:line`.
+code keeps or breaks, and the debt worth a milestone of its own. Name each finding with `file:line`.
 
 On a codebase over about 3,000 lines, propose that read-only agents do the reading, one per module
 in parallel, and that you merge their reports. Spawn them as `general-purpose` with
@@ -139,21 +139,21 @@ Tests of the design, not of behaviour, in the project's own test framework:
   user which are; the budget skips those, and the test names each skipped path with its reason.
 - **Architecture tests** for each boundary the register states: what may import what, what a layer
   may not know. A boundary the code breaks today is a strict expected failure naming the decision,
-  so the step that fixes it removes the marker.
+  so the milestone that fixes it removes the marker.
 
-When the config lists `repositories`, the tests live in this repository and measure every
-repository in its language: one allowlist, run by `suites`. A step that shrinks a sibling's entry
-then commits the lowered size here too. A repository in another language gets its own size budget
-and architecture tests, in its own framework: function sizes and imports need that language's
-parser. Say which repositories each test covers.
+When the config lists `repositories`, the tests live in this repository and measure every repository
+in its language: one allowlist, run by `suites`. A milestone that shrinks a sibling's entry then
+commits the lowered size here too. A repository in another language gets its own size budget and
+architecture tests, in its own framework: function sizes and imports need that language's parser.
+Say which repositories each test covers.
 
 ## 5. The smoke run
 
 A command that starts the system as a user meets it and runs a few end-to-end scenarios, each
 printing what it checked, and that compares its numbers with the last run's. Propose the scenarios
 from what the system does; keep them few and fast. The `stage-loop` runs it every `smoke_every`
-steps, and after any step you name. A scenario that calls a paid service needs the user's yes before
-each run.
+milestones, and after any milestone you name. A scenario that calls a paid service needs the user's
+yes before each run.
 
 ## 6. The notification
 

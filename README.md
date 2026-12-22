@@ -85,25 +85,25 @@ Describe what you want to build or improve. codewright will help define the scop
 
 codewright treats software development as a sequence of small, independently reviewable units of work.
 
-A project is organized into **steps**, each containing one or more **groups**. Each group goes through a controlled development cycle:
+A project is organized into **milestones**, each containing one or more **changes**. Each change goes through a controlled development cycle:
 
 ```mermaid
 flowchart-elk TD
     P["Project"]
-    P --> S1["Step 1"]
-    P --> S2["Step 2"]
-    P --> S3["Step 3"]
+    P --> S1["Milestone 1"]
+    P --> S2["Milestone 2"]
+    P --> S3["Milestone 3"]
 
-    S1 --> G11["Group 1"]
-    S1 --> G12["Group 2"]
-    S1 --> G13["Group 3"]
+    S1 --> G11["Change 1"]
+    S1 --> G12["Change 2"]
+    S1 --> G13["Change 3"]
 
     G11 --> I1["Implementation"]
     G11 --> I2["Tests"]
     G11 --> I3["Review"]
 ```
 
-Groups are handled by small teams of specialized agents, orchestrated by an architect who reports to you. The architect maintains the master plan, tracks progress, and records important decisions.
+Changes are handled by small teams of specialized agents, orchestrated by an architect who reports to you. The architect maintains the master plan, tracks progress, and records important decisions.
 
 ```mermaid
 flowchart-elk TD

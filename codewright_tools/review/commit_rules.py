@@ -10,12 +10,14 @@ from codewright_tools.review.review_input import ReviewInput
 SECTION = "Commits"
 MAX_SUBJECT_LENGTH = 99
 SUBJECT_SHAPE: re.Pattern[str] = re.compile(r"^(?P<type>[a-z]+)(\((?P<scope>[^)]+)\))?: (?P<text>\S.*)$")
-PLAN_SCOPE: re.Pattern[str] = re.compile(r"\b(step|phase|plan)(\b|\d)|\b\d+[a-z]\b", re.IGNORECASE)
+PLAN_SCOPE: re.Pattern[str] = re.compile(r"\b(milestone|step|phase|plan)(\b|\d)|\b\d+[a-z]\b", re.IGNORECASE)
 PLAN_REFERENCES: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\bmilestones?\s+\d", re.IGNORECASE),
     re.compile(r"\bsteps?\s+\d", re.IGNORECASE),
     re.compile(r"\bphase\s+\d", re.IGNORECASE),
     re.compile(r"\bwork item \d", re.IGNORECASE),
     re.compile(r"\bGroup [A-Z]\b"),
+    re.compile(r"\bChange [A-Z]\d*\b"),
 )
 NON_IMPERATIVE_ENDINGS: tuple[str, ...] = ("ed", "ing", "s")
 IMPERATIVE_DESPITE_ENDING: frozenset[str] = frozenset(
@@ -47,7 +49,7 @@ def find_bad_subject_shape(commit: Commit) -> str | None:
         return "subject is not type(scope): text"
     scope: str | None = shape.group("scope")
     if scope and PLAN_SCOPE.search(scope):
-        return f"scope '{scope}' names a plan step or phase"
+        return f"scope '{scope}' names a plan milestone, step or phase"
     return None
 
 

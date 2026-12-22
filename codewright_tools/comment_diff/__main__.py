@@ -42,7 +42,7 @@ def judge_every_changed_file(arguments: argparse.Namespace) -> list[FileVerdict]
     digit_files: set[str] = set(arguments.allow_digit_changes)
     for changed in list_changed_files(arguments.base, arguments.repo):
         if arguments.prefixes and not changed.path.startswith(tuple(arguments.prefixes)):
-            verdicts.append(FileVerdict(changed.path, ("the file is outside the paths of the group",)))
+            verdicts.append(FileVerdict(changed.path, ("the file is outside the paths of the change",)))
         elif not changed.path.endswith(PYTHON_SUFFIX):
             differences: tuple[str, ...] = () if changed.path in allowed else ("the file is not Python and is not allowed",)
             verdicts.append(FileVerdict(changed.path, differences))

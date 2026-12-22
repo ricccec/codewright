@@ -1,8 +1,8 @@
 # Installing codewright
 
-codewright is a Claude Code plugin. It adds two lead agents and the specialised subagents they coordinate. This page covers what you need,
-how to install it or try it without installing, what it adds to your repository, and how to
-remove it.
+codewright is a Claude Code plugin. It adds two lead agents and the specialised subagents they
+coordinate. This page covers what you need, how to install it or try it without installing, what it
+adds to your repository, and how to remove it.
 
 ## Requirements
 
@@ -53,7 +53,7 @@ until you agree, and a part you decline is recorded as declined.
 | Path | Purpose |
 |---|---|
 | `.claude/codewright.json` | The project config: where the artifacts live, the test command, the checker command. |
-| `docs/codewright/` | The master plan, the decision register, the status page, and the step plans, reports and reviews. |
+| `docs/codewright/` | The master plan, the decision register, the status page, and the milestone plans, reports and reviews. |
 | Your test suites | Fitness tests of the design, a size budget and architecture tests, added when you approve them. |
 | `.claude/settings.local.json` | Optional: the Concise output style for this repository's sessions. |
 
@@ -67,7 +67,7 @@ flowchart-elk TD
     C --> D["Master plan"]
     C --> E["Decision register"]
     C --> F["Status page"]
-    C --> G["Step plans, reports and reviews"]
+    C --> G["Milestone plans, reports and reviews"]
 
     I["Your test suites"]
     I --> J["Size budget"]
@@ -80,8 +80,8 @@ A few things setup settles with you:
   codewright uses those rather than starting new ones. If it uses `doc/` instead of `docs/`, the
   artifacts go under `doc/codewright/`.
 - **Committed or local.** Setup asks whether codewright's files are committed with the project and
-  checks your `.gitignore` against the answer. The step plans, reports and reviews are throwaway:
-  that folder is never committed unless you ask for it.
+  checks your `.gitignore` against the answer. The milestone plans, reports and reviews are
+  throwaway: that folder is never committed unless you ask for it.
 - **Commits.** Setup asks whether the agents may commit their own approved work. They never push.
 
 ## Uninstall

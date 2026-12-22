@@ -42,9 +42,10 @@ body is good.
 - **The body explains why**: what was wrong before, and what that cost. The diff already shows what
   changed; it can never show what was broken.
 - **The scope is a module, package, feature or component**: a name that still means something in a
-  year. Never a step, a group, a phase or a plan's name, in the scope or anywhere in the message;
-  plans are throwaway, history is not. Never cite a register's decision ID either: state the
-  decision in the body, in words, and only where it says something the rest of the body does not.
+  year. Never a milestone, a change number, a phase or a plan's name, in the scope or anywhere in
+  the message; plans are throwaway, history is not. Never cite a register's decision ID either:
+  state the decision in the body, in words, and only where it says something the rest of the body
+  does not.
 
 ## Making the commit
 

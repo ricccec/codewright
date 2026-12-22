@@ -56,7 +56,7 @@ def test_a_changed_line_of_code_exits_one_and_names_the_file(repo: Path, capsys:
 
 def test_a_file_outside_the_prefixes_fails(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """
-      - A change to a file outside the paths of the group
+      - A change to a file outside the paths of the change
         - exits one and says the file is outside
     """
 
@@ -65,7 +65,7 @@ def test_a_file_outside_the_prefixes_fails(repo: Path, capsys: pytest.CaptureFix
     code: int = main(["--repo", str(repo), "other/"])
 
     assert code == BROKEN_EXIT_CODE
-    assert "outside the paths of the group" in capsys.readouterr().out
+    assert "outside the paths of the change" in capsys.readouterr().out
 
 
 def test_a_file_that_is_not_python_fails_unless_allowed(repo: Path) -> None:

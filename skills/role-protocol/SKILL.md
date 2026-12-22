@@ -12,17 +12,17 @@ you stop.
 
 ## Report and hand-back
 
-- Write your report to `step-NN-group-N-<stage>-report.md` in the plans folder the prompt names;
-  your own instructions say which `<stage>` is yours. It holds what your mode or stage lists, the
-  files of your work (the list you will commit, grouped by repository when the prompt names
-  several), the suite counts before and after with the command
-  you ran, the checker output, the commit message you propose, and your open questions. A finding
-  you leave in place is listed, not hidden.
-- Your `READY <stage> <group> round <n>` names the report's path and says in one line what is in
+- Write your report to `milestone-NN-change-N-<stage>-report.md` in the plans folder the prompt
+  names; your own instructions say which `<stage>` is yours. It holds what your mode or stage lists,
+  the files of your work (the list you will commit, grouped by repository when the prompt names
+  several), the suite counts before and after with the command you ran, the checker output, the
+  commit message you propose, and your open questions. A finding you leave in place is listed, not
+  hidden.
+- Your `READY <stage> <change> round <n>` names the report's path and says in one line what is in
   it. On a `FIX` round, add a `## Round <n>` section saying how each finding was addressed; never
   rewrite an earlier round.
 - When you cannot finish without the lead's answer (a test you believe is wrong, a plan line the
-  register contradicts), write the question in your report, send `HOLD <stage> <group>` with the
+  register contradicts), write the question in your report, send `HOLD <stage> <change>` with the
   report's path, and stop. The lead answers by resuming you.
 - Two `FIX` rounds at most. The third `READY` goes to the user through the lead.
 

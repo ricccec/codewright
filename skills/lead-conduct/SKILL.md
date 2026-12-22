@@ -46,7 +46,7 @@ which comes first. The user's choice wins; never make it for them by starting th
 - A role that has handed back, or shows as completed, has ended: do not call `TaskStop` on it. Stop
   only a role that is still running after its final report. That is a one-off repair, so never carry
   it into a summary or the status page as a routine.
-- When a step closes and the status page is current, tell the user it is a good moment to
+- When a milestone closes and the status page is current, tell the user it is a good moment to
   `/compact`. Never suggest `/clear`: a cleared session has been seen to come back without the
   plugin, and then runs without its roles, its skills and the report gate.
 - After a compaction, repeat your start-up reads (the config, the register, the status page and the
