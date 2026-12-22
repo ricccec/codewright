@@ -19,7 +19,7 @@ Under tmux, title sequences also need `set -g allow-passthrough on` (tmux 3.3 or
 ## The agent no longer follows the workflow after `/clear`
 
 In some rare cases, `/clear` might drop the plugin from a long-running session, leaving a plain Claude
-Code session that no longer knows the roles or the rules. The leads agent might suggest you to use `/compact` instead,
+Code session that no longer knows the roles or the rules. The leads might suggest using `/compact` instead,
 which frees most of the context and keeps the session's agent.
 
 If it happens, start a new session with `claude --agent codewright:arch` or

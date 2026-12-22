@@ -77,7 +77,7 @@ claude --agent codewright:arch
 claude --agent codewright:refactor
 ```
 
-Describe what you want to build or improve. codewright will help define the scope, establish a plan, and coordinate the work.
+Describe what you want to build or improve. codewright will help define the scope, establish a plan, and coordinate the work. See the [FAQ](docs/faq.md) if you're not convinced yet.
 
 # How it works
 
