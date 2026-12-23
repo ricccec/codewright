@@ -55,7 +55,7 @@ until you agree, and a part you decline is recorded as declined.
 | `.claude/codewright.json` | The project config: where the artifacts live, the test command, the checker command. |
 | `docs/codewright/` | The master plan, the decision register, the status page, and the milestone plans, reports and reviews. |
 | Your test suites | Fitness tests of the design, a size budget and architecture tests, added when you approve them. |
-| `.claude/settings.local.json` | Optional: the Concise output style for this repository's sessions. |
+| `.claude/settings.local.json` | Optional: the Concise output style and the 1-hour prompt cache for this repository's sessions. |
 
 ```mermaid
 flowchart-elk TD

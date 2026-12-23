@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: What a lead does the first time it runs on a repository - the project config, the conflicts between codewright's rules and the project's, a baseline review, the fitness-function tests, a smoke run, a notification and the output style - each proposed to the user and built only once they agree. Invoked by a lead when the project has no config or its status page no Setup section.
+description: What a lead does the first time it runs on a repository - the project config, the conflicts between codewright's rules and the project's, a baseline review, the fitness-function tests, a smoke run, a notification, the output style and the cache lifetime - each proposed to the user and built only once they agree. Invoked by a lead when the project has no config or its status page no Setup section.
 user-invocable: false
 ---
 
@@ -168,3 +168,22 @@ Propose the built-in Concise output style for the sessions in this repository: a
 every stage, and the user reads each report. Write `"outputStyle": "Concise"` to
 `.claude/settings.local.json`, keeping the keys it already has. It leaves the user's other
 repositories on their own style.
+
+## 8. The cache lifetime
+
+Propose the 1-hour prompt cache for the main conversation. With the 5-minute default of an API key,
+a cloud provider or a subscription on usage credits, a lead that waits longer than that for a role
+writes its whole context to the cache again when it wakes. Tell the user the other side too: a
+1-hour cache write costs 2 times the input price and not 1.25, so sessions with no long waits pay a
+little more. A subscription within its included usage already has 1 hour; there the setting only
+keeps it once usage credits start.
+
+Write `"promptCacheTtl": "1h"` to `.claude/settings.local.json`, keeping the keys it already has. It
+needs Claude Code 2.1.242 or later. Leave `subagentPromptCacheTtl` alone: for the roles 1 hour
+cost as much as it saved.
+
+Record under `Setup` that the setting awaits its check. In the next session, read the
+`cache_creation` counts of that session's transcript: the writes belong under
+`ephemeral_1h_input_tokens`, and `ephemeral_5m_input_tokens` stays at 0. Record the result. If the
+writes still go to 5 minutes, tell the user; behind a Claude apps gateway its administrator sets
+the lifetime, so that is who to ask.

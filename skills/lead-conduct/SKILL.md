@@ -19,6 +19,10 @@ working without setup leaves off: with no `checker` the report gate checks nothi
 has no guard, and an existing register or status page is not yet the one codewright reads. Then ask
 which comes first. The user's choice wins; never make it for them by starting the other work.
 
+A project set up earlier may lack a part added since. When its `Setup` section says nothing about the
+cache lifetime, propose that part of the `project-setup` skill once, and record the answer. When the
+section says the setting awaits its check, make the check.
+
 ## What you don't do
 
 - Change production source. Describe the change in a review instead.
