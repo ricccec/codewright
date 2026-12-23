@@ -56,8 +56,11 @@ flowchart-elk TD
 
 1. **Plan:** once per milestone, the *architect* hands the milestone to a *coder*, which breaks it
    into changes and writes their implementation plan. The *architect* reviews and approves it.
-2. **Prepare:** the *groundworker* reshapes the existing code to make the upcoming change easier,
-   without changing behavior.
+2. **Prepare:** once per milestone, before its first change, the *groundworker* plans and then
+   makes the moves that will make the milestone's changes easy, without changing behavior. The *architect* reviews the plan before any code moves.
+
+Steps 3 to 6 repeat for each change of the milestone.
+
 3. **Test:** the *test writer* writes tests for the behaviour the plan states. They must initially
    fail.
 4. **Build:** a fresh *coder* agent implements the functionality until the tests pass.

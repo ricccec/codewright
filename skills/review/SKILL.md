@@ -27,14 +27,21 @@ the `stage-loop`'s Profiles). Each kind adds checks to the full review of §3 to
   reason. In a `refactor` milestone, check instead that every S-number of the milestone is in
   exactly one change, and that each change's boundary is one its own refactoring and the later
   changes' leave in place.
+- **Prepare-plan review** of `milestone-NN-change-0-prepare-plan.md` →
+  `milestone-NN-change-0-prepare-plan-review.md`. There is no code yet: skip §3's runs and §5.
+  Check: every move names the change that needs it, or a smell by S-number and `file:line` that
+  stands in that change's way, and the change does need it; nothing reaches past the touched files
+  and their direct callers and callees; no move prepares for a feature outside the milestone; the
+  coverage list is true (read the tests it cites, and look for the ones it says are missing); the
+  plan lines affected are complete. Check `NOTHING TO PREPARE 0` against each change: name what it
+  needs and where the code already has it.
 - **Prepare or refactor review** → `milestone-NN-change-N-prepare-review.md` or
   `milestone-NN-change-N-refactor-review.md`. Plus: the suite counts equal those before the refactor
   and stay green; `git diff --stat` shows no test file except the mechanical moves the report lists;
-  the size limits hold; each move traces to a line of the change's plan, or in a `refactor`
-  milestone to an S-number of the change, and to nothing later (preparing for a later change is a
-  finding); a mutation sweep over the moved code, where a behaviour change must fail a test that
-  existed before. Check `NOTHING TO PREPARE` against the plan: name what the plan needs and the code
-  already has. In a `refactor` milestone, also: every S-number of the change is resolved at its
+  the size limits hold; each move traces to a line of the approved prepare plan (for change 0) or
+  of the amendment (for a later change), or in a `refactor` milestone to an S-number of the change,
+  and to nothing else; a mutation sweep over the moved code, where a behaviour change must fail a
+  test that existed before. In a `refactor` milestone, also: every S-number of the change is resolved at its
   location (read each one); the touched lines meet the conventions; the mutation sweep is killed by
   the change's characterization tests. This is the change's outcome review.
 - **Red-test review** → `milestone-NN-change-N-tests-review.md`. Plus: every new test is a strict

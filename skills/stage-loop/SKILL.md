@@ -23,7 +23,7 @@ without one is `feature`; ask the user before treating it as anything lighter.
 
 | Profile | For | Stages | Review |
 |---|---|---|---|
-| `feature` | new behaviour, contract changes | plan, prepare, red tests, build | conformance table, checker, suites, mutation sweep, second-pass subagent |
+| `feature` | new behaviour, contract changes | plan, prepare, characterization tests, red tests, build | conformance table, checker, suites, mutation sweep, second-pass subagent |
 | `fix` | a bug with a known cause | plan, red tests, build | conformance table, checker, suites, mutation of the changed lines |
 | `mechanical` | translation, renames, moves, citation mapping: no behaviour change | plan, build | checker, suites, and a read of a sample of the diff |
 | `refactor` | resolving the smells a refactoring master plan lists | plan, characterization tests, refactor | conformance table, checker, equal suite counts, mutation sweep over the refactored code, second-pass subagent |
@@ -37,14 +37,50 @@ Workers run on their frontmatter model (`sonnet`), except in `mechanical`, where
 | Stage | Role and mode | What it produces |
 |---|---|---|
 | plan | `coder` DETAIL, once per milestone | `milestone-NN-plan.md`: the milestone as commit-sized changes |
-| prepare | `groundworker` | the code reshaped so the change is easy to make |
+| prepare | `groundworker` PLAN, then PREPARE, once per milestone as change 0 | the code the milestone touches reshaped so its changes are easy to make |
 | red tests | `test-writer` RED | strict expected failures pinning the change's behaviour; in a `fix` milestone, the bug reproduced |
-| characterization tests | `test-writer` CHARACTERIZE | passing tests that pin today's behaviour of the code the change will refactor |
+| characterization tests | `test-writer` CHARACTERIZE | passing tests that pin today's behaviour of the code the change will refactor; in a `feature` milestone, only the boundaries the prepare plan's coverage leaves open, and only when there are any |
 | build | `coder` BUILD, a fresh one per change | the red tests green; in `mechanical`, the "Done when" met |
 | refactor | `coder` REFACTOR, a fresh one per change | the change's smells resolved, behaviour and tests unchanged |
 
 The last stage of a change gets the full outcome review. Changes build one at a time in every
 profile: the roles share one working tree.
+
+## Prepare (change 0)
+
+In a `feature` milestone, preparation runs once, after the milestone plan is approved and before
+change 1, as change 0:
+
+1. Spawn the groundworker in Mode PLAN. It writes `milestone-NN-change-0-prepare-plan.md`: the
+   moves, each tied to the change that needs it or to a smell in that change's way; the smells it
+   noticed and left; the coverage of the boundaries the moves cross; the milestone plan's names the
+   moves change. Review it with the `review` skill. A `NOTHING TO PREPARE 0` you approve ends change
+   0 with no commit.
+2. If the coverage list names a boundary no test pins, spawn the test writer in CHARACTERIZE for
+   those boundaries alone, and review and commit its tests first.
+3. Resume the same groundworker in Mode PREPARE, naming the characterization tests committed since
+   its plan. Review its report as a prepare stage.
+4. Name the change-0 prepare plan in every later spawn prompt of the milestone, so the roles read
+   the names it changed. List its noticed smells when you report the milestone done; those the
+   user wants go in the backlog.
+
+A milestone whose plan touches many files may get smell scouts first: spawn them yourself, on the
+touched files, as the refactoring lead does, and name their reports in the groundworker's prompt.
+The groundworker spawns nothing.
+
+A `feature` milestone already under way when this rule came in keeps its per-change prepare until
+it is done.
+
+## Amending a milestone plan
+
+A role that finds the approved milestone plan wrong or impossible sends `HOLD` with the plan line,
+the reason and a fix it proposes. If the register and the master plan settle it, append an
+`## Amendment <n>` section to the milestone plan: what changes, and which changes it touches; never
+rewrite the approved text. If it goes against a decision or the master plan, ask the user, record
+the decision, then amend. Committed changes stay as they are: if one is now wrong, the amendment
+adds a change that fixes it. If the amendment needs reshaping change 0 did not do, spawn the
+groundworker in Mode PREPARE for that change alone, with the amendment as its plan. Every later spawn
+prompt names the amended plan.
 
 ## Spawning and resuming
 
@@ -76,14 +112,15 @@ profile: the roles share one working tree.
 
 ## Messages
 
-What a role sends, and what you do with it. `<stage>` is `plan`, `prepare`, `tests`, `build` or
-`refactor`; `<change>` is the change's number, and a plan has none.
+What a role sends, and what you do with it. `<stage>` is `plan`, `prepare-plan`, `prepare`,
+`tests`, `build` or `refactor`; `<change>` is the change's number, 0 for a milestone's preparation,
+and a milestone plan has none.
 
 | Message | From | You |
 |---|---|---|
 | `READY <stage> <change> round <n>`, with the report's path | any role | review the stage; answer `FIX` or `APPROVED` |
 | `READY plan <milestone> round <n>`, with the plan's path | coder DETAIL | review the plan; the plan is its report |
-| `NOTHING TO PREPARE <change>: <reason>`, with a report | groundworker | review it against the plan; `APPROVED` ends the stage with no commit |
+| `NOTHING TO PREPARE <change>: <reason>`, with a report | groundworker | review it against the milestone plan; `APPROVED` ends the preparation with no commit |
 | `HOLD <stage> <change>`, with the question in the report | any role | answer it by resuming the role; if another role's work is wrong (a red test), send that role a `FIX`; if the register does not answer it, ask the user |
 | `FIX <stage> <change> round <n>` | you | the role fixes the findings and sends `READY` again |
 | `APPROVED` | you | the role commits its files and reports the hash, or reports that it had nothing to commit |

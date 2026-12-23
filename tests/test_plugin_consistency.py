@@ -100,11 +100,18 @@ def test_every_stage_a_profile_runs_is_in_the_stages_table():
     assert profile_stages and profile_stages <= stages
 
 
-def test_every_handback_template_the_roles_use_is_in_the_messages_table():
+def pattern_of_message_template(template: str) -> re.Pattern[str]:
+    parts: list[str] = re.split(r"(<[^>]+>)", template)
+    return re.compile("".join(r"\S+" if part.startswith("<") else re.escape(part) for part in parts))
+
+
+def test_every_handback_line_the_roles_use_matches_the_messages_table():
     messages_table: str = section_of(STAGE_LOOP.read_text(), "Messages")
+    table_patterns: list[re.Pattern[str]] = [pattern_of_message_template(template) for template in HANDBACK_TEMPLATE.findall(messages_table)]
     sources: list[Path] = [*AGENT_FILES, *SKILLS_DIR.glob("*/SKILL.md")]
-    templates: set[str] = {template.replace("<n+1>", "<n>") for path in sources for template in HANDBACK_TEMPLATE.findall(path.read_text())}
-    assert templates and {template for template in templates if template not in messages_table} == set()
+    used: set[str] = {line for path in sources for line in HANDBACK_TEMPLATE.findall(path.read_text())}
+    unmatched: set[str] = {line for line in used if not any(pattern.fullmatch(line) for pattern in table_patterns)}
+    assert used and unmatched == set()
 
 
 def test_every_hook_command_names_an_existing_script():

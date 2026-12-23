@@ -48,14 +48,18 @@ change's refactoring moves another change's boundary.
 
 A change must carry everything its roles need. A later role starts from this plan alone.
 
+In a `feature` milestone, leave the preparation out: no reshaping, no "prepare" line. The
+groundworker plans it from your plan, for the whole milestone, before change 1.
+
 The plan is DETAIL's report: hand back `READY plan <milestone> round <n>` with its path. After
 `APPROVED`, commit it only if the plans folder is tracked; otherwise there is nothing to commit, and
 you say so.
 
 ## Mode BUILD
 
-In a `feature` milestone, the groundworker has already prepared the code and the test writer has
-added the change's red tests, all committed. In a `fix` milestone there is no preparation, and the
+In a `feature` milestone, the groundworker has already prepared the code for the whole milestone,
+and the test writer has added the change's red tests, all committed. The prepare plan your prompt
+names says which names of the milestone plan its moves changed. In a `fix` milestone there is no preparation, and the
 red tests reproduce the bug. Either way, your job is to turn those tests green. In a `mechanical`
 milestone there are no red tests: the change's "Done when" checks are the target, and the change
 keeps behaviour, so the suite counts must not change.

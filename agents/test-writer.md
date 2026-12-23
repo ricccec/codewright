@@ -49,8 +49,8 @@ The coder then makes your tests pass, so a test you write is the change's defini
 
 ## Mode CHARACTERIZE
 
-The coder then refactors the code, and may not edit a test. Your tests are what proves the
-reshaping kept behaviour.
+The coder then refactors the code, or in a `feature` milestone the groundworker prepares it, and
+neither may edit a test. Your tests are what proves the reshaping kept behaviour.
 
 - Pin what the code does today, not what it should do: each test passes on the current code. A
   behaviour that looks wrong is pinned as it is and reported to the lead as a finding; fixing it is
