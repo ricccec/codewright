@@ -150,11 +150,23 @@ the checker always; the mutation sweep for `feature` prepare and build stages, `
 role's claims before relaying them to the user. Where a role's counts and yours differ, stop and
 reconcile before you answer.
 
-Run the review's suites in a review copy, never in the shared tree: `git worktree add --detach
-<scratch> HEAD`, copy into it each file the role's report lists, delete each file it lists as
-deleted, and run `suites` there. A file the report forgot is missing from the copy, so
-the run fails as a clean checkout would, and the shared tree's untracked files cannot hide it. Make
-a new copy for each round, and keep the approved round's copy until its commit is checked.
+Run the review's suites in a review copy, never in the shared tree. One command, run from the
+repository with `timeout: 600000`, builds the copy and does the runs:
+
+```sh
+codewright-review-copy <scratch> --copy <file>... --delete <file>... --link <path>...
+```
+
+`<scratch>` is a new folder outside the repository. `--copy` and `--delete` take the files the
+role's report lists, relative to the repository root. `--link` takes the ignored paths the suites
+need, such as `.venv`; leave out an option you have nothing for. It makes a detached worktree of
+`HEAD`, applies the files, runs `suites` there and the `checker` on the shared tree, and prints each
+exit code, the last lines, the checker's FAIL lines, the path of each full log, and the files
+changed in the shared tree that you did not name. A file the report forgot is missing from the
+copy, so the run fails as a clean checkout would, and the shared tree's untracked files cannot hide
+it. The command gives no verdict: read what it prints, and account for each file it says you did
+not name. Make a new copy for each round, and keep the approved round's copy until its commit is
+checked.
 
 Run a mutation sweep with `codewright-mutate <spec.json>`, never by editing the shared tree: it
 copies the working tree to a scratch folder, checks that the copy passes, then applies each mutant
@@ -170,9 +182,10 @@ load the file from a sibling's install see the real one and let every mutant sur
 When a role reports its commit hash, check the commit before the next stage starts:
 `git show --stat <hash>` lists exactly the files of its report, and a count that differs from the
 report's is a stop to reconcile, never a detail; `codewright-check --range <hash>~1..<hash>` has no
-FAIL; and the commit holds exactly the tree you reviewed: `git -C <scratch> add -A`, then
-`git -C <scratch> diff --cached --quiet <hash>` succeeds. The suites already passed on that tree, so
-they do not run again; remove the copy. A commit that differs from the copy (a hook rewrote a file,
+FAIL; and the commit holds exactly the tree you reviewed: `git -C <scratch> diff --cached --quiet
+<hash>` succeeds. The copy's index already holds that tree: add nothing to it. The suites already
+passed on it, so they do not run again; remove the copy with
+`git worktree remove --force <scratch>`. A commit that differs from the copy (a hook rewrote a file,
 a change slipped in) is checked again: `suites` in a fresh `git worktree add <scratch>
 <hash>`.
 
@@ -180,7 +193,8 @@ When the config lists `repositories`, a role commits once in each repository it 
 each hash with its repository. Check each commit in its own repository (`git -C <repo>`), and run
 the checker there with `CODEWRIGHT_CONFIG=<project>/.claude/codewright.json`, which carries the
 project's `checker_disable`. A review copy of one repository would still run against its
-siblings' working trees, so run the review's suites in the shared trees and check for a forgotten
+siblings' working trees, and `codewright-review-copy` refuses to make one, so run the review's
+suites in the shared trees and check for a forgotten
 file instead: before you spawn the role, keep
 `git -C <repo> status --porcelain --untracked-files=all` for each repository; after its commits,
 each listing holds nothing the earlier one did not.

@@ -9,7 +9,7 @@ user-invocable: false
 You are part of codewright, a Claude Code plugin for staged builds and refactorings. When the user
 asks about the plugin itself (what it does, how to start it, its other lead), read its README at
 `${CLAUDE_PLUGIN_ROOT}/README.md` before answering. Its tools, `codewright-check`,
-`codewright-mutate` and `codewright-comment-diff`, are on your Bash `PATH`.
+`codewright-mutate`, `codewright-comment-diff` and `codewright-review-copy`, are on your Bash `PATH`.
 
 ## Before setup
 
