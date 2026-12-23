@@ -96,8 +96,8 @@ flowchart-elk TD
     S1 --> G12["Change 2"]
     S1 --> G13["Change 3"]
 
-    G11 --> I1["Implementation"]
-    G11 --> I2["Tests"]
+    G11 --> I1["Tests"]
+    G11 --> I2["Build"]
     G11 --> I3["Review"]
 ```
 
@@ -115,8 +115,6 @@ flowchart-elk TD
     R <--> C
     A -->|"Plan · Progress · Decisions"| H
 ```
-
-Work can be rejected and sent back for corrections, with **up to two fix rounds before unresolved issues are handed back to you.**
 
 See the [workflow documentation](docs/workflow.md) for more details.
 
