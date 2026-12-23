@@ -1,18 +1,10 @@
 # The ideas behind codewright
 
-AI coding tools dramatically lower the cost of producing code. But generating code and producing
-working, maintainable software are two very different things.
+AI coding tools dramatically lower the cost of producing code. But *generating code* and *producing working, maintainable software* are two very different things.
 
-Kent Beck describes this as **Features vs. Futures**. Every project starts with zero features and a
-virtually unlimited number of possible futures: things you could build, change, or experiment with.
-Every feature you add consumes some of those possibilities. Constraints accumulate, changes become
-harder, and eventually implementing a new feature means breaking something else. *You've run out of
-futures.* And what used to take a team of developers years can now be done by a swarm of coding
-agents in a few days.
+*Codewright* manages complexity in large software projects through a **structured workflow** that alternates between expanding the system with **new functionality** and consolidating its design to preserve future **flexibility**.
 
-The answer isn't to stop building features. It's to alternate between expanding the system with new
-functionality and consolidating its design to preserve future flexibility: don't just keep adding
-features, make room for the next ones.
+It doesn't just keep adding features. It makes room for the next ones.
 
 ## Two ingredients
 
