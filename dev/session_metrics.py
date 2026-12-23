@@ -48,6 +48,26 @@ class Transcript:
     path: pathlib.Path
 
 
+@dataclasses.dataclass
+class CountedHistory:
+    """What earlier transcripts already contributed: a resumed or copied session repeats their entries."""
+
+    entry_ids: set[str] = dataclasses.field(default_factory=set)
+    message_ids: set[str] = dataclasses.field(default_factory=set)
+
+    def claim_entry(self, entry: dict) -> bool:
+        if entry["uuid"] in self.entry_ids:
+            return False
+        self.entry_ids.add(entry["uuid"])
+        return True
+
+    def claim_message(self, message: dict) -> bool:
+        if message["id"] in self.message_ids:
+            return False
+        self.message_ids.add(message["id"])
+        return True
+
+
 def read_entries(path: pathlib.Path) -> Iterator[dict]:
     with path.open() as lines:
         for line in lines:
@@ -55,6 +75,11 @@ def read_entries(path: pathlib.Path) -> Iterator[dict]:
                 yield json.loads(line)
             except json.JSONDecodeError:
                 continue
+
+
+def read_conversation_entries(path: pathlib.Path) -> Iterator[dict]:
+    """Bookkeeping entries, such as api-request, carry no uuid, so a copy of one cannot be told from the original."""
+    return (entry for entry in read_entries(path) if "uuid" in entry)
 
 
 def text_of(content: str | list) -> str:
@@ -95,43 +120,59 @@ def find_transcripts(roots: list[pathlib.Path], project_filter: str) -> Iterator
                     yield Transcript(agent_type.removeprefix(PLUGIN_PREFIX), meta_path.with_name(meta_path.name.removesuffix(".meta.json") + ".jsonl"))
 
 
-def tally_assistant_message(message: dict, tally: TranscriptTally) -> None:
+def tally_usage(message: dict, tally: TranscriptTally) -> None:
     usage = message.get("usage") or {}
     tally.output_tokens += usage.get("output_tokens", 0)
     tally.fresh_input_tokens += usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0)
     tally.cache_read_tokens += usage.get("cache_read_input_tokens", 0)
     tally.output_tokens_by_family[model_family_of(message.get("model", ""))] += usage.get("output_tokens", 0)
+
+
+def tally_tool_calls(message: dict, tally: TranscriptTally) -> None:
     tool_uses = [block for block in message.get("content") or [] if isinstance(block, dict) and block.get("type") == "tool_use"]
     tally.tool_calls += len(tool_uses)
     tally.edits += sum(1 for block in tool_uses if block["name"] in EDITING_TOOLS)
 
 
-def tally_transcript(transcript: Transcript) -> tuple[TranscriptTally, datetime.datetime | None]:
-    tally = TranscriptTally(spawns=1)
+def tally_transcript(transcript: Transcript, history: CountedHistory) -> tuple[TranscriptTally, datetime.datetime | None]:
+    """The tally of what is new in the transcript, with no spawn when it repeats another or got no response, and the time it started."""
+    tally = TranscriptTally()
+    started: datetime.datetime | None = None
     timestamps: list[datetime.datetime] = []
     last_text = ""
-    for entry in read_entries(transcript.path):
+    repeats_history = False
+    has_response = False
+    for entry in read_conversation_entries(transcript.path):
         if stamp := entry.get("timestamp"):
-            timestamps.append(datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00")))
+            moment = datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+            started = min(started or moment, moment)
+        if not history.claim_entry(entry):
+            repeats_history = True
+            continue
+        if stamp:
+            timestamps.append(moment)
         message = entry.get("message") or {}
         if entry.get("type") == "assistant":
-            tally_assistant_message(message, tally)
+            has_response = True
+            if history.claim_message(message):
+                tally_usage(message, tally)
+            tally_tool_calls(message, tally)
             last_text = text_of(message.get("content") or []) or last_text
             if message.get("stop_reason") == "end_turn" and last_text.rstrip().endswith("?"):
                 tally.questions_to_user += 1
         elif entry.get("type") == "user":
             tally.fix_rounds += len(FIX_MESSAGE.findall(text_of(message.get("content") or "")))
+    tally.spawns = int(has_response and not repeats_history)
     tally.nothing_to_prepare = int(NOTHING_TO_PREPARE in last_text)
-    if not timestamps:
-        return tally, None
     tally.active_minutes = active_minutes_between(timestamps)
-    return tally, min(timestamps)
+    return tally, started
 
 
 def collect_tallies(transcripts: Iterator[Transcript], since: datetime.datetime | None) -> dict[str, TranscriptTally]:
     tallies: dict[str, TranscriptTally] = collections.defaultdict(TranscriptTally)
+    history = CountedHistory()
     for transcript in transcripts:
-        tally, started = tally_transcript(transcript)
+        tally, started = tally_transcript(transcript, history)
         if since and (started is None or started < since):
             continue
         tallies[transcript.role].add(tally)
