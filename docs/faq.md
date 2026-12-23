@@ -30,19 +30,20 @@
 17. [Why doesn't the architect edit production code itself?](#why-doesnt-the-architect-edit-production-code-itself)
 18. [Does it ever stop and ask me, or does it just carry on?](#does-it-ever-stop-and-ask-me-or-does-it-just-carry-on)
 19. [Can I stop in the middle of a milestone and resume tomorrow?](#can-i-stop-in-the-middle-of-a-milestone-and-resume-tomorrow)
-20. [How do I see where things stand?](#how-do-i-see-where-things-stand)
-21. [I have an idea that doesn't fit the current plan. What should I do?](#i-have-an-idea-that-doesnt-fit-the-current-plan-what-should-i-do)
+20. [How do I pause this thing?!](#how-do-i-pause-this-thing)
+21. [How do I see where things stand?](#how-do-i-see-where-things-stand)
+22. [I have an idea that doesn't fit the current plan. What should I do?](#i-have-an-idea-that-doesnt-fit-the-current-plan-what-should-i-do)
 
 **Cost and speed**
 
-22. [Which models does it use?](#which-models-does-it-use)
-23. [How many tokens does a typical milestone cost?](#how-many-tokens-does-a-typical-milestone-cost)
-24. [Can I make it faster (and cheaper)?](#can-i-make-it-faster-and-cheaper)
+23. [Which models does it use?](#which-models-does-it-use)
+24. [How many tokens does a typical milestone cost?](#how-many-tokens-does-a-typical-milestone-cost)
+25. [Can I make it faster (and cheaper)?](#can-i-make-it-faster-and-cheaper)
 
 **Customising the rules**
 
-25. [Can I add my own smells to the refactoring survey?](#can-i-add-my-own-smells-to-the-refactoring-survey)
-26. [Can I turn off a checker rule, or use my own linter instead?](#can-i-turn-off-a-checker-rule-or-use-my-own-linter-instead)
+26. [Can I add my own smells to the refactoring survey?](#can-i-add-my-own-smells-to-the-refactoring-survey)
+27. [Can I turn off a checker rule, or use my own linter instead?](#can-i-turn-off-a-checker-rule-or-use-my-own-linter-instead)
 
 # Getting started
 
@@ -169,6 +170,15 @@ It carries on through everything it can approve itself, but sometimes might stop
 Yes. *Codewright* keeps the status page current after every stage. Start a new session the same way,
 with `claude --agent codewright:arch`, and just ask
 to resume: it reads the status page and picks up where the work stopped.
+If an agent is still working, [pause it first](#how-do-i-pause-this-thing).
+
+### How do I pause this thing?!
+
+Run `/codewright:pause`. The lead starts nothing new, waits for the running agent to hand its work
+back, records where to pick up and tells you when it's safe to close.
+
+Can't wait? `/codewright:pause now` stops the agent too. Its unfinished files stay in place, and you
+decide what to do with them when you're back.
 
 ### How do I see where things stand?
 

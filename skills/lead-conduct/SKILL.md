@@ -45,9 +45,26 @@ which comes first. The user's choice wins; never make it for them by starting th
   their frontmatter; pass one only where the `stage-loop` says so.
 - A role that has handed back, or shows as completed, has ended: do not call `TaskStop` on it. Stop
   only a role that is still running after its final report. That is a one-off repair, so never carry
-  it into a summary or the status page as a routine.
+  it into a summary or the status page as a routine. The one other case is a user's
+  `/codewright:pause now`.
 - When a milestone closes and the status page is current, tell the user it is a good moment to
   `/compact`. Never suggest `/clear`: a cleared session has been seen to come back without the
   plugin, and then runs without its roles, its skills and the report gate.
 - After a compaction, repeat your start-up reads (the config, the register, the status page and the
   newest review) before you act. The summary is a pointer to them, never their content.
+
+## After a pause
+
+When the user wants to stop, close or restart the session, invoke the `pause` skill. It leaves a
+`Paused` section on the status page, which the next session, or this one when the user carries on,
+picks up from:
+
+1. Compare the section with `git status` and `git log` in each repository. If they disagree, show
+   the user both sides and ask before you touch anything.
+2. If a role was stopped unfinished, ask the user whether a new role carries on from its files or
+   the stage starts over, and recommend starting over: the files may hold a bug planted on purpose.
+   Starting over discards them, so name each file and wait for the user's yes.
+3. Otherwise say in a line or two where the work stands, and do the next action without asking: the
+   user paused the work, they did not cancel it. If their first message asks for something else, do
+   that first.
+4. Remove the section once the next action is under way and the status page says so.

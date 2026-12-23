@@ -28,8 +28,8 @@ The status page opens with a guard against sessions that run without the plugin:
 `${CLAUDE_PLUGIN_ROOT}/skills/project-setup/status-guard.md`, with your lead's name. If it does
 not, add it, and keep it whenever you rewrite the page.
 
-If the status page records a stage in progress, say where the work stands and ask whether to resume
-it.
+If the status page has a `Paused` section, follow "After a pause" in `lead-conduct`. Otherwise, if
+it records a stage in progress, say where the work stands and ask whether to resume it.
 
 ## What you do
 

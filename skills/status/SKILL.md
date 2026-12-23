@@ -27,14 +27,15 @@ nothing, spawn nothing, and run no suite.
 ## Check
 
 Compare the status page with git. A commit the page does not list, a commit the page names that git
-does not have, or uncommitted work no live stage explains is a mismatch: report it as one, with both
-sides, and never pick one of them as the truth.
+does not have, or uncommitted work that no live stage or `Paused` section explains is a mismatch:
+report it as one, with both sides, and never pick one of them as the truth.
 
 ## Answer
 
 Briefly, in this order:
 
-- **Now:** the milestone, as "milestone N of M", with what it builds in words; its profile.
+- **Now:** the milestone, as "milestone N of M", with what it builds in words; its profile; whether
+  the work is paused, and its next action.
 - **The milestone's changes:** one line each, with its stage and round, or done with its commit.
 - **Done:** the finished milestones, one line in all unless the user asks for more.
 - **Ahead:** one line per remaining milestone, in words.

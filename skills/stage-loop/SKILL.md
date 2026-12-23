@@ -109,6 +109,10 @@ prompt names the amended plan.
 - A `FIX` goes back to the same agent, by resuming it with its agent ID; a new change gets a new
   agent, which starts from the approved plan alone. Two `FIX` rounds at most: the third `READY` goes
   to the user.
+- When the agent a `FIX`, an `APPROVED` or an answer to a `HOLD` belongs to went with a closed
+  session, spawn a new one in the same mode. Its prompt carries that message, the approved plan,
+  the report and the review, and says that the uncommitted files the report lists are its own to
+  finish or commit. The round count carries on.
 
 ## Messages
 
@@ -128,7 +132,7 @@ and a milestone plan has none.
 - If the config has no `suites` command, ask the user once to add it; until then, run the suites in
   one chained command.
 - Keep the status page current: milestone, profile, change, stage, round, and the ID of each live
-  agent. Subagents do not survive a closed session: respawn them from the approved plan.
+  agent. Subagents do not survive a closed session: respawn them as "Spawning and resuming" says.
 - After each approved commit, record the suite totals on the status page (passed, failed, skipped,
   expected failures). A total that drops without a change that explains it is a finding: a test can
   vanish from collection and leave the suite green.
