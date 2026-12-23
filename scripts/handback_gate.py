@@ -1,13 +1,19 @@
 """Denies a role's report while the project's conformance checker fails in any of its repositories.
 
-Runs as a PreToolUse hook on the SubagentHandback tool. Reads the hook input on stdin and runs the
-checker named in the project's config in each repository the config lists, or in the project alone
-when it lists none. Prints a deny decision on stdout when a run exits non-zero, and nothing, which
-allows the report, in every other case.
+Runs as a PreToolUse hook on the SubagentHandback tool, which Claude Code gives a subagent only in
+auto mode, and as a SubagentStop hook, which gates the report in every other mode. A role also stops
+to wait for a background command, so a stop counts as a report only when its last message holds the
+report line.
+
+Reads the hook input on stdin and runs the checker named in the project's config in each repository
+the config lists, or in the project alone when it lists none. Prints a decision that refuses the
+report on stdout when a run exits non-zero, and nothing, which allows the report, in every other
+case.
 """
 
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -31,11 +37,23 @@ PLUGIN_BIN_DIR: Path = Path(__file__).resolve().parent.parent / "bin"
 DENIAL_COUNTER_FOLDER: str = "handback-denials"
 UNTRACKED_SNAPSHOT_VARIABLE: str = "CODEWRIGHT_UNTRACKED_AT_START"
 PROJECT_CONFIG_VARIABLE: str = "CODEWRIGHT_CONFIG"
+STOP_EVENT: str = "SubagentStop"
+MODE_WITH_HANDBACK_TOOL: str = "auto"
+REPORT_LINE: re.Pattern[str] = re.compile(r"\bREADY [a-z][^\n]{0,60}?\bround \d|\bNOTHING TO PREPARE\b")
 
 
 def _read_hook_input() -> dict[str, Any]:
     hook_input: dict[str, Any] = json.load(sys.stdin)
     return hook_input
+
+
+def _delivers_report(hook_input: dict[str, Any]) -> bool:
+    if hook_input.get("hook_event_name") != STOP_EVENT:
+        return True
+    if hook_input.get("permission_mode") == MODE_WITH_HANDBACK_TOOL:
+        return False
+    last_message: str = hook_input.get("last_assistant_message") or ""
+    return REPORT_LINE.search(last_message) is not None
 
 
 def _build_checker_environment(project_dir: Path, agent_id: str, repository_dir: Path) -> dict[str, str]:
@@ -110,20 +128,23 @@ def _build_denial_reason(checker_output: str, denials_so_far: int) -> str:
     return heading + checker_output[:MAX_REASON_CHARACTERS]
 
 
-def _print_denial(reason: str) -> None:
-    decision: dict[str, Any] = {
+def _build_denial(event_name: str | None, reason: str) -> dict[str, Any]:
+    if event_name == STOP_EVENT:
+        return {"decision": "block", "reason": reason}
+    return {
         "hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "permissionDecision": "deny",
             "permissionDecisionReason": reason,
         }
     }
-    print(json.dumps(decision))
 
 
 def main() -> int:
     hook_input: dict[str, Any] = _read_hook_input()
     if hook_input.get("agent_type") not in ROLE_AGENT_TYPES:
+        return 0
+    if not _delivers_report(hook_input):
         return 0
     project_dir: Path = find_project_dir(hook_input)
     config: dict[str, Any] = read_project_config(project_dir)
@@ -142,7 +163,9 @@ def main() -> int:
         return 0
     checker_output: str = _join_checker_failures(failures, len(repository_dirs))
     _record_denial(agent_id, denials_so_far)
-    _print_denial(_build_denial_reason(checker_output, denials_so_far))
+    reason: str = _build_denial_reason(checker_output, denials_so_far)
+    denial: dict[str, Any] = _build_denial(hook_input.get("hook_event_name"), reason)
+    print(json.dumps(denial))
     return 0
 
 

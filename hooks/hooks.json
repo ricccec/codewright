@@ -11,6 +11,16 @@
         ]
       }
     ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/handback_gate.py\""
+          }
+        ]
+      }
+    ],
     "SubagentStart": [
       {
         "hooks": [

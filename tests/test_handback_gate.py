@@ -22,8 +22,15 @@ def _write_checker_config(project_dir: Path, checker_command: str, repositories:
     (config_dir / "codewright.json").write_text(json.dumps(config))
 
 
-def _run_hook(script: Path, project_dir: Path, state_dir: Path, agent_type: str, agent_id: str) -> str:
-    hook_input: dict[str, str] = {"agent_type": agent_type, "agent_id": agent_id, "cwd": str(project_dir)}
+def _run_hook(
+    script: Path, project_dir: Path, state_dir: Path, agent_type: str, agent_id: str, **event_fields: str
+) -> str:
+    hook_input: dict[str, str] = {
+        "agent_type": agent_type,
+        "agent_id": agent_id,
+        "cwd": str(project_dir),
+        **event_fields,
+    }
     hook_input_text: str = json.dumps(hook_input)
     environment: dict[str, str] = {
         **os.environ,
@@ -44,6 +51,25 @@ def _run_hook(script: Path, project_dir: Path, state_dir: Path, agent_type: str,
 
 def _run_gate(project_dir: Path, state_dir: Path, agent_type: str, agent_id: str = "agent-1") -> str:
     return _run_hook(GATE_SCRIPT, project_dir, state_dir, agent_type, agent_id)
+
+
+def _run_gate_on_stop(
+    project_dir: Path,
+    state_dir: Path,
+    permission_mode: str = "default",
+    agent_type: str = CODER,
+    last_message: str = "READY build 1 round 1: report.md",
+) -> str:
+    return _run_hook(
+        GATE_SCRIPT,
+        project_dir,
+        state_dir,
+        agent_type,
+        "agent-1",
+        hook_event_name="SubagentStop",
+        permission_mode=permission_mode,
+        last_assistant_message=last_message,
+    )
 
 
 def _run_gate_expecting_denial(project_dir: Path, state_dir: Path) -> str:
@@ -175,3 +201,64 @@ def test_a_sibling_repository_is_checked_with_the_project_config_and_its_own_sna
     assert "scratch.py" in reason
     assert "users_notes.xlsx" not in reason
     assert "disabled by checker_disable" in reason
+
+
+@pytest.mark.parametrize("permission_mode", ["default", "acceptEdits", "dontAsk", "plan", "bypassPermissions"])
+def test_a_stop_outside_auto_mode_is_blocked_with_the_checker_output(
+    project_dir: Path, state_dir: Path, permission_mode: str
+) -> None:
+    _write_checker_config(project_dir, "echo 'src/a.py:3 function too long'; exit 1")
+    decision: dict[str, str] = json.loads(_run_gate_on_stop(project_dir, state_dir, permission_mode))
+    assert decision["decision"] == "block"
+    assert "src/a.py:3 function too long" in decision["reason"]
+
+
+def test_a_stop_in_auto_mode_is_left_to_the_handback_tool(project_dir: Path, state_dir: Path) -> None:
+    _write_checker_config(project_dir, "touch checker-ran; exit 1")
+    assert _run_gate_on_stop(project_dir, state_dir, "auto") == ""
+    assert not (project_dir / "checker-ran").exists()
+
+
+def test_a_stop_passes_when_the_checker_succeeds(project_dir: Path, state_dir: Path) -> None:
+    _write_checker_config(project_dir, "echo all good")
+    assert _run_gate_on_stop(project_dir, state_dir, "default") == ""
+
+
+def test_a_stop_passes_when_the_agent_is_not_one_of_the_roles(project_dir: Path, state_dir: Path) -> None:
+    _write_checker_config(project_dir, "exit 1")
+    assert _run_gate_on_stop(project_dir, state_dir, "default", agent_type="codewright:arch") == ""
+
+
+def test_a_stop_passes_after_the_denial_limit(project_dir: Path, state_dir: Path) -> None:
+    _write_checker_config(project_dir, "exit 1")
+    blocked_outputs: list[str] = [_run_gate_on_stop(project_dir, state_dir, "default") for _ in range(5)]
+    assert all(output != "" for output in blocked_outputs)
+    assert _run_gate_on_stop(project_dir, state_dir, "default") == ""
+
+
+@pytest.mark.parametrize(
+    "last_message",
+    [
+        "I fixed the finding.\n\n**READY prepare-plan 0 round 2**: plan.md",
+        "I sent `READY tests 3 round 1` to the lead.",
+        "READY build group 2 round 1. Report: report.md",
+        "READY plan milestone-04 round 1: plan.md",
+        "NOTHING TO PREPARE 0: the seam exists",
+    ],
+)
+def test_a_stop_is_gated_wherever_its_message_holds_the_report_line(
+    project_dir: Path, state_dir: Path, last_message: str
+) -> None:
+    _write_checker_config(project_dir, "exit 1")
+    assert _run_gate_on_stop(project_dir, state_dir, last_message=last_message) != ""
+
+
+@pytest.mark.parametrize("last_message", ["Waiting for the suites; my READY line comes next round.", "HOLD build 1: report.md", ""])
+def test_a_stop_that_delivers_no_report_neither_runs_the_checker_nor_counts(
+    project_dir: Path, state_dir: Path, last_message: str
+) -> None:
+    _write_checker_config(project_dir, "touch checker-ran; exit 1")
+    for _ in range(5):
+        assert _run_gate_on_stop(project_dir, state_dir, last_message=last_message) == ""
+    assert not (project_dir / "checker-ran").exists()
+    assert _run_gate_on_stop(project_dir, state_dir) != ""

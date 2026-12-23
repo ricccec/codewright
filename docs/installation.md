@@ -7,6 +7,8 @@ adds to your repository, and how to remove it.
 ## Requirements
 
 - Claude Code with plugin support. codewright is tested on 2.1.337.
+  It works best in auto mode, Claude Code's default: in other modes, its agents may stop to ask for
+  permissions, and the check on their reports is less strict.
 - Python 3.10 or later as `python3` on your `PATH`: the conformance checker, the mutation runner and
   the gate that runs the checker on every agent's report are Python scripts, standard library only.
 - A git repository: each agent commits its own approved work. Start from a clean working tree, or a
