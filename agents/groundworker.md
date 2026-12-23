@@ -69,7 +69,7 @@ reach the files it touches, and your report `milestone-NN-change-N-prepare-repor
 
 ## Report
 
-The `role-protocol` skill says how you report, hand back and commit. Your report's `<stage>` is
+The `role-protocol` skill says how you report and hand back. Your report's `<stage>` is
 `prepare`; in Mode PLAN, your plan is your report.
 
 ## What you don't do

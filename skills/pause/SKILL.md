@@ -26,9 +26,9 @@ that a commit still has to be checked against.
 - **A role is working.** Tell the user at once which role, on what, and that
   `/codewright:pause now` stops it instead. Then end your turn: its `READY`, `HOLD` or
   `NOTHING TO PREPARE` wakes you. Do not review what it hands back.
-- **A role has your `APPROVED`.** Wait for its commit hash, even with `now`, and check the commit as
-  the `stage-loop` describes. A commit takes moments, and one stopped halfway is the worst state to
-  leave.
+- **You approved a stage and have not committed it.** Commit it and check the commit as the
+  `stage-loop` describes, even with `now`. It takes moments, and a commit left halfway is the worst
+  state to leave. If the user has not agreed to your commits, leave it and record it.
 - **Scouts or a merger are working.** Wait for all of them; with `now`, stop them. A finished
   report stays good, and only the missing ones run again.
 - **Nothing is running.** Go to step 3.

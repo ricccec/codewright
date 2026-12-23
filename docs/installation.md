@@ -11,7 +11,7 @@ adds to your repository, and how to remove it.
   permissions, and the check on their reports is less strict.
 - Python 3.10 or later as `python3` on your `PATH`: the conformance checker, the mutation runner and
   the gate that runs the checker on every agent's report are Python scripts, standard library only.
-- A git repository: each agent commits its own approved work. Start from a clean working tree, or a
+- A git repository: the lead commits each piece of work it approves. Start from a clean working tree, or a
   branch of its own.
 
 codewright works on a codebase in any language, but its conformance checker reads only Python code.
@@ -84,7 +84,8 @@ A few things setup settles with you:
 - **Committed or local.** Setup asks whether codewright's files are committed with the project and
   checks your `.gitignore` against the answer. The milestone plans, reports and reviews are
   throwaway: that folder is never committed unless you ask for it.
-- **Commits.** Setup asks whether the agents may commit their own approved work. They never push.
+- **Commits.** Setup asks whether the lead may commit the work it approves, and the lead asks again
+  once per session. It never pushes, and the other agents never commit.
 
 ## Uninstall
 

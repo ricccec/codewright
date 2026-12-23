@@ -75,7 +75,7 @@ neither may edit a test. Your tests are what proves the reshaping kept behaviour
 
 ## Report
 
-The `role-protocol` skill says how you report, hand back and commit. Your report's `<stage>` is
+The `role-protocol` skill says how you report and hand back. Your report's `<stage>` is
 `tests`, in both modes.
 
 ## What you don't do

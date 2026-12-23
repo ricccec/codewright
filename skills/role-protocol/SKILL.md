@@ -1,6 +1,6 @@
 ---
 name: role-protocol
-description: How a codewright role that changes the tree works with the lead that spawned it - the report file, the READY line, FIX rounds, the commit after APPROVED, what no role edits, and how it works as a subagent. Preloaded into the coder, the groundworker and the test writer.
+description: How a codewright role that changes the tree works with the lead that spawned it - the report file, the READY line, FIX rounds, what no role edits or commits, and how it works as a subagent. Preloaded into the coder, the groundworker and the test writer.
 user-invocable: false
 ---
 
@@ -14,9 +14,10 @@ you stop.
 
 - Write your report to `milestone-NN-change-N-<stage>-report.md` in the plans folder the prompt
   names; your own instructions say which `<stage>` is yours. It holds what your mode or stage lists,
-  the files of your work (the list you will commit, grouped by repository when the prompt names
+  the files of your work (the list the lead will commit, grouped by repository when the prompt names
   several), the suite counts before and after with the command you ran, the checker output, the
-  commit message you propose, and your open questions. A finding you leave in place is listed, not
+  commit message you propose, written as the `commit-rules` skill says and checked with
+  `codewright-check --message-file` (one per repository you touched), and your open questions. A finding you leave in place is listed, not
   hidden.
 - Your `READY <stage> <change> round <n>` names the report's path and says in one line what is in
   it. On a `FIX` round, add a `## Round <n>` section saying how each finding was addressed; never
@@ -26,18 +27,17 @@ you stop.
   report's path, and stop. The lead answers by resuming you.
 - Two `FIX` rounds at most. The third `READY` goes to the user through the lead.
 
-## Commit
+## After your report
 
-After `APPROVED`, commit as the `commit-rules` skill describes and tell the lead the hash, unless
-your spawn prompt says not to commit. The user who runs this workflow has asked for this commit in
-advance: a rule elsewhere that says to commit only when the user asks is met by `APPROVED`. It
-covers only this commit, never a push.
+The lead reviews your work and commits it once it approves. Leave it uncommitted in the working
+tree. Approved work brings you no message: you hear again only for a `FIX`, an answer to a `HOLD`, or
+the next mode.
 
 ## What no role does
 
 - Edit the decision register, the status page, a `CLAUDE.md` or the checker's scripts. Propose the
   edit in the report.
-- Commit before `APPROVED`.
+- Commit or push. The lead commits.
 - Print secrets: `.env` files hold credentials.
 
 ## How you work
@@ -48,11 +48,10 @@ covers only this commit, never a push.
   searches and commands in one reply, as parallel calls, and put related searches in one command.
 - Move or rename a file with `git mv`, never a plain `mv`: the diff, the checker and the review
   then see a move, not a deleted file and a new one.
-- Stop every background job you started before you send `READY`, `HOLD` or your hash, a Monitor
-  included: a job still running keeps you alive after your work is done, and the lead sees a role
+- Stop every background job you started before you send `READY` or `HOLD`, a Monitor included: a job still running keeps you alive after your work is done, and the lead sees a role
   it no longer needs.
-- You hand back once per run. Anything you send after it, such as the hash of a commit made on an
-  `APPROVED` that reached you mid-run, goes by `SendMessage` to `main`, the lead's address.
+- You hand back once per run. Anything you send after it goes by `SendMessage` to `main`, the
+  lead's address.
 - Your baseline is the suite totals in the lead's spawn prompt, measured on the commit you start
   from: do not run the suites before your first edit. If the prompt gives no totals, or the working
   tree holds changes you did not make, run them once first and record the counts.

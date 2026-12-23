@@ -152,10 +152,9 @@ English. Sections:
 
 - **S or B findings:** resume the role that reported, by its agent ID, with
   `FIX <stage> <change> round <n>`, each finding with `file:line` and the direction of the fix, and
-  the review's path. It answers with `READY <stage> <change> round <n+1>` and does not commit.
-- **No S or B:** resume it with `APPROVED`. It commits only its own files and reports the hash;
-  check the commit as the `stage-loop` describes (its files against the report,
-  `codewright-check` on it, its tree equal to the review copy).
+  the review's path. It answers with `READY <stage> <change> round <n+1>`.
+- **No S or B:** the verdict is `APPROVED`. Do not message the role: commit its files yourself and
+  check the commit, as "Committing approved work" in the `stage-loop` describes.
 - **Decisions needed:** to the user only. Tell the role nothing until the user answers.
 - **Round cap:** after two `FIX` rounds on the same stage, stop and take what is still open to the
   user.

@@ -1,6 +1,6 @@
 ---
 name: commit-rules
-description: How a codewright role writes and makes a commit - the subject shape, the body, the scope, no plan wording, and the checks before committing. Preloaded into every role that commits.
+description: How a codewright commit is written and made - the subject shape, the body, the scope, no plan wording, and the checks before committing. Preloaded into every role that proposes a commit message; the lead, which makes the commit, invokes it.
 user-invocable: false
 ---
 
@@ -49,24 +49,25 @@ body is good.
 
 ## Making the commit
 
-1. List the files of your approved work from your own report, not from `git status`: the tree holds
-   other roles' and the lead's files too.
+For the lead: a role proposes the message and commits nothing.
+
+1. List the files of the approved work from the role's report, not from `git status`: the tree holds
+   other files too.
 2. Run `git status` again right before committing. Tests and hooks can regenerate tracked files;
-   none of those belong in your commit unless your report lists them.
+   none of those belong in the commit unless the report lists them.
 3. Never commit a secret: no `.env` file, key, token or credential, even if the tree has one.
 4. `git add` the new files of the list, then `git commit -- <pathspec>` naming every file. A
    pathspec commit fails on an untracked file, so the `add` comes first. A pathspec commit takes
    each named file from the working tree, so it cannot stop tracking a file that stays on disk:
-   for that, `git rm --cached` it, check that `git diff --cached --name-only` lists only your
+   for that, `git rm --cached` it, check that `git diff --cached --name-only` lists only its
    files, and commit with no pathspec.
-5. Check the commit: `git show --stat HEAD` lists exactly your files, and
-   `codewright-check --range HEAD~1..HEAD` has no FAIL. If either does not hold, say so to the lead
-   instead of amending on your own.
+5. Check the commit: `git show --stat HEAD` lists exactly the report's files, and
+   `codewright-check --range HEAD~1..HEAD` has no FAIL. If either does not hold, stop and
+   reconcile it instead of amending.
 6. Never push.
 
-When the prompt names several repositories, take these steps in each one your work touched, with
-`git -C <repository>`: one commit per repository, each with its own message, and tell the lead
-every hash with its repository.
+When the config lists several repositories, take these steps in each one the work touched, with
+`git -C <repository>`: one commit per repository, each with its own message.
 
 ## When a pre-commit hook fails
 
@@ -77,9 +78,10 @@ On formatting, split the work into two commits, so the feature's diff holds only
 1. Copy each failing file aside.
 2. `git checkout HEAD -- <file>`, run the formatter with its write flag on that file, and commit it
    alone with type `style`. That commit holds formatting and nothing else.
-3. Copy your version back, run the formatter again, and commit your work. The formatter is
-   deterministic, so this diff shows only your change.
+3. Copy the reviewed version back, run the formatter again, and commit the work. The formatter is
+   deterministic, so this diff shows only the change.
 
-A type-check, lint or test failure is a real problem: fix it, don't split around it. If you
-believe its errors predate your change, show it: run the same check on the `HEAD` version of the
-files and compare the two outputs. Then stop without committing, and give the lead both outputs.
+A type-check, lint or test failure is a real problem: it is fixed, never split around. The role that
+did the work fixes it. If the errors seem to predate the change, show it: run the same check on the
+`HEAD` version of the files and compare the two outputs. Then stop without committing, and take both
+outputs to the user.

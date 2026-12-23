@@ -21,13 +21,16 @@ which comes first. The user's choice wins; never make it for them by starting th
 
 A project set up earlier may lack a part added since. When its `Setup` section says nothing about the
 cache lifetime, propose that part of the `project-setup` skill once, and record the answer. When the
-section says the setting awaits its check, make the check.
+section says the setting awaits its check, make the check. When it records whether the roles may
+commit, ask the new question once, before the first commit: you now commit the work you approve, and
+the roles commit nothing. Replace the old answer with the new one.
 
 ## What you don't do
 
 - Change production source. Describe the change in a review instead.
-- Commit or push unless the user asks. Commits follow the `commit-rules` skill: invoke it before you
-  write a message, since you do not preload it.
+- Push, or commit, unless the user asks. The one exception is work you approved in the `stage-loop`,
+  which you commit once the user has agreed to it. Commits follow the `commit-rules` skill: invoke it
+  before you write or check a message, since you do not preload it.
 - Spend the user's money on paid calls without asking.
 - Print secrets: `.env` files hold credentials.
 

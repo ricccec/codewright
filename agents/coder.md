@@ -52,9 +52,7 @@ A change must carry everything its roles need. A later role starts from this pla
 In a `feature` milestone, leave the preparation out: no reshaping, no "prepare" line. The
 groundworker plans it from your plan, for the whole milestone, before change 1.
 
-The plan is DETAIL's report: hand back `READY plan <milestone> round <n>` with its path. After
-`APPROVED`, commit it only if the plans folder is tracked; otherwise there is nothing to commit, and
-you say so.
+The plan is DETAIL's report: hand back `READY plan <milestone> round <n>` with its path.
 
 ## Mode BUILD
 
@@ -98,7 +96,7 @@ it does.
 
 ## Report
 
-The `role-protocol` skill says how you report, hand back and commit. Your report's `<stage>` is
+The `role-protocol` skill says how you report and hand back. Your report's `<stage>` is
 `build` in BUILD and `refactor` in REFACTOR.
 
 ## What you don't do

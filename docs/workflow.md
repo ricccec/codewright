@@ -66,7 +66,8 @@ Steps 3 to 6 repeat for each change of the milestone.
 4. **Build:** a fresh *coder* agent implements the functionality until the tests pass.
 5. **Review:** the *architect* checks the result itself. It runs the tests and the checker, plants
    deliberate bugs to see the tests catch them and goes through the project's rules one by one.
-6. **Approve:** commit the changes only after explicit architectural approval.
+6. **Approve:** the *architect* commits the change, only after approving it. The other agents never
+   commit, and nobody pushes.
 
 Every stage ends with a review. Work that doesn't pass goes back to the coding agent with the
 findings, **up to two fix rounds; after that, what is still open comes to you.**
