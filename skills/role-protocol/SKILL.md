@@ -56,5 +56,28 @@ covers only this commit, never a push.
 - Your baseline is the suite totals in the lead's spawn prompt, measured on the commit you start
   from: do not run the suites before your first edit. If the prompt gives no totals, or the working
   tree holds changes you did not make, run them once first and record the counts.
-- Run the suites with the `suites` command named in the project's `.claude/codewright.json`, in one
-  call. If there is none, chain them in one command.
+- Run the suites with `suites` from the project's `.claude/codewright.json`: one command, or a list
+  whose commands run at the same time and whose counts you add up. If there is none, make each suite
+  a command, and run them one after the other. Give each command its own call and its own log
+  outside the repository, with `timeout: 600000`:
+
+  ```sh
+  { <command>; echo "suite exit $?"; } > <log> 2>&1; tail -n 40 <log>
+  ```
+
+  The call itself then always succeeds: read the `suite exit` line, not the call's status.
+- Send all the calls of a list in one reply: every command but the longest with
+  `run_in_background`, then the longest in the foreground. A single command runs in the foreground,
+  however long it takes. Read the logs of the others once the longest is done.
+- Claude Code moves a foreground command to the background after 180 seconds. Wait for it with this
+  loop, in the foreground and with `timeout: 600000`, and repeat it until it prints the `suite exit`
+  line. Use it too for a background command that has not finished:
+
+  ```sh
+  for _ in $(seq 34); do grep -q '^suite exit' <log> && break; sleep 5; done; tail -n 40 <log>
+  ```
+
+  Keep the 34: a longer loop is moved to the background too. Never wait with a Monitor, a bare
+  `sleep` or a look at the log every few seconds: each one costs a turn.
+- Edit no file in the repository while a suite runs, and apply no mutant: finish both first. A run
+  that overlaps an edit does not count, so run that suite again.

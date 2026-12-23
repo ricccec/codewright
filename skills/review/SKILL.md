@@ -85,8 +85,9 @@ Stage reviews go in the plans folder.
   skill (`${CLAUDE_PLUGIN_ROOT}/skills/conventions/SKILL.md`), each file under `paths.rule_files`,
   and the `CLAUDE.md` of every folder the scope touches. Their headings and bullets are the rows of
   the conformance table. This skill keeps no checklist of its own: a paraphrase drops rules.
-- **Run, on the tree yourself, never trusting a report:** the `suites` command, in the review copy
-  the `stage-loop` describes, compared with the last totals; the `checker` command on the scope,
+- **Run, on the tree yourself, never trusting a report:** `suites`, in the review copy the
+  `stage-loop` describes (each command of a list as its own call, all in one reply), its counts
+  added up and compared with the last totals; the `checker` command on the scope,
   whose every FAIL is a finding and whose PASS answers only what a script can decide (an untracked
   file the role's report does not list is the user's, outside the scope: a FAIL on it is no finding,
   and the file stays untouched); and the mutation sweep the profile requires, with

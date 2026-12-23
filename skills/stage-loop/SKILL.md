@@ -95,7 +95,7 @@ prompt names the amended plan.
   passes, up to five times. The gate lowers how often you find failures; it never replaces your own
   run of the checker.
 - Every spawn prompt carries: the role's mode, the milestone and change, the absolute paths of the
-  plan, the plans folder, the register and the rule files, the `suites` and `checker` commands, the
+  plan, the plans folder, the register and the rule files, `suites` and the `checker` command, the
   last suite totals from the status page as the role's baseline, the absolute path of each
   repository when the config lists `repositories`, and, in a `refactor` milestone, the S-numbers the
   change resolves. Name the paths; never summarise a decision, a rule or a smell in the prompt.
@@ -129,8 +129,8 @@ and a milestone plan has none.
 | `FIX <stage> <change> round <n>` | you | the role fixes the findings and sends `READY` again |
 | `APPROVED` | you | the role commits its files and reports the hash, or reports that it had nothing to commit |
 
-- If the config has no `suites` command, ask the user once to add it; until then, run the suites in
-  one chained command.
+- If the config has no `suites`, ask the user once to add it; until then, run each suite as its own
+  command, one after the other.
 - Keep the status page current: milestone, profile, change, stage, round, and the ID of each live
   agent. Subagents do not survive a closed session: respawn them as "Spawning and resuming" says.
 - After each approved commit, record the suite totals on the status page (passed, failed, skipped,
@@ -152,7 +152,7 @@ reconcile before you answer.
 
 Run the review's suites in a review copy, never in the shared tree: `git worktree add --detach
 <scratch> HEAD`, copy into it each file the role's report lists, delete each file it lists as
-deleted, and run the `suites` command there. A file the report forgot is missing from the copy, so
+deleted, and run `suites` there. A file the report forgot is missing from the copy, so
 the run fails as a clean checkout would, and the shared tree's untracked files cannot hide it. Make
 a new copy for each round, and keep the approved round's copy until its commit is checked.
 
@@ -173,7 +173,7 @@ report's is a stop to reconcile, never a detail; `codewright-check --range <hash
 FAIL; and the commit holds exactly the tree you reviewed: `git -C <scratch> add -A`, then
 `git -C <scratch> diff --cached --quiet <hash>` succeeds. The suites already passed on that tree, so
 they do not run again; remove the copy. A commit that differs from the copy (a hook rewrote a file,
-a change slipped in) is checked again: the `suites` command in a fresh `git worktree add <scratch>
+a change slipped in) is checked again: `suites` in a fresh `git worktree add <scratch>
 <hash>`.
 
 When the config lists `repositories`, a role commits once in each repository it touched and reports

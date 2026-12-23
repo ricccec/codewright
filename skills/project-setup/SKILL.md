@@ -56,7 +56,7 @@ specifically. Record the answer under `Setup`.
 | `paths.backlog` | ideas raised during the work that wait for a later plan (the `backlog` skill) |
 | `paths.plans`, `paths.reviews` | where milestone plans, reports and reviews are written |
 | `paths.rule_files` | the project's rule files, read in full by every role and every review |
-| `suites` | one command that runs every test suite and prints the counts and the failures |
+| `suites` | the command that runs every test suite and prints the counts and the failures, or a list of commands that together do, each safe to run beside the others |
 | `checker` | a command that exits non-zero when a change breaks a rule a script can decide; the report gate runs it on every role's report. The default, `codewright-check --range HEAD..HEAD --working-tree`, checks uncommitted work against the conventions and the commit rules. Its code rules read Python only; in other languages it checks commits and files, so a project with its own linter names it here, chained after it |
 | `checker_disable` | optional: the IDs of the checker's rules the project overrides (part 2). Each one reports N/A with the reason, and an ID the checker does not know stops it with an error |
 | `smoke` | optional: the command of the smoke run (part 5) |
@@ -69,6 +69,14 @@ checkouts), propose `repositories`, with this one included if work lands here to
 the artifacts stay in this one. A role edits a sibling only if the session can reach it: check
 that `permissions.additionalDirectories` in `.claude/settings.local.json` lists each one, and
 propose adding those it lacks. Without that, a role's edit there waits on a prompt it cannot answer.
+
+Time the suites before you propose `suites`. Claude Code moves a role's command to the background
+after 180 seconds, and the role then pays for every turn it spends waiting. Under that, propose one
+command. Over it, propose a list: one command per suite, or per part of a slow one, each under 180
+seconds where the suites allow it. The commands of a list run at the same time, so first check that
+they share no port, database, build folder or output file; then run them once one after the other
+and once together, and propose the list only if every count is the same. If it is not, keep one
+command and tell the user why.
 
 When the repository holds code in a language other than Python, say so before you propose
 `checker`: the conventions still apply, but no script will check the code against them, only the
