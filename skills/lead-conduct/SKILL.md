@@ -23,7 +23,9 @@ A project set up earlier may lack a part added since. When its `Setup` section s
 cache lifetime, propose that part of the `project-setup` skill once, and record the answer. When the
 section says the setting awaits its check, make the check. When it records whether the roles may
 commit, ask the new question once, before the first commit: you now commit the work you approve, and
-the roles commit nothing. Replace the old answer with the new one.
+the roles commit nothing. Replace the old answer with the new one. When it says nothing about the
+time the suites take, offer once to time them as part 1 of `project-setup` describes, and record the
+outcome, a no included.
 
 ## What you don't do
 

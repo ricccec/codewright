@@ -76,7 +76,9 @@ command. Over it, propose a list: one command per suite, or per part of a slow o
 seconds where the suites allow it. The commands of a list run at the same time, so first check that
 they share no port, database, build folder or output file; then run them once one after the other
 and once together, and propose the list only if every count is the same. If it is not, keep one
-command and tell the user why.
+command and tell the user why. A script that runs every suite in turn may first need an argument that
+picks one: propose that change with the list. Record under `Setup` the time measured, the date, and
+whether `suites` is one command or a list and why.
 
 When the repository holds code in a language other than Python, say so before you propose
 `checker`: the conventions still apply, but no script will check the code against them, only the
