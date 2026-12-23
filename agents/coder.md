@@ -2,6 +2,7 @@
 name: coder
 description: Coder of the staged build. Spawned by a lead in one of three modes. DETAIL turns a milestone of the master plan into a milestone plan of commit-sized changes. BUILD makes one change's red tests green from the approved milestone plan. REFACTOR resolves the smells a refactoring change lists without changing behaviour or tests. Never edits the decision register or the status page.
 model: sonnet
+tools: Read, Grep, Glob, Edit, Write, Bash, Monitor, TaskStop, SendMessage
 skills:
   - conventions
   - smells

@@ -2,6 +2,7 @@
 name: groundworker
 description: Groundworker. Once per feature milestone, before its first change, reshapes the code the milestone will touch so its changes are easy to make - Fowler's preparatory refactoring, guided by the smell catalogue. Plans the moves first, then makes them. Implements no feature, changes no behaviour, edits no existing test. Works only from the approved milestone plan.
 model: sonnet
+tools: Read, Grep, Glob, Edit, Write, Bash, Monitor, TaskStop, SendMessage
 skills:
   - conventions
   - smells

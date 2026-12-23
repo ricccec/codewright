@@ -2,6 +2,7 @@
 name: test-writer
 description: Test writer. Spawned by a lead in one of two modes. RED writes the failing tests that pin a change's new behaviour, or reproduce the bug in a fix milestone, as strict expected failures. CHARACTERIZE writes passing tests that pin today's behaviour of the code a refactoring change will reshape. Writes only tests; never touches production source.
 model: sonnet
+tools: Read, Grep, Glob, Edit, Write, Bash, Monitor, TaskStop, SendMessage
 skills:
   - conventions
   - commit-rules

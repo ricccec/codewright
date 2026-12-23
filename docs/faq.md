@@ -13,7 +13,7 @@
 6. [Does it work on an existing codebase, or only on new projects?](#does-it-work-on-an-existing-codebase-or-only-on-new-projects)
 7. [Which languages does it support?](#which-languages-does-it-support)
 8. [I already use my own decisions files or planning docs. Will it use them?](#i-already-use-my-own-decisions-files-or-planning-docs-will-it-use-them)
-9. [Can I use it with my favourite skills?](#can-i-use-it-with-my-favourite-skills)
+9. [Can I use it with my favourite skills and MCP servers?](#can-i-use-it-with-my-favourite-skills-and-mcp-servers)
 10. [Can I use my own coding conventions and CLAUDE.md?](#can-i-use-my-own-coding-conventions-and-claudemd)
 11. [Does it work with a non-standard Claude Code setup?](#does-it-work-with-a-non-standard-claude-code-setup)
 
@@ -93,11 +93,15 @@ Any language, but with an asterisk. One of the tools *codewright* uses is a *con
 
 Yes. *Codewright* studies your repo before touching anything and proposing its own conventions, and uses what it finds.
 
-### Can I use it with my favourite skills?
+### Can I use it with my favourite skills and MCP servers?
 
 Your skills stay available in your own conversation with the lead agent. The sub-agents that do the
 work - which you don't interact with directly - use only *codewright*'s own skills. If a skill of yours encodes
 a rule, put the rule in a rule file instead (see the next question).
+
+The same goes for MCP servers: the lead can use them, the sub-agents can't. They start with only the
+file, search and shell tools they need, because every extra tool or skill is read again at every turn. If the
+work needs something from an MCP server, tell the lead, which can put it in the plan.
 
 ### Can I use my own coding conventions and CLAUDE.md?
 
