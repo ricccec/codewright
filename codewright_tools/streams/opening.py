@@ -23,6 +23,7 @@ from codewright_tools.streams.touched_paths import (
 WORKTREES_FOLDER = ".claude/worktrees"
 BRANCH_PREFIX = "codewright/"
 SETUP_KEY = "stream_setup"
+MAX_STREAMS_KEY = "max_streams"
 REPOSITORIES_KEY = "repositories"
 MAIN_CHECKOUT_VARIABLE = "CODEWRIGHT_MAIN_CHECKOUT"
 SETUP_OUTPUT_TAIL_CHARACTERS = 3000
@@ -47,17 +48,36 @@ def plan_stream(milestone: int, touches: list[str], main_checkout: Path) -> Stre
     )
 
 
-def list_conflicts_with_open_streams(planned: Stream) -> list[str]:
-    conflicts: list[str] = []
-    for stream in list_open_streams(planned.main_checkout):
-        if stream.milestone == planned.milestone:
-            conflicts.append(f"milestone {planned.milestone} already has an open stream: {stream.worktree}")
-            continue
-        conflicts.extend(
-            f"{touched} overlaps {other}, which the stream of milestone {stream.milestone} touches"
-            for touched, other in list_overlaps(planned.touches, stream.touches)
-        )
-    return conflicts
+def list_overlaps_with_other_streams(stream: Stream) -> list[str]:
+    return [
+        f"{touched} overlaps {other}, which the stream of milestone {opened.milestone} touches"
+        for opened in list_open_streams(stream.main_checkout)
+        if opened.milestone != stream.milestone
+        for touched, other in list_overlaps(stream.touches, opened.touches)
+    ]
+
+
+def list_streams_of_same_milestone(planned: Stream) -> list[str]:
+    return [
+        f"milestone {planned.milestone} already has an open stream: {opened.worktree}"
+        for opened in list_open_streams(planned.main_checkout)
+        if opened.milestone == planned.milestone
+    ]
+
+
+def read_max_streams(config: dict[str, object]) -> int:
+    value: object = config.get(MAX_STREAMS_KEY, 0)
+    if not isinstance(value, int):
+        raise StreamError(f"{CONFIG_RELATIVE_PATH}: {MAX_STREAMS_KEY} must be a number")
+    return value
+
+
+def list_limit_problems(planned: Stream, config: dict[str, object]) -> list[str]:
+    allowed: int = read_max_streams(config)
+    opened: int = len(list_open_streams(planned.main_checkout))
+    if opened < allowed:
+        return []
+    return [f"{opened} streams are open, and {MAX_STREAMS_KEY} in {CONFIG_RELATIVE_PATH} allows {allowed}"]
 
 
 def list_uncommitted_touched_paths(planned: Stream) -> list[str]:
@@ -71,7 +91,9 @@ def validate_opening(planned: Stream, config: dict[str, object]) -> None:
     if config.get(REPOSITORIES_KEY):
         raise StreamError(f"{CONFIG_RELATIVE_PATH} lists {REPOSITORIES_KEY}: streams work in a single repository only")
     problems: list[str] = [
-        *list_conflicts_with_open_streams(planned),
+        *list_limit_problems(planned, config),
+        *list_streams_of_same_milestone(planned),
+        *list_overlaps_with_other_streams(planned),
         *[f"{path}: uncommitted, so the stream would start without it" for path in list_uncommitted_touched_paths(planned)],
     ]
     if problems:

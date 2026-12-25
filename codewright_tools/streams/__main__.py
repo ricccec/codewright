@@ -5,6 +5,7 @@ from pathlib import Path
 
 from codewright_tools.review.project_config import find_repository_root
 from codewright_tools.streams.closing import close_stream
+from codewright_tools.streams.extension import extend_stream
 from codewright_tools.streams.landing import Landing, land_stream
 from codewright_tools.streams.opening import open_stream
 from codewright_tools.streams.registry import Stream, find_open_stream, list_open_streams
@@ -26,6 +27,9 @@ def parse_arguments(argv: list[str] | None) -> argparse.Namespace:
     opening = actions.add_parser("open", help="create a milestone's stream from the current commit")
     opening.add_argument("milestone", type=int)
     opening.add_argument("--touches", nargs="+", required=True, metavar="PATH", help="the only paths the milestone may change")
+    extension = actions.add_parser("extend", help="let an open stream change more paths")
+    extension.add_argument("milestone", type=int)
+    extension.add_argument("--touches", nargs="+", required=True, metavar="PATH", help="the paths to add")
     check = actions.add_parser("check", help="list the files the stream changed outside what it touches")
     check.add_argument("milestone", type=int)
     landing = actions.add_parser("land", help="rebase the stream on its target, run the suites and checker, fast-forward")
@@ -67,6 +71,9 @@ def run_action(arguments: argparse.Namespace, checkout: Path) -> int:
         print(format_stream(open_stream(arguments.milestone, arguments.touches, checkout)))
         return 0
     stream: Stream = find_open_stream(arguments.milestone, checkout)
+    if arguments.action == "extend":
+        print(format_stream(extend_stream(stream, arguments.touches)))
+        return 0
     if arguments.action == "check":
         return run_check(stream)
     if arguments.action == "land":

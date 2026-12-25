@@ -203,3 +203,27 @@ def test_closing_keeps_unlanded_work_unless_told_to_discard_it(repo: Path, commi
     assert worktree.is_dir()
     assert main(["close", "4", "--discard"]) == 0
     assert not worktree.exists()
+
+
+@pytest.mark.parametrize("allowed", [0, 1])
+def test_no_more_streams_open_than_the_config_allows(repo: Path, allowed: int, capsys: pytest.CaptureFixture[str]) -> None:
+    write_config(repo, max_streams=allowed)
+    exits: list[int] = [main(["open", "4", "--touches", "backend"]), main(["open", "5", "--touches", "frontend"])]
+    assert exits.count(0) == allowed
+    assert "max_streams" in capsys.readouterr().err
+
+
+def test_an_extended_stream_may_change_the_added_path(repo: Path) -> None:
+    worktree: Path = open_backend_stream(repo)
+    write_file(worktree, "shared/new.txt", "new\n")
+    assert main(["check", "4"]) == FAILED
+    assert main(["extend", "4", "--touches", "shared"]) == 0
+    assert main(["check", "4"]) == 0
+
+
+def test_a_stream_is_not_extended_into_what_another_touches(repo: Path) -> None:
+    worktree: Path = open_backend_stream(repo)
+    assert main(["open", "5", "--touches", "frontend"]) == 0
+    assert main(["extend", "4", "--touches", "frontend/page.txt"]) == REFUSED
+    write_file(worktree, "frontend/page.txt", "changed\n")
+    assert main(["check", "4"]) == FAILED

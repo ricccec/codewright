@@ -35,7 +35,8 @@ it records a stage in progress, say where the work stands and ask whether to res
 
 - **Master plan.** With the user, in a discovery phase: load-bearing assumptions, open questions,
   debt, contradictions, non-functional requirements. The plan lists each milestone briefly, with its
-  profile (see the `stage-loop`); the coder details it later. Go through the backlog's open
+  profile (see the `stage-loop`); the coder details it later. When the config sets `max_streams`,
+  invoke the `streams` skill first: each milestone then also says what it needs and touches. Go through the backlog's open
   entries with the user whenever you write or revise it, as the `backlog` skill describes.
 - **The register and the status page.** Record a decision only after the user has taken it, one
   question at a time, each stated with the options and your recommendation.

@@ -24,7 +24,7 @@ def commit_file(checkout: Path, relative: str, text: str) -> str:
 
 
 def write_config(checkout: Path, **settings: object) -> None:
-    config: dict[str, object] = {"suites": PASSING_COMMAND, "checker": PASSING_COMMAND, **settings}
+    config: dict[str, object] = {"suites": PASSING_COMMAND, "checker": PASSING_COMMAND, "max_streams": 2, **settings}
     config_text: str = json.dumps(config)
     write_file(checkout, ".claude/codewright.json", config_text)
 

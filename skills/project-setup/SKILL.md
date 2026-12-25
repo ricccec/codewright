@@ -62,6 +62,8 @@ specifically. Record the answer under `Setup`.
 | `smoke` | optional: the command of the smoke run (part 5) |
 | `smoke_every` | optional: the smoke gate's cadence, in milestones |
 | `repositories` | optional: the git repositories the work spans, relative to this one (`"."` for itself); without it, this repository alone. The report gate runs `checker` in each |
+| `max_streams` | optional: how many milestones may run side by side, each in a worktree of its own (the `streams` skill); without it, one after the other. Not with `repositories` |
+| `stream_setup` | optional: a command run in each new worktree to add what git does not hold, such as an `.env` or the dependencies; `CODEWRIGHT_MAIN_CHECKOUT` names the main checkout |
 | `notify` | optional: a command run when the session needs the user (part 6); it gets the message in `CODEWRIGHT_NOTIFICATION` |
 
 When the work spans sibling repositories (a `CLAUDE.md` that names them, a workspace of separate

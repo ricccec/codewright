@@ -93,6 +93,19 @@ A milestone without a profile is a `feature` milestone. A `feature` or `refactor
 second pass from a reviewer with a fresh context, which sees the change but not the architect's
 findings.
 
+### Milestones side by side
+
+Milestones run one after the other unless `max_streams` in `.claude/codewright.json` allows more.
+Then the lead may run independent milestones at the same time, such as two subprojects of a monorepo,
+or a frontend and a backend whose contract is already settled. Each gets a **stream**: a git worktree
+and a branch of its own, limited to the paths the master plan says it touches. The cycle inside a
+stream is the same.
+
+A finished milestone lands on your branch by itself: the lead rebases it, runs the suites on the
+combined code if your branch had moved, and fast-forwards only if they pass. If two milestones turn
+out to conflict, nothing lands and the lead comes to you. Streams don't work yet for projects that
+span several repositories.
+
 ## The two leads
 
 ```mermaid

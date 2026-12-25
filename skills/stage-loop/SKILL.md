@@ -8,7 +8,9 @@ user-invocable: false
 
 Per milestone of the master plan, then per change of the milestone plan. Each stage ends with the
 role's `READY`, your review with the `review` skill, and `FIX` or `APPROVED`. Only after
-`APPROVED` do you commit the role's work, and no stage starts before the previous one is committed.
+`APPROVED` do you commit the role's work, and no stage starts before the milestone's previous one is
+committed. Milestones run one after the other, unless the config sets `max_streams`: then invoke the
+`streams` skill, which says when two may run side by side and what changes when they do.
 
 A plan written before the rename calls a milestone a step and a change a group, and its files are
 `step-NN-plan.md` and `step-NN-group-N-<stage>-report.md`. Read those words as the new ones and
@@ -43,8 +45,8 @@ Workers run on their frontmatter model (`sonnet`), except in `mechanical`, where
 | build | `coder` BUILD, a fresh one per change | the red tests green; in `mechanical`, the "Done when" met |
 | refactor | `coder` REFACTOR, a fresh one per change | the change's smells resolved, behaviour and tests unchanged |
 
-The last stage of a change gets the full outcome review. Changes build one at a time in every
-profile: the roles share one working tree.
+The last stage of a change gets the full outcome review. The changes of a milestone build
+one at a time in every profile: its roles share one working tree.
 
 ## Prepare (change 0)
 
@@ -231,6 +233,7 @@ ASCII"), then the options and your recommendation, one question at a time. Escal
 - a `READY` that reaches round 3;
 - a decision the register, the status page and the project's docs do not answer;
 - an edit to the register or a `CLAUDE.md`, an install or a push;
+- a landing of a stream that hits a conflict;
 - a hook that blocks a commit on errors outside the role's change: recommend fixing their cause,
   and skip the hook only when the user asks for it in their own words, recording it on the status
   page;

@@ -81,7 +81,8 @@ through the backlog's open entries with them, as the `backlog` skill describes:
 
 - **Milestones** group related findings by area and by smell. Each milestone lists its S-numbers
   with their locations, the files it touches, the boundary the characterization tests will pin, and
-  its risk.
+  its risk. When the config sets `max_streams`, invoke the `streams` skill first: each milestone
+  then also says what it needs and touches.
 - **Order** so each milestone makes the next safer: group 8 first, since every later milestone
   relies on the suites; then the `fix` milestones; then deletions (dead code, clutter, commented-out
   code), which shrink what later milestones must cover; then names; then functions; then classes and
