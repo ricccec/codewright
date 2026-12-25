@@ -23,10 +23,13 @@ nothing, spawn nothing, and run no suite.
 5. The backlog (`paths.backlog`), if there is one: only how many entries are open.
 6. `git log --oneline -15` and `git status --short` in each repository the config lists under
    `repositories` (this one alone without it).
+7. `codewright-stream list` when the config sets `max_streams`, and the two git commands of point 6
+   in each open stream's worktree.
 
 ## Check
 
-Compare the status page with git. A commit the page does not list, a commit the page names that git
+Compare the status page with git, each open stream's block with its own worktree. A stream only one of
+the two knows, a commit the page does not list, a commit the page names that git
 does not have, or uncommitted work that no live stage or `Paused` section explains is a mismatch:
 report it as one, with both sides, and never pick one of them as the truth.
 
@@ -35,8 +38,9 @@ report it as one, with both sides, and never pick one of them as the truth.
 Briefly, in this order:
 
 - **Now:** the milestone, as "milestone N of M", with what it builds in words; its profile; whether
-  the work is paused, and its next action.
-- **The milestone's changes:** one line each, with its stage and round, or done with its commit.
+  the work is paused, and its next action. With streams open, one such entry for each, saying that
+  they run side by side.
+- **Its changes:** for each milestone in progress, one line per change, with its stage and round, or done with its commit.
 - **Done:** the finished milestones, one line in all unless the user asks for more.
 - **Ahead:** one line per remaining milestone, in words.
 - **Waiting on you:** each thing only the user can do (a decision, a manual check, a push, an

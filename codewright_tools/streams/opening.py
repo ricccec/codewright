@@ -105,21 +105,21 @@ def is_ignored(path: Path, checkout: Path) -> bool:
     return completed.returncode == 0
 
 
-def ignore_worktrees_folder(planned: Stream) -> None:
-    if is_ignored(planned.worktree, planned.main_checkout):
+def ignore_worktrees_folder(worktree: Path, main_checkout: Path) -> None:
+    if is_ignored(worktree, main_checkout):
         return
-    exclude_file: Path = find_common_git_folder(planned.main_checkout) / "info" / "exclude"
+    exclude_file: Path = find_common_git_folder(main_checkout) / "info" / "exclude"
     exclude_file.parent.mkdir(exist_ok=True)
     with exclude_file.open("a", encoding=UTF8) as exclude:
         exclude.write(f"\n/{WORKTREES_FOLDER}/\n")
 
 
-def run_setup_command(command: str, stream: Stream) -> None:
+def run_setup_command(command: str, worktree: Path, main_checkout: Path) -> None:
     completed: subprocess.CompletedProcess[str] = subprocess.run(
         command,
         shell=True,
-        cwd=stream.worktree,
-        env={**os.environ, MAIN_CHECKOUT_VARIABLE: str(stream.main_checkout)},
+        cwd=worktree,
+        env={**os.environ, MAIN_CHECKOUT_VARIABLE: str(main_checkout)},
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
@@ -128,27 +128,27 @@ def run_setup_command(command: str, stream: Stream) -> None:
     )
     if completed.returncode != 0:
         output_tail: str = completed.stdout[-SETUP_OUTPUT_TAIL_CHARACTERS:]
-        raise StreamError(f"{SETUP_KEY} failed with exit {completed.returncode}, so no stream is open:\n{output_tail}")
-    left_behind: set[str] = list_changed_paths("HEAD", stream.worktree)
+        raise StreamError(f"{SETUP_KEY} failed with exit {completed.returncode}, so the worktree was removed:\n{output_tail}")
+    left_behind: set[str] = list_changed_paths("HEAD", worktree)
     if left_behind:
-        raise StreamError(f"{SETUP_KEY} left files git does not ignore, so no stream is open: {', '.join(sorted(left_behind))}")
+        raise StreamError(f"{SETUP_KEY} left files git does not ignore, so the worktree was removed: {', '.join(sorted(left_behind))}")
 
 
-def fill_worktree(stream: Stream, config: dict[str, object]) -> None:
-    write_record(stream)
+def set_up_worktree(worktree: Path, main_checkout: Path, config: dict[str, object]) -> None:
     setup_command: object = config.get(SETUP_KEY)
     if setup_command:
-        run_setup_command(str(setup_command), stream)
+        run_setup_command(str(setup_command), worktree, main_checkout)
 
 
 def open_stream(milestone: int, touches: list[str], main_checkout: Path) -> Stream:
     config: dict[str, object] = read_project_config(main_checkout)
     stream: Stream = plan_stream(milestone, touches, main_checkout)
     validate_opening(stream, config)
-    ignore_worktrees_folder(stream)
+    ignore_worktrees_folder(stream.worktree, main_checkout)
     run_git(["worktree", "add", "-b", stream.branch, str(stream.worktree), "HEAD"], main_checkout)
     try:
-        fill_worktree(stream, config)
+        write_record(stream)
+        set_up_worktree(stream.worktree, main_checkout, config)
     except BaseException:
         run_git(["worktree", "remove", "--force", str(stream.worktree)], main_checkout)
         run_git(["branch", "-D", stream.branch], main_checkout)

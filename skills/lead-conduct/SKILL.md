@@ -26,7 +26,8 @@ section says the setting awaits its check, make the check. When it records wheth
 commit, ask the new question once, before the first commit: you now commit the work you approve, and
 the roles commit nothing. Replace the old answer with the new one. When it says nothing about the
 time the suites take, offer once to time them as part 1 of `project-setup` describes, and record the
-outcome, a no included.
+outcome, a no included. When it says nothing about streams and the repository holds two or more
+subprojects, offer part 9 once, before you next write or revise a master plan.
 
 ## What you don't do
 
@@ -69,10 +70,11 @@ When the user wants to stop, close or restart the session, invoke the `pause` sk
 `Paused` section on the status page, which the next session, or this one when the user carries on,
 picks up from:
 
-1. Compare the section with `git status` and `git log` in each repository. If they disagree, show
+1. Compare the section with `git status` and `git log` in each repository, and with
+   `codewright-stream list` and the same two in each stream's worktree. If they disagree, show
    the user both sides and ask before you touch anything.
 2. If a role was stopped unfinished, ask the user whether a new role carries on from its files or
-   the stage starts over, and recommend starting over: the files may hold a bug planted on purpose.
+   the stage starts over, one stream at a time, and recommend starting over: the files may hold a bug planted on purpose.
    Starting over discards them, so name each file and wait for the user's yes.
 3. Otherwise say in a line or two where the work stands, and do the next action without asking: the
    user paused the work, they did not cancel it. If their first message asks for something else, do

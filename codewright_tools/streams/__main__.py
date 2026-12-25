@@ -9,8 +9,9 @@ from codewright_tools.streams.extension import extend_stream
 from codewright_tools.streams.landing import Landing, land_stream
 from codewright_tools.streams.opening import open_stream
 from codewright_tools.streams.registry import Stream, find_open_stream, list_open_streams
-from codewright_tools.streams.report import format_landing, format_outside_paths, format_stream
+from codewright_tools.streams.report import format_landing, format_outside_paths, format_stream, format_trial
 from codewright_tools.streams.touched_paths import list_paths_outside_touches
+from codewright_tools.streams.trial import Trial, run_trial
 
 FAILED_CHECK_EXIT_CODE = 1
 REFUSED_EXIT_CODE = 2
@@ -24,6 +25,8 @@ def parse_arguments(argv: list[str] | None) -> argparse.Namespace:
     )
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("list", help="show the open streams")
+    trial = actions.add_parser("trial", help="run the suites in one worktree, then in two at once, then with a file broken")
+    trial.add_argument("--break", dest="broken_path", required=True, metavar="PATH", help="a source file the suites cannot pass without")
     opening = actions.add_parser("open", help="create a milestone's stream from the current commit")
     opening.add_argument("milestone", type=int)
     opening.add_argument("--touches", nargs="+", required=True, metavar="PATH", help="the only paths the milestone may change")
@@ -58,6 +61,12 @@ def run_land(stream: Stream) -> int:
     return 0 if landing.landed else FAILED_CHECK_EXIT_CODE
 
 
+def run_side_by_side_trial(broken_path: str, checkout: Path) -> int:
+    trial: Trial = run_trial(broken_path, checkout)
+    print(format_trial(trial))
+    return 0 if trial.succeeded else FAILED_CHECK_EXIT_CODE
+
+
 def run_close(stream: Stream, discard: bool) -> int:
     close_stream(stream, discard)
     print(f"{stream.name}: closed")
@@ -67,6 +76,8 @@ def run_close(stream: Stream, discard: bool) -> int:
 def run_action(arguments: argparse.Namespace, checkout: Path) -> int:
     if arguments.action == "list":
         return run_list(checkout)
+    if arguments.action == "trial":
+        return run_side_by_side_trial(arguments.broken_path, checkout)
     if arguments.action == "open":
         print(format_stream(open_stream(arguments.milestone, arguments.touches, checkout)))
         return 0

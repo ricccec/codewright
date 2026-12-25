@@ -149,6 +149,8 @@ Tests of the design, not of behaviour, in the project's own test framework:
   size, and the roles stop and ask instead. Before writing it, list the files that may be tooling
   rather than product (`scripts/`, `tools/`, a file nothing in the product imports) and ask the
   user which are; the budget skips those, and the test names each skipped path with its reason.
+  In a repository of several subprojects, propose one allowlist file per subproject, all read by the
+  one test: two milestones that must edit the same file cannot run side by side (part 9).
 - **Architecture tests** for each boundary the register states: what may import what, what a layer
   may not know. A boundary the code breaks today is a strict expected failure naming the decision,
   so the milestone that fixes it removes the marker.
@@ -199,3 +201,33 @@ Record under `Setup` that the setting awaits its check. In the next session, rea
 `ephemeral_1h_input_tokens`, and `ephemeral_5m_input_tokens` stays at 0. Record the result. If the
 writes still go to 5 minutes, tell the user; behind a Claude apps gateway its administrator sets
 the lifetime, so that is who to ask.
+
+## 9. Streams
+
+Offer this part only when the repository holds two or more subprojects, or layers, that a milestone
+could change alone, and the config has no `repositories`. Streams run such milestones side by side,
+each in a worktree of its own (the `streams` skill). Tell the user both sides: the lead waits on a
+role most of the time, so two streams may finish close to twice as fast, but they spend the usage
+window faster and load the machine with two sets of suites.
+
+If the user wants them, test it before you turn it on:
+
+1. Propose `stream_setup`, if a fresh checkout cannot run the suites: what git ignores and the suites
+   need (`git status --ignored --short` lists the candidates). Copy or link files such as an `.env`,
+   which stay out of git and are never printed. Install the dependencies anew, or link them only if
+   they do not point back at the project: an environment with the project installed in editable mode
+   runs the main checkout's code from every worktree.
+2. Run `codewright-stream trial --break <file>`, naming a source file the suites cannot pass without.
+   It runs the suites in one fresh worktree, in two at once, and once more with that file broken, and
+   removes the worktrees. That is three times the suites' length: ask first if they are slow or cost
+   money.
+3. Read the counts of every run. All must equal the project's own, skipped tests included: a worktree
+   that lacks something may skip tests instead of failing.
+
+Propose `"max_streams": 2` only when the counts are equal, the trial says `isolated`, and two at once
+took less than about 1.5 times one alone. At 2 times, the suites gain nothing from running together.
+Otherwise leave the key out and tell the user what stands in the way: a shared port, database or
+folder, or suites that already use the whole machine. Go above 2 only when the user asks, after two
+have worked on real milestones.
+
+Record under `Setup` the date, the counts, the times and the decision, a no included.
