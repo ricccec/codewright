@@ -65,5 +65,5 @@ def create_log_folder(scratch: Path) -> Path:
     """The folder sits in git's own data for the copy: no suite sees it, and it goes when the copy is removed."""
     git_folder: Path = scratch / run_git(["rev-parse", "--absolute-git-dir"], scratch).strip()
     log_folder: Path = git_folder / LOG_FOLDER
-    log_folder.mkdir()
+    log_folder.mkdir(exist_ok=True)
     return log_folder

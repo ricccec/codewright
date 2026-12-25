@@ -4,6 +4,7 @@ import subprocess
 from pathlib import Path, PurePosixPath
 
 from codewright_tools.review.git_access import UTF8, run_git
+from codewright_tools.streams.registry import Stream, find_stream_of_checkout
 
 CONFIG_RELATIVE_PATH: Path = Path(".claude/codewright.json")
 PROJECT_CONFIG_VARIABLE = "CODEWRIGHT_CONFIG"
@@ -19,11 +20,19 @@ def find_repository_root(directory: Path) -> Path:
     return Path(root_listing.strip())
 
 
+def find_main_checkout(directory: Path) -> Path:
+    try:
+        stream: Stream | None = find_stream_of_checkout(directory)
+    except subprocess.CalledProcessError:
+        return directory
+    return stream.main_checkout if stream else find_repository_root(directory)
+
+
 def find_config_path(directory: Path) -> Path:
     from_environment: str | None = os.environ.get(PROJECT_CONFIG_VARIABLE)
     if from_environment:
         return Path(from_environment)
-    return find_repository_root(directory) / CONFIG_RELATIVE_PATH
+    return find_main_checkout(directory) / CONFIG_RELATIVE_PATH
 
 
 def read_project_config(directory: Path) -> dict[str, object]:

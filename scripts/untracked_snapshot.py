@@ -1,7 +1,7 @@
 """Records the untracked files that exist when a role starts, which are not the role's work.
 
 Runs as a SubagentStart hook. For a coder, groundworker or test-writer it writes, for each of the
-project's repositories, the paths that `git ls-files --others --exclude-standard` lists there, one
+project's repositories and open streams, the paths that `git ls-files --others --exclude-standard` lists there, one
 per line, to a file named after the agent and the repository. Any other agent, or a repository
 that is not a git repository, gets no snapshot.
 """
@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from reported_stream import find_open_streams
 from role_state import (
     ROLE_AGENT_TYPES,
     find_project_dir,
@@ -46,7 +47,8 @@ def main() -> int:
         return 0
     project_dir: Path = find_project_dir(hook_input)
     config: dict[str, Any] = read_project_config(project_dir)
-    for repository_dir in find_repository_dirs(project_dir, config):
+    stream_dirs: list[Path] = [stream.worktree for stream in find_open_streams(project_dir)]
+    for repository_dir in [*find_repository_dirs(project_dir, config), *stream_dirs]:
         _write_untracked_snapshot(hook_input["agent_id"], repository_dir)
     return 0
 
