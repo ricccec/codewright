@@ -149,8 +149,9 @@ Tests of the design, not of behaviour, in the project's own test framework:
   size, and the roles stop and ask instead. Before writing it, list the files that may be tooling
   rather than product (`scripts/`, `tools/`, a file nothing in the product imports) and ask the
   user which are; the budget skips those, and the test names each skipped path with its reason.
-  In a repository of several subprojects, propose one allowlist file per subproject, all read by the
-  one test: two milestones that must edit the same file cannot run side by side (part 9).
+  Propose one allowlist file per subproject, or per top-level source folder in a single
+  application, all read by the one test: nearly every milestone edits the allowlist, and two that
+  must edit the same file cannot run side by side (part 9).
 - **Architecture tests** for each boundary the register states: what may import what, what a layer
   may not know. A boundary the code breaks today is a strict expected failure naming the decision,
   so the milestone that fixes it removes the marker.
@@ -211,7 +212,14 @@ has two milestones that could run side by side, as `lead-conduct` says. It does 
 role most of the time, so two streams may finish close to twice as fast, but they spend the usage
 window faster and load the machine with two sets of suites.
 
-If the user wants them, test it before you turn it on:
+If the user wants them, first look for the files that would keep milestones apart: list the ones
+most commits change, with `git log -200 --name-only --format= | sort | uniq -c | sort -rn`, and those
+that name every source file, such as an IDE project. The `streams` skill says what to do about each.
+A single size allowlist is the usual one: propose splitting it as part 4 says. The suites must also
+share no fixed path, port or database: a temporary file with a constant name breaks two runs at once.
+Propose what has to change as one small milestone, landed before the trial.
+
+Then test it before you turn it on:
 
 1. Propose `stream_setup`, if a fresh checkout cannot run the suites: what git ignores and the suites
    need (`git status --ignored --short` lists the candidates). Copy or link files such as an `.env`,

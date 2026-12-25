@@ -27,8 +27,15 @@ Look for the cut that makes milestones independent, and never force one:
 - When several layers build one feature, such as a frontend and the services behind it, plan one
   milestone that fixes their contract, then one per layer that needs only that, then one that joins
   them and tests the whole.
-- A file that many milestones edit (an allowlist, a changelog, a registry of routes) makes them
-  dependent. If it can be split by subproject, propose that as a small milestone first.
+- A file that many milestones edit makes them dependent. Settle it before you call them so:
+  - **It can be split** (a size allowlist, a registry of routes): propose a small milestone first
+    that gives each subproject or source folder its own file, all read by the same code.
+  - **It lists the source files, and neither the suites nor the checker reads it** (an IDE project
+    beside a Makefile): leave it out of every `Touches`, and tell each role to put the entries it
+    would add, change or remove in its report. Once no stream is open, a `coder` adds them all in one
+    commit, checked against the files on disk. Note the debt on the status page, and tell the user
+    that this build is behind until then: nothing is pushed or released before that commit.
+  - **Anything else** keeps them dependent.
 
 ## Which milestones may run together
 

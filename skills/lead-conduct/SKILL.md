@@ -31,7 +31,9 @@ outcome, a no included.
 When you have written or revised a master plan with the user, or take up one with milestones still to
 start, and `Setup` says nothing about streams, look for two milestones that could run side by side:
 neither needs the other, they change different files, and neither changes an interface or a shared
-module the other uses. They need not be separate subprojects. If there are two, name them to the
+module the other uses. They need not be separate subprojects. A file they share only because it lists
+or measures the sources, such as a size allowlist or an IDE project, does not rule them out: part 9
+settles it. If there are two, name them to the
 user and offer part 9 of `project-setup` once. If there are none, offer nothing and look again at
 the next plan.
 
