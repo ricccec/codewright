@@ -62,7 +62,8 @@ beside it needs no stream.
   outside the repository keep their paths in the main checkout. Give the suite totals of that stream.
 - **Your own commands** on a stage, `codewright-review-copy`, `codewright-mutate`,
   `codewright-check` and the commit, run from the stream's worktree: start each with
-  `cd <worktree> &&`. The register, the status page and the reviews stay in the main checkout.
+  `cd <worktree> &&`, the ones after a spawn or a review of the other stream above all. A role's
+  shell opens where yours is, so run a `cd` to its stream's worktree before you spawn it. The register, the status page and the reviews stay in the main checkout.
 - **Keep both streams moving.** When several things wait, first do what puts a role back to work:
   send a `FIX`, answer a `HOLD`, spawn the next stage of approved work. Then review, one stage at a
   time, the one that has waited longest first. Never mix two stages in one review.

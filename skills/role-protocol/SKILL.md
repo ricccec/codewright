@@ -32,9 +32,9 @@ you stop.
 The milestone is built in a stream: a worktree of its own, next to others in progress.
 
 - Change files only under that worktree, by absolute paths that start with it, and start every Bash
-  command with `cd <worktree> &&`: your shell opens in the main checkout, which holds the same files
-  and is not yours to change. Read the code in the worktree too, since the main checkout's may
-  differ. Only your report goes in the plans folder, at the path the prompt gives.
+  command with `cd <worktree> &&`: your shell opens wherever the lead's was, which may be the main
+  checkout or another stream. Both hold the same files, and neither is yours to change. Read the
+  code in the worktree too, since theirs may differ. Only your report goes in the plans folder, at the path the prompt gives.
 - Change only the paths the prompt says the milestone touches. If the work needs another one, leave
   it as it is and send `HOLD` with the file and the reason.
 - Name your report's path in every message to the lead: two milestones can have the same change and
