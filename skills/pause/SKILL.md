@@ -64,10 +64,21 @@ Read the section back and check that each path in it exists.
 
 ## 4. Hand over
 
+Check first whether this session runs in the background. Claude Code moves it there on `/bg`, or on
+`←` at an empty prompt, and closing it then only detaches it:
+
+```sh
+claude agents --json | python3 -c 'import json, os, sys; print(*(s["kind"] for s in json.load(sys.stdin) if s["sessionId"] == os.environ["CLAUDE_CODE_SESSION_ID"]))'
+```
+
 Tell the user, in this order:
 
-1. **Safe to close**, with the state in one sentence. With `now`, name the unfinished files.
-2. How to restart: their usual launch command with `--agent codewright:<lead>`. The plugin's folder
+1. **Safe to close**, with the state in one sentence. With `now`, name the unfinished files. If the
+   command printed `background`, say **safe to stop** instead: `/stop` ends the session, while `/exit`,
+   Ctrl+C or closing the terminal leave it running, and `--continue` then refuses to open it. If the
+   command failed, say that this holds in case they ever moved the session to the background.
+2. How to restart: their usual launch command with `--agent codewright:<lead>` and
+   `--resume <the value of CLAUDE_CODE_SESSION_ID>`, which opens this conversation. The plugin's folder
    is `${CLAUDE_PLUGIN_ROOT}`: unless that is inside a `plugins/cache` folder, the plugin is not
    installed, so the command also needs `--plugin-dir ${CLAUDE_PLUGIN_ROOT}`, on a resume too.
 3. Anything waiting on them.

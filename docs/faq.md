@@ -184,6 +184,9 @@ back, records where to pick up and tells you when it's safe to close.
 Can't wait? `/codewright:pause now` stops the agent too. Its unfinished files stay in place, and you
 decide what to do with them when you're back.
 
+If closing the session doesn't end it, see
+[Troubleshooting](troubleshooting.md#the-session-is-still-running-after-i-closed-it).
+
 ### How do I see where things stand?
 
 Run `/codewright:status`. It reports the current milestone out of the total, each change's stage,

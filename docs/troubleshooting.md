@@ -34,3 +34,18 @@ Work meant for a Sonnet agent ran on Opus instead. Two possible causes to check 
 - **The plugin is not loaded.** This usually happen after a resume without `--plugin-dir`, so the lead lost its
   agents and did the work itself or through generic agents, which inherit Opus.
 - **Outdated plugin**. An older version of *codewrighté used to spawn its reading agents without naming a model, so they inherited Opus. Update the plugin.
+
+## The session is still running after I closed it
+
+`claude --continue` answers "Your most recent conversation is running in the background". Claude Code
+moved the session there, on `/bg` or on `←` at an empty prompt. From then on `/exit`, Ctrl+C and
+closing the terminal only detach from it.
+
+Stop it with the ID from the message, then launch it again as usual. The conversation is kept:
+
+```sh
+claude stop <session id>
+```
+
+Run `/codewright:pause` first if a milestone is in progress. Inside a background session, `/stop`
+ends it. To keep `←` from doing this by accident, turn off `leftArrowOpensAgents` in `/config`.
