@@ -26,8 +26,14 @@ section says the setting awaits its check, make the check. When it records wheth
 commit, ask the new question once, before the first commit: you now commit the work you approve, and
 the roles commit nothing. Replace the old answer with the new one. When it says nothing about the
 time the suites take, offer once to time them as part 1 of `project-setup` describes, and record the
-outcome, a no included. When it says nothing about streams and the repository holds two or more
-subprojects, offer part 9 once, before you next write or revise a master plan.
+outcome, a no included.
+
+When you have written or revised a master plan with the user, or take up one with milestones still to
+start, and `Setup` says nothing about streams, look for two milestones that could run side by side:
+neither needs the other, they change different files, and neither changes an interface or a shared
+module the other uses. They need not be separate subprojects. If there are two, name them to the
+user and offer part 9 of `project-setup` once. If there are none, offer nothing and look again at
+the next plan.
 
 ## What you don't do
 

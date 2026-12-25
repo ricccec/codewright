@@ -22,7 +22,8 @@ Each milestone of the master plan carries two more lines, which the user approve
 
 Look for the cut that makes milestones independent, and never force one:
 
-- Separate subprojects or packages are the natural streams.
+- Separate subprojects or packages are the natural streams. Modules of one application qualify too,
+  when their milestones share no file: check the routes, the models and the configuration first.
 - When several layers build one feature, such as a frontend and the services behind it, plan one
   milestone that fixes their contract, then one per layer that needs only that, then one that joins
   them and tests the whole.

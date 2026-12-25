@@ -96,8 +96,9 @@ findings.
 ### Milestones side by side
 
 Milestones run one after the other unless `max_streams` in `.claude/codewright.json` allows more.
-Then the lead may run independent milestones at the same time, such as two subprojects of a monorepo,
-or a frontend and a backend whose contract is already settled. Each gets a **stream**: a git worktree
+Then the lead may run independent milestones at the same time: two subprojects of a monorepo, a
+frontend and a backend whose contract is already settled, or two modules of one application that
+share no file. The lead offers to turn this on when a master plan has two such milestones. Each gets a **stream**: a git worktree
 and a branch of its own, limited to the paths the master plan says it touches. The cycle inside a
 stream is the same.
 

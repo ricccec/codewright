@@ -204,9 +204,10 @@ the lifetime, so that is who to ask.
 
 ## 9. Streams
 
-Offer this part only when the repository holds two or more subprojects, or layers, that a milestone
-could change alone, and the config has no `repositories`. Streams run such milestones side by side,
-each in a worktree of its own (the `streams` skill). Tell the user both sides: the lead waits on a
+Skip this part during the first setup, unless the user asks for it: it is offered once a master plan
+has two milestones that could run side by side, as `lead-conduct` says. It does not work with
+`repositories`. Streams run such milestones at the same time, each in a worktree of its own (the
+`streams` skill). Tell the user both sides: the lead waits on a
 role most of the time, so two streams may finish close to twice as fast, but they spend the usage
 window faster and load the machine with two sets of suites.
 
@@ -230,4 +231,6 @@ Otherwise leave the key out and tell the user what stands in the way: a shared p
 folder, or suites that already use the whole machine. Go above 2 only when the user asks, after two
 have worked on real milestones.
 
-Record under `Setup` the date, the counts, the times and the decision, a no included.
+Record under `Setup` the date, the counts, the times and the decision, a no included. After a yes, add
+what each milestone needs and touches to the master plan, as the `streams` skill describes, for the
+user to approve.
