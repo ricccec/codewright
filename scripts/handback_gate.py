@@ -136,7 +136,7 @@ def _collect_report_failures(
 ) -> list[tuple[Path, str]]:
     checker_command: str | None = config.get(CHECKER_CONFIG_KEY)
     open_streams: list[Stream] = find_open_streams(project_dir)
-    milestones: set[int] = read_reported_milestones(_read_report_message(hook_input))
+    milestones: set[str] = read_reported_milestones(_read_report_message(hook_input))
     if open_streams and not milestones:
         return [(project_dir.resolve(), UNNAMED_REPORT_REASON)]
     streams: list[Stream] = select_reported_streams(open_streams, milestones)

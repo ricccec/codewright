@@ -36,7 +36,7 @@ def read_current_branch(checkout: Path) -> str:
     return branch
 
 
-def plan_stream(milestone: int, touches: list[str], main_checkout: Path) -> Stream:
+def plan_stream(milestone: str, touches: list[str], main_checkout: Path) -> Stream:
     name: str = format_stream_name(milestone)
     return Stream(
         milestone=milestone,
@@ -140,7 +140,7 @@ def set_up_worktree(worktree: Path, main_checkout: Path, config: dict[str, objec
         run_setup_command(str(setup_command), worktree, main_checkout)
 
 
-def open_stream(milestone: int, touches: list[str], main_checkout: Path) -> Stream:
+def open_stream(milestone: str, touches: list[str], main_checkout: Path) -> Stream:
     config: dict[str, object] = read_project_config(main_checkout)
     stream: Stream = plan_stream(milestone, touches, main_checkout)
     validate_opening(stream, config)

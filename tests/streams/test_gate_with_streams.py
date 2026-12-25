@@ -56,6 +56,14 @@ def test_a_report_on_a_milestone_without_a_stream_is_checked_in_the_main_checkou
     assert "found broken.txt" in run_hook("handback_gate.py", repo, OTHER_REPORT)
 
 
+def test_a_report_on_a_milestone_with_a_letter_is_not_taken_for_the_one_without(repo: Path, worktree: Path) -> None:
+    assert main(["open", "4b", "--touches", "frontend"]) == 0
+    write_file(repo / ".claude/worktrees/milestone-04b", "backend/api.txt", "changed\n")
+    assert run_hook("handback_gate.py", repo, STREAM_REPORT) == ""
+    lettered_report: str = STREAM_REPORT.replace("milestone-04", "milestone-04b")
+    assert "outside what the stream touches" in run_hook("handback_gate.py", repo, lettered_report)
+
+
 def test_a_report_that_names_no_milestone_is_refused_while_a_stream_is_open(repo: Path, worktree: Path) -> None:
     assert "which milestone" in run_hook("handback_gate.py", repo, "READY build 1 round 1")
     assert main(["close", "4"]) == 0

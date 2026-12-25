@@ -50,6 +50,26 @@ def test_a_folder_that_only_shares_a_name_prefix_does_not_overlap(repo: Path) ->
     assert main(["open", "5", "--touches", "backend-tools"]) == 0
 
 
+def test_a_milestone_with_a_letter_has_a_stream_of_its_own(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    write_config(repo, max_streams=3)
+    assert main(["open", "10", "--touches", "docs"]) == 0
+    assert main(["open", "4b", "--touches", "frontend"]) == 0
+    open_backend_stream(repo)
+    capsys.readouterr()
+    assert main(["list"]) == 0
+    listing: str = capsys.readouterr().out
+    assert listing.index("milestone 4:") < listing.index("milestone 4b:") < listing.index("milestone 10:")
+    assert main(["close", "04B"]) == 0
+    assert not (repo / ".claude/worktrees/milestone-04b").exists()
+
+
+@pytest.mark.parametrize("milestone", ["b", "4bc", "4-b", "../4"])
+def test_a_milestone_that_is_no_number_is_refused(repo: Path, milestone: str) -> None:
+    with pytest.raises(SystemExit) as refusal:
+        main(["open", milestone, "--touches", "backend"])
+    assert refusal.value.code == REFUSED
+
+
 def test_a_second_stream_for_the_same_milestone_is_refused(repo: Path) -> None:
     open_backend_stream(repo)
     assert main(["open", "4", "--touches", "frontend"]) == REFUSED

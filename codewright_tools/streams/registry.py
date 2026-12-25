@@ -5,12 +5,16 @@ A stream's record sits in git's own data for its worktree, so removing the workt
 
 import dataclasses
 import json
+import re
+import string
 from dataclasses import dataclass
 from pathlib import Path
 
 from codewright_tools.review.git_access import UTF8, run_git
 
 RECORD_NAME = "codewright-stream.json"
+MILESTONE_NUMBER_PATTERN = r"\d+[A-Za-z]?"
+MILESTONE_DIGITS = 2
 
 
 class StreamError(ValueError):
@@ -19,9 +23,9 @@ class StreamError(ValueError):
 
 @dataclass(frozen=True)
 class Stream:
-    """`touches` are paths relative to the root of the repository."""
+    """`milestone` is normalized, such as "4" or "31b"; `touches` are paths relative to the repository's root."""
 
-    milestone: int
+    milestone: str
     main_checkout: Path
     worktree: Path
     branch: str
@@ -33,8 +37,21 @@ class Stream:
         return format_stream_name(self.milestone)
 
 
-def format_stream_name(milestone: int) -> str:
-    return f"milestone-{milestone:02d}"
+def normalize_milestone(text: str) -> str:
+    if not re.fullmatch(MILESTONE_NUMBER_PATTERN, text):
+        raise StreamError(f"{text}: expected a milestone number, with a letter after it at most, such as 4 or 31b")
+    number, letter = split_milestone(text)
+    return f"{number}{letter}"
+
+
+def split_milestone(milestone: str) -> tuple[int, str]:
+    digits: str = milestone.rstrip(string.ascii_letters)
+    return int(digits), milestone[len(digits) :].lower()
+
+
+def format_stream_name(milestone: str) -> str:
+    number, letter = split_milestone(milestone)
+    return f"milestone-{number:0{MILESTONE_DIGITS}d}{letter}"
 
 
 def find_git_folder(checkout: Path) -> Path:
@@ -55,7 +72,7 @@ def write_record(stream: Stream) -> None:
 def read_record(record_path: Path) -> Stream:
     record: dict[str, object] = json.loads(record_path.read_text(encoding=UTF8))
     return Stream(
-        milestone=int(str(record["milestone"])),
+        milestone=str(record["milestone"]),
         main_checkout=Path(str(record["main_checkout"])),
         worktree=Path(str(record["worktree"])),
         branch=str(record["branch"]),
@@ -67,10 +84,10 @@ def read_record(record_path: Path) -> Stream:
 def list_open_streams(checkout: Path) -> list[Stream]:
     record_paths = find_common_git_folder(checkout).glob(f"worktrees/*/{RECORD_NAME}")
     recorded: list[Stream] = [read_record(record_path) for record_path in record_paths]
-    return sorted((stream for stream in recorded if stream.worktree.is_dir()), key=lambda stream: stream.milestone)
+    return sorted((stream for stream in recorded if stream.worktree.is_dir()), key=lambda stream: split_milestone(stream.milestone))
 
 
-def find_open_stream(milestone: int, checkout: Path) -> Stream:
+def find_open_stream(milestone: str, checkout: Path) -> Stream:
     for stream in list_open_streams(checkout):
         if stream.milestone == milestone:
             return stream
