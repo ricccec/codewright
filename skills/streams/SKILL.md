@@ -19,6 +19,7 @@ Each milestone of the master plan carries two more lines, which the user approve
 
 - **Needs:** the milestones that must have landed before it starts, or "nothing".
 - **Touches:** the folders and files it may change, tests included, relative to the repository root.
+  When it renames something or changes a signature, that includes every file that calls it.
 
 Look for the cut that makes milestones independent, and never force one:
 
@@ -36,6 +37,8 @@ Look for the cut that makes milestones independent, and never force one:
     commit, checked against the files on disk. Note the debt on the status page, and tell the user
     that this build is behind until then: nothing is pushed or released before that commit.
   - **Anything else** keeps them dependent.
+- When only a small change to shared code keeps two milestones apart, such as a rename or a new
+  signature, move it with its callers into a small milestone that lands before the streams open.
 
 ## Which milestones may run together
 
@@ -44,7 +47,9 @@ All of these hold, for every pair:
 - neither needs the other, directly or through a third, and all that each needs has landed;
 - their `Touches` do not overlap, and neither includes a lockfile, a migration sequence or a
   generated file that the other's work would change too;
-- neither changes an interface, a schema or a shared module the other uses;
+- neither changes an interface, a schema or a shared module the other uses. Judge by what the other's
+  code calls or reads, not by what it includes or imports: a changed name, signature or behaviour it
+  relies on counts, a private or purely added declaration does not;
 - no open question or pending decision of one could change the other.
 
 The tool checks only the paths. The rest is your judgement, made on the code and not on the plan's
