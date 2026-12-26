@@ -51,7 +51,9 @@ comments, such as JSON, the tag goes on the line above the block:
 
 Draft section 2 first and show it alone: when the way it is used is wrong, the rest is wasted. Then
 write the others, and ask the user to read the file. Take open choices one question at a time, record
-in the register the decisions that come out of it, and correct the document. No milestone that builds
+in the register the decisions that come out of it, and correct the document. While the user reads, keep to short answers, as `lead-conduct` says: what a
+type means or why a field exists takes a sentence or an example, not a review of the design. After a
+correction, name what changed and where in a line or two; the user reads the rest in the file. No milestone that builds
 it starts before the user says the document is approved; record that date on the status
 page. Other milestones can go on.
 
