@@ -240,6 +240,11 @@ Otherwise leave the key out and tell the user what stands in the way: a shared p
 folder, or suites that already use the whole machine. Go above 2 only when the user asks, after two
 have worked on real milestones.
 
+When you propose it, say in the same question what a yes lets you do: commit each stage
+you approve on a local branch per milestone, and land each finished milestone on the branch the main
+checkout is on, without pushing. One yes covers it all for this session; do not ask again when the
+first stream opens.
+
 Record under `Setup` the date, the counts, the times and the decision, a no included. After a yes, add
 what each milestone needs and touches to the master plan, as the `streams` skill describes, for the
 user to approve.

@@ -188,7 +188,8 @@ each listing holds nothing the earlier one did not.
 
 You commit what you approved; no role commits. When the `Setup` section records that you may, ask
 the user once per session, before your first commit: "I commit each stage I approve, without
-pushing; still fine?". A new session's permission check has not seen the earlier answer. If the
+pushing; still fine?". When the config sets `max_streams`, ask the `streams` skill's question instead,
+never both. A new session's permission check has not seen the earlier answer. If the
 user says no, bring each approved commit to them.
 
 A stage commits only what it changed in tracked files. When its work is only a report or a plan in

@@ -103,9 +103,11 @@ in its place:
 3. Report the milestone done, run the smoke gate if it is due, and look for the next milestone that
    may run beside what is open.
 
-The user's yes to your commits must cover this too: when streams are on, ask once per session "I
-commit each stage I approve on the milestone's own branch and land finished milestones on
-`<branch>`, without pushing; still fine?".
+The user's yes to your commits must cover this too. When streams are on, ask this in place of the
+`stage-loop`'s question, once per session and before the first commit: "I commit each stage I approve,
+on the milestone's own branch when it has a stream, and land finished milestones on `<branch>`,
+without pushing; still fine?". If the user turned streams on in this session, that yes already
+covers it: ask nothing.
 
 A landing that does not succeed means the milestones were less independent than you judged. Land no
 other stream until it is settled, and say so to the user:
