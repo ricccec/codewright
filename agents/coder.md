@@ -39,6 +39,8 @@ Write `milestone-NN-plan.md` in the plans folder the prompt names, and write no 
   that should kill it.
 - **Done when.** The milestone's criteria, restated as checks you will run.
 - **What you won't do.** Anything near the milestone that belongs to another milestone.
+- **The design document**, when the prompt names one: the sections each change builds, and that the
+  change updates their blocks. Take the public names and signatures from there, as they are written.
 - **Open questions.** What the milestone marks as needing a decision, or the register leaves open.
   Do not pick an answer.
 
@@ -69,8 +71,11 @@ keeps behaviour, so the suite counts must not change.
    those tests. A test you believe is wrong is not edited: send `HOLD`.
 4. Pin every invariant you introduce with a test, then break it on purpose, watch its test fail for
    its own reason, and revert.
-5. Run the suites and the project's conformance checker. Fix every failure before you report.
-6. Leave the diff uncommitted and write the build report: what changed with `file:line`, the markers
+5. When the prompt names a design document, update the blocks of what you built: each reads
+   `built: <file or module>::<name>` and shows the definition as it is now. If the code cannot match
+   the approved block, send `HOLD` instead of changing the design.
+6. Run the suites and the project's conformance checker. Fix every failure before you report.
+7. Leave the diff uncommitted and write the build report: what changed with `file:line`, the markers
    removed, the mutants and the test that killed each, and the milestone's "Done when" item by item,
    met or not and why.
 

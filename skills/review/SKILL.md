@@ -109,6 +109,8 @@ For every finding, read the code and cite `file:line`. Label anything not verifi
   Was anything decided implicitly that should be a decision for the user?
 - **Boundaries and contracts** the register states: check each one the scope touches. A changed
   contract must be intended and backed by a decision.
+- **The design document**, when the scope builds or changes something it describes: compare them as
+  the `design-document` skill says.
 - **Rule files:** go through them rule by rule and fill the conformance table. Never review by feel
   and summarise afterwards.
 - **Tests:** every change tested; every new invariant pinned; mutation evidence for each invariant.

@@ -79,6 +79,14 @@ project config, how codewright's rules fit with the project's own, a baseline re
 the fitness tests, an optional smoke run and notification. See the [installation
 guide](installation.md) for what it adds to your repository.
 
+### Seeing an interface before it's built
+
+When a plan creates something other code will call, such as a library, a plugin interface or an HTTP
+API, the *architect* offers to write a **design document** with you first. It shows the interface in
+code: how a caller uses it, its names and signatures, and the hard cases. Nothing that builds it
+starts until you approve it, and each milestone updates the parts it builds. You can also ask for one
+with `/codewright:design-document`.
+
 ### Profiles
 Not every milestone needs every stage. Each milestone of the master plan names a profile:
 

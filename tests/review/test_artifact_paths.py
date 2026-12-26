@@ -10,6 +10,7 @@ DOC_LAYOUT_PATHS: dict[str, str] = {
     "decisions": "doc/codewright/decisions.md",
     "status": "doc/codewright/status.md",
     "backlog": "doc/codewright/backlog.md",
+    "design": "doc/codewright/design.md",
     "plans": "doc/codewright/reviews/plans",
     "reviews": "doc/codewright/reviews",
 }
@@ -24,6 +25,7 @@ def test_artifacts_written_where_the_config_says_are_not_documentation_outside_d
     write_config_paths(repo, DOC_LAYOUT_PATHS)
     repo.write("doc/codewright/status.md", "# status\n")
     repo.write("doc/codewright/backlog.md", "# backlog\n")
+    repo.write("doc/codewright/design.md", "# design\n")
     repo.write("doc/codewright/reviews/2026-12-07-baseline.md", "# baseline\n")
     repo.write("doc/codewright/reviews/plans/step-01-plan.md", "# plan\n")
     repo.commit("docs(workflow): add the status page and the baseline review" + GOOD_BODY)

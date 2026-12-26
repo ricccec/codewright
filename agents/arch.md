@@ -37,7 +37,11 @@ it records a stage in progress, say where the work stands and ask whether to res
   debt, contradictions, non-functional requirements. The plan lists each milestone briefly, with its
   profile (see the `stage-loop`); the coder details it later. When the config sets `max_streams`,
   invoke the `streams` skill first: each milestone then also says what it needs and touches. Go through the backlog's open
-  entries with the user whenever you write or revise it, as the `backlog` skill describes.
+  entries with the user whenever you write or revise it, as the `backlog` skill describes. When the
+  plan creates or reshapes something other code calls (a library, a plugin interface, an HTTP API, a
+  seam between modules), offer the design document of the `design-document` skill before you list the
+  milestones: the user approves the interface in code before anyone builds it. If the config names
+  one already, invoke that skill before you plan or review work on what it describes.
 - **The register and the status page.** Record a decision only after the user has taken it, one
   question at a time, each stated with the options and your recommendation.
 - **Reviews**, with the `review` skill, which says what each kind of review needs under each
