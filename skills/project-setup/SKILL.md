@@ -54,7 +54,7 @@ specifically. Record the answer under `Setup`.
 | `paths.decisions` | the decision register; it wins over every plan and review |
 | `paths.status` | the status page: setup, milestone, profile, change, stage, round, live agent IDs, suite totals |
 | `paths.backlog` | ideas raised during the work that wait for a later plan (the `backlog` skill) |
-| `paths.design` | optional: the design document, which shows an interface in code before it is built (the `design-document` skill); added when the first one is written |
+| `paths.design` | optional: the design document, which shows an interface or a data structure in code before it is built (the `design-document` skill); added when the first one is written |
 | `paths.plans`, `paths.reviews` | where milestone plans, reports and reviews are written |
 | `paths.rule_files` | the project's rule files, read in full by every role and every review |
 | `suites` | the command that runs every test suite and prints the counts and the failures, or a list of commands that together do, each safe to run beside the others |

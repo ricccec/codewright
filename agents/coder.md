@@ -40,7 +40,7 @@ Write `milestone-NN-plan.md` in the plans folder the prompt names, and write no 
 - **Done when.** The milestone's criteria, restated as checks you will run.
 - **What you won't do.** Anything near the milestone that belongs to another milestone.
 - **The design document**, when the prompt names one: the sections each change builds, and that the
-  change updates their blocks. Take the public names and signatures from there, as they are written.
+  change updates their blocks. Take the public names, signatures and fields from there, as they are written.
 - **Open questions.** What the milestone marks as needing a decision, or the register leaves open.
   Do not pick an answer.
 

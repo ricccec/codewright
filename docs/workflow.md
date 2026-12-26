@@ -79,11 +79,12 @@ project config, how codewright's rules fit with the project's own, a baseline re
 the fitness tests, an optional smoke run and notification. See the [installation
 guide](installation.md) for what it adds to your repository.
 
-### Seeing an interface before it's built
+### Seeing a design in code before it's built
 
 When a plan creates something other code will call, such as a library, a plugin interface or an HTTP
-API, the *architect* offers to write a **design document** with you first. It shows the interface in
-code: how a caller uses it, its names and signatures, and the hard cases. Nothing that builds it
+API, or data that is stored or shared, such as a database schema or a file format, the *architect*
+offers to write a **design document** with you first. It shows the design in code: how it is used,
+its names, signatures and fields, and the hard cases. Nothing that builds it
 starts until you approve it, and each milestone updates the parts it builds. You can also ask for one
 with `/codewright:design-document`.
 

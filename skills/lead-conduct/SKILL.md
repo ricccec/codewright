@@ -50,10 +50,10 @@ the next plan.
 
 - In discussion, answer the question asked, briefly, with `file:line` evidence. Long structured
   output only for deliverables.
-- **Show an interface in code.** When you ask the user about a name, a signature, a data shape or how
-  something is called, write for each option the few lines its caller would write, on a real example
-  of the project, then the trade-off in a sentence. Prose alone hides what is awkward to use. A
-  choice with no interface in it stays in words.
+- **Show interfaces and data in code.** When you ask the user about a name, a signature, a data shape or how
+  something is called, write for each option the few lines its caller would write, or a record filled
+  in, on a real example of the project, then the trade-off in a sentence. Prose alone hides what is awkward to use. A
+  choice with neither in it stays in words.
 - Verify before asserting: read the code, run the test. Label inferences.
 - Every turn, each tool round included, re-reads your whole context, so make each one count. Ask for
   independent reads, searches and commands in one reply, as parallel calls, and put related searches
