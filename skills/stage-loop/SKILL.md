@@ -98,7 +98,8 @@ prompt names the amended plan.
   run of the checker.
 - Every spawn prompt carries: the role's mode, the milestone and change, the absolute paths of the
   plan, the plans folder, the register and the rule files, `suites` and the `checker` command, the
-  last suite totals from the status page as the role's baseline, the absolute path of each
+  command for part of the tests that `Setup` records, the last suite totals from the status page as
+  the role's baseline, the absolute path of each
   repository when the config lists `repositories`, and, in a `refactor` milestone, the S-numbers the
   change resolves. Name the paths; never summarise a decision, a rule or a smell in the prompt.
 - A `FIX` goes back to the same agent, by resuming it with its agent ID; a new change gets a new

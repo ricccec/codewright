@@ -26,7 +26,8 @@ section says the setting awaits its check, make the check. When it records wheth
 commit, ask the new question once, before the first commit: you now commit the work you approve, and
 the roles commit nothing. Replace the old answer with the new one. When it says nothing about the
 time the suites take, offer once to time them as part 1 of `project-setup` describes, and record the
-outcome, a no included.
+outcome, a no included. When it records no command for part of the tests, find one as that part
+says, and record it.
 
 When you have written or revised a master plan with the user, or take up one with milestones still to
 start, and `Setup` says nothing about streams, look for two milestones that could run side by side:

@@ -91,7 +91,9 @@ it does.
 3. Resolve each listed smell at its location, and bring every line you touch to the conventions.
    Anchor on the change's smells only: a smell you notice that the change does not list goes in the
    report, untouched.
-4. Keep behaviour fixed: run the suites after every move. The counts must not change.
+4. Keep behaviour fixed: after every move, run the tests that cover the moved code, the
+   characterization tests among them. The full suites run once, in step 7, and their counts must not
+   change.
 5. Edit or delete no existing test, the characterization tests included. The one exception is a
    mechanical move that follows a moved symbol (an import path, a patch target); list it in the
    report. A test that blocks the refactoring is a question for the lead.

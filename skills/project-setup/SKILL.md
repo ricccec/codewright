@@ -80,7 +80,14 @@ seconds where the suites allow it. The commands of a list run at the same time, 
 they share no port, database, build folder or output file; then run them once one after the other
 and once together, and propose the list only if every count is the same. If it is not, keep one
 command and tell the user why. A script that runs every suite in turn may first need an argument that
-picks one: propose that change with the list. Record under `Setup` the time measured, the date, and
+picks one: propose that change with the list.
+
+Then find the command that runs part of the tests, such as one file or the cases whose name matches.
+The roles use it while they work and for every mutant, so without one each mutant pays for the full
+suites. If the project's test command takes no such argument, propose adding one. Try it on one test
+file and check that it runs only that file, then record it under `Setup`.
+
+Record under `Setup` the time measured, the date, and
 whether `suites` is one command or a list and why.
 
 When the repository holds code in a language other than Python, say so before you propose

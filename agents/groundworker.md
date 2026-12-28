@@ -56,8 +56,9 @@ test writer pin the boundaries your coverage list leaves open, and resumes you t
 Carry out the approved prepare plan, move by move, and nothing else.
 
 - Keep behaviour fixed. The test suites are your safety net: the spawn prompt gives their totals
-  (see `role-protocol`), and you run them after every move. The counts must not change, except for
-  characterization tests committed since your plan, which the resume prompt names.
+  (see `role-protocol`). After every move, run the tests that cover the moved code; after the last
+  one, run the full suites once. The counts must not change, except for characterization tests
+  committed since your plan, which the resume prompt names.
 - Leave the size budget and the folder limits no worse than you found them.
 - A move that turns out wrong or impossible is a question for the lead, not a change of plan: send
   `HOLD`.

@@ -68,7 +68,14 @@ the next mode.
 - Your baseline is the suite totals in the lead's spawn prompt, measured on the commit you start
   from: do not run the suites before your first edit. If the prompt gives no totals, or the working
   tree holds changes you did not make, run them once first and record the counts.
-- Run the suites with `suites` from the project's `.claude/codewright.json`: one command, or a list
+- **While you work, run only the tests your change can break:** the ones you added, the ones that
+  cover the files you touched and, after a move, the ones that scan paths. Use the command the prompt
+  gives for part of the tests. Run the full suites once, after your last edit and before you hand
+  back, on a `FIX` round too. If a test fails, fix it with that test alone, then run the suites
+  again: the run you report is the one on your final diff. Suites that take under 30 seconds you may
+  run whenever you like. When the project cannot run part of its tests, say so in your report, and
+  before the last run use the suites only after a risky step.
+- Run the full suites with `suites` from the project's `.claude/codewright.json`: one command, or a list
   whose commands run at the same time and whose counts you add up. If there is none, make each suite
   a command, and run them one after the other. Give each command its own call and its own log
   outside the repository, with `timeout: 600000`:
