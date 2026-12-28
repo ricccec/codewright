@@ -102,6 +102,12 @@ A milestone without a profile is a `feature` milestone. A `feature` or `refactor
 second pass from a reviewer with a fresh context, which sees the change but not the architect's
 findings.
 
+### Where the time goes
+
+When a milestone closes, the lead checks what it and the roles spent the time on. If test suites,
+mutation testing or another kind of command took more than a third of it, the milestone's report says
+so and suggests one change to your project. You decide.
+
 ### Milestones side by side
 
 Milestones run one after the other unless `max_streams` in `.claude/codewright.json` allows more.

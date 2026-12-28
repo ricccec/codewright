@@ -136,6 +136,15 @@ the role alone. Waking it would read its whole context again for nothing.
 - **Smoke gate.** If the config names `smoke`, run it after every `smoke_every` milestones and after
   any milestone you name, and compare its numbers with the last run's. Ask before a run that calls a
   paid service.
+- **Time check.** When a milestone closes, run `codewright-time --since <time>`, with the time its
+  first stage started, which you note on the status page (`date -u +%Y-%m-%dT%H:%M:%SZ`). It shows
+  what you and the roles spent the time on. On `NOTHING STANDS OUT` or `NO TIMING`, say nothing and carry on. On
+  `STANDS OUT`, find the cause in the slowest calls and in how the project runs its tests, and add
+  to the milestone's report two or three lines: what took the time, how much, and the one change
+  you recommend, such as an argument that runs part of the tests, suites that run side by side, or a
+  slow test to speed up. Do not wait for the answer. The shares are approximate, since commands are
+  sorted by their text. Record on the status page, under `Setup`, what you suggested and the user's
+  answer, and do not suggest the same thing again.
 
 ## Independence
 
