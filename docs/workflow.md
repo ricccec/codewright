@@ -108,6 +108,8 @@ When a milestone closes, the lead checks what it and the roles spent the time on
 mutation testing or another kind of command took more than a third of it, the milestone's report says
 so and suggests one change to your project. You decide.
 
+To check at any other time, run `/codewright:profiler`.
+
 ### Milestones side by side
 
 Milestones run one after the other unless `max_streams` in `.claude/codewright.json` allows more.
