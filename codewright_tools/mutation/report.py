@@ -10,7 +10,8 @@ HOLDING_OUTCOMES: frozenset[Outcome] = frozenset({Outcome.KILLED, Outcome.TIMED_
 
 def format_row(result: MutantResult) -> str:
     mutant: Mutant = result.mutant
-    return f"| {mutant.name} | {mutant.file} | {result.outcome.value} | {result.detail} |"
+    files: str = ", ".join(dict.fromkeys(edit.file for edit in mutant.edits))
+    return f"| {mutant.name} | {files} | {result.outcome.value} | {result.detail} |"
 
 
 def format_summary(results: list[MutantResult]) -> str:

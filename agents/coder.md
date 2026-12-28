@@ -8,6 +8,7 @@ skills:
   - smells
   - commit-rules
   - testing-traps
+  - mutation-sweep
   - role-protocol
 ---
 
@@ -69,8 +70,8 @@ keeps behaviour, so the suite counts must not change.
 2. Implement the change, matching the surrounding code's naming and idiom.
 3. Remove the `xfail` marker from each test as your code makes it pass, and edit nothing else in
    those tests. A test you believe is wrong is not edited: send `HOLD`.
-4. Pin every invariant you introduce with a test, then break it on purpose, watch its test fail for
-   its own reason, and revert.
+4. Pin every invariant you introduce with a test, then prove each test bites with a
+   `mutation-sweep`: break the invariant and see its test fail for its own reason.
 5. When the prompt names a design document, update the blocks of what you built: each reads
    `built: <file or module>::<name>` and shows the definition as it is now. If the code cannot match
    the approved block, send `HOLD` instead of changing the design.

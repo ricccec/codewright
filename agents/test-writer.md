@@ -7,6 +7,7 @@ skills:
   - conventions
   - commit-rules
   - testing-traps
+  - mutation-sweep
   - role-protocol
 ---
 
@@ -61,8 +62,8 @@ neither may edit a test. Your tests are what proves the reshaping kept behaviour
   internal the refactoring renames or splits would break, and nobody may edit it.
 - Find what the existing tests leave uncovered in the files the change touches: run coverage on
   them, and read the branches. Add tests until every branch the refactoring touches is exercised.
-- Prove the tests bite: break each covered branch on purpose, see a test fail for its own reason,
-  and revert. A branch no test notices needs another test.
+- Prove the tests bite with a `mutation-sweep`: break each covered branch and see a test fail for
+  its own reason. A branch no test notices needs another test.
 - Write the tests report (see below): the coverage of the touched files before and after,
   each new test with the boundary it pins, and the mutants you ran with the test that killed each.
 

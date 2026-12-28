@@ -8,6 +8,7 @@ skills:
   - smells
   - commit-rules
   - testing-traps
+  - mutation-sweep
   - role-protocol
 ---
 

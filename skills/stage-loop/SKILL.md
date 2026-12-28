@@ -164,17 +164,8 @@ it. The command gives no verdict: read what it prints, and account for each file
 not name. Make a new copy for each round, and keep the approved round's copy until its commit is
 checked.
 
-Run a mutation sweep with `codewright-mutate <spec.json>`, never by editing the shared tree: it
-copies the working tree to a scratch folder, checks that the copy passes, then applies each mutant
-there. The spec names `workdir` (relative to the repository root, usually `"."`; an absolute path is
-refused, since it would run the tests on the real tree), `command` (the test command, as a list; the
-copy holds no ignored file, so name an interpreter in `.venv` by its absolute path),
-`timeout_seconds` and `mutants`, each with `name`, `file`, `old` (a string that occurs exactly once)
-and `new`. Read the failure detail of every killed mutant: it must fail on the assertion the test
-was written for. A mutant that kills the run with an import error, a crash or a 500 proves nothing;
-replace it with one that fails for its reason. It copies only the repository it runs in: run it in
-the repository of the mutated file, with a test command that imports that copy, since tests that
-load the file from a sibling's install see the real one and let every mutant survive.
+Run a mutation sweep with `codewright-mutate`, as the `mutation-sweep` skill describes, never by
+editing the shared tree.
 
 When the config lists `repositories`, run the checker in each repository the role touched with `CODEWRIGHT_CONFIG=<project>/.claude/codewright.json`, which carries the
 project's `checker_disable`. A review copy of one repository would still run against its

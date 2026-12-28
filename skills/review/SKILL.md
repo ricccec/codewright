@@ -93,7 +93,7 @@ Stage reviews go in the plans folder.
   role's report does not list is the user's, outside the scope: a FAIL on it is no finding, and the
   file stays untouched).
 - **The mutation sweep** the profile requires, run yourself with `codewright-mutate` as the
-  `stage-loop` describes. A mutant must fail its test for its own reason:
+  `mutation-sweep` skill describes. A mutant must fail its test for its own reason:
   read its failure detail; one that crashes the run proves nothing.
 - **The role's report** (`milestone-NN-change-N-<stage>-report.md`): its counts, file list and
   claims must match what you ran and what the diff holds.

@@ -5,6 +5,7 @@ model: opus
 skills:
   - conventions
   - stage-loop
+  - mutation-sweep
   - lead-conduct
 ---
 

@@ -1,23 +1,14 @@
 import os
-import subprocess
+import time
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 
-from codewright_tools.mutation.spec import UTF8, Mutant, MutationSpec
+from codewright_tools.mutation.scratch_tree import ScratchTree
+from codewright_tools.mutation.spec import UTF8, Edit, Mutant, MutationSpec
+from codewright_tools.mutation.test_run import TestRun, TestRunResult, run_test_command
 
-NO_BYTECODE_ENV = {"PYTHONDONTWRITEBYTECODE": "1"}
-FAILURE_TAIL_LINES = 3
-TAIL_SEPARATOR = " / "
-TABLE_CELL_SEPARATOR = "|"
-ESCAPED_CELL_SEPARATOR = "\\|"
-
-
-class TestRun(Enum):
-    __test__ = False
-    PASSED = "passed"
-    FAILED = "failed"
-    TIMED_OUT = "timed out"
+COARSEST_BUILD_TIMESTAMP_SECONDS = 1
 
 
 class Outcome(Enum):
@@ -34,11 +25,8 @@ OUTCOME_OF_RUN: dict[TestRun, Outcome] = {
 }
 
 
-@dataclass(frozen=True)
-class TestRunResult:
-    __test__ = False
-    run: TestRun
-    output_tail: str
+class InvalidEditError(ValueError):
+    pass
 
 
 @dataclass(frozen=True)
@@ -48,51 +36,45 @@ class MutantResult:
     detail: str
 
 
-def summarize_output_tail(completed: subprocess.CompletedProcess[bytes]) -> str:
-    output: str = (completed.stdout + completed.stderr).decode(UTF8, errors="replace")
-    lines: list[str] = [line.strip() for line in output.splitlines() if line.strip()]
-    tail: str = TAIL_SEPARATOR.join(lines[-FAILURE_TAIL_LINES:])
-    return tail.replace(TABLE_CELL_SEPARATOR, ESCAPED_CELL_SEPARATOR)
-
-
-def run_test_command(scratch: Path, spec: MutationSpec) -> TestRunResult:
-    environment: dict[str, str] = {**os.environ, **NO_BYTECODE_ENV}
-    try:
-        completed: subprocess.CompletedProcess[bytes] = subprocess.run(
-            spec.command,
-            cwd=scratch / spec.workdir,
-            env=environment,
-            capture_output=True,
-            timeout=spec.timeout_seconds,
-        )
-    except subprocess.TimeoutExpired:
-        return TestRunResult(TestRun.TIMED_OUT, "")
-    run: TestRun = TestRun.PASSED if completed.returncode == 0 else TestRun.FAILED
-    return TestRunResult(run, summarize_output_tail(completed))
-
-
-def describe_invalid_mutant(source: str, mutant: Mutant) -> str | None:
-    occurrences: int = source.count(mutant.old)
+def apply_edit(source: str, edit: Edit) -> str:
+    occurrences: int = source.count(edit.old)
     if occurrences != 1:
-        return f"'old' occurs {occurrences} times in {mutant.file}, expected exactly 1"
-    if mutant.old == mutant.new:
-        return "'old' and 'new' are the same, the mutant changes nothing"
-    return None
+        raise InvalidEditError(f"'old' occurs {occurrences} times in {edit.file}, expected exactly 1")
+    if edit.old == edit.new:
+        raise InvalidEditError("'old' and 'new' are the same, the mutant changes nothing")
+    return source.replace(edit.old, edit.new)
 
 
-def run_mutant(scratch: Path, spec: MutationSpec, mutant: Mutant) -> MutantResult:
-    target: Path = scratch / mutant.file
-    if not target.is_file():
-        return MutantResult(mutant, Outcome.INVALID, f"{mutant.file} does not exist")
-    original: bytes = target.read_bytes()
-    source: str = original.decode(UTF8)
-    problem: str | None = describe_invalid_mutant(source, mutant)
-    if problem is not None:
-        return MutantResult(mutant, Outcome.INVALID, problem)
-    target.write_bytes(source.replace(mutant.old, mutant.new).encode(UTF8))
+def mutate_sources(root: Path, edits: tuple[Edit, ...]) -> dict[Path, bytes]:
+    sources: dict[Path, str] = {}
+    for edit in edits:
+        target: Path = root / edit.file
+        if not target.is_file():
+            raise InvalidEditError(f"{edit.file} does not exist")
+        source: str = sources[target] if target in sources else target.read_bytes().decode(UTF8)
+        sources[target] = apply_edit(source, edit)
+    return {target: source.encode(UTF8) for target, source in sources.items()}
+
+
+def write_newer_than_any_build(target: Path, content: bytes) -> None:
+    """`make` may compare whole seconds: a source written in the second its object was built looks unchanged."""
+    target.write_bytes(content)
+    timestamp: float = time.time() + COARSEST_BUILD_TIMESTAMP_SECONDS
+    os.utime(target, (timestamp, timestamp))
+
+
+def run_mutant(tree: ScratchTree, spec: MutationSpec, mutant: Mutant, log: Path) -> MutantResult:
     try:
-        result: TestRunResult = run_test_command(scratch, spec)
+        mutated: dict[Path, bytes] = mutate_sources(tree.root, mutant.edits)
+    except InvalidEditError as problem:
+        return MutantResult(mutant, Outcome.INVALID, str(problem))
+    originals: dict[Path, bytes] = {target: target.read_bytes() for target in mutated}
+    try:
+        for target, content in mutated.items():
+            write_newer_than_any_build(target, content)
+        result: TestRunResult = run_test_command(tree, spec.workdir, mutant.command, spec.timeout_seconds, log)
     finally:
-        target.write_bytes(original)
+        for target, content in originals.items():
+            write_newer_than_any_build(target, content)
     detail: str = result.output_tail if result.run is TestRun.FAILED else ""
     return MutantResult(mutant, OUTCOME_OF_RUN[result.run], detail)

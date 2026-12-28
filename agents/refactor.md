@@ -6,6 +6,7 @@ skills:
   - conventions
   - smells
   - stage-loop
+  - mutation-sweep
   - lead-conduct
 ---
 
