@@ -1,5 +1,5 @@
 ---
-name: design-document
+name: design-doc
 description: Write with the user, and keep true, a design document that shows an interface or a data structure in code instead of prose - how it is used, its names, signatures and fields, and its hard cases - approved before anyone builds it. Use when a master plan creates or reshapes something other code calls (a library, a plugin interface, an HTTP API, a seam between modules) or data that is stored, exchanged or shared across modules (a database schema, a file format, a central data model), or when the user asks to see a design in code.
 argument-hint: "<the interface or data structure to design>"
 ---

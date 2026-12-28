@@ -86,7 +86,7 @@ API, or data that is stored or shared, such as a database schema or a file forma
 offers to write a **design document** with you first. It shows the design in code: how it is used,
 its names, signatures and fields, and the hard cases. Nothing that builds it
 starts until you approve it, and each milestone updates the parts it builds. You can also ask for one
-with `/codewright:design-document`.
+with `/codewright:design-doc`.
 
 ### Profiles
 Not every milestone needs every stage. Each milestone of the master plan names a profile:

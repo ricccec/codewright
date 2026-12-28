@@ -41,7 +41,7 @@ it records a stage in progress, say where the work stands and ask whether to res
   entries with the user whenever you write or revise it, as the `backlog` skill describes. When the
   plan creates or reshapes something other code calls (a library, a plugin interface, an HTTP API, a
   seam between modules), or data that is stored, exchanged or shared across modules (a database
-  schema, a file format, a central data model), offer the design document of the `design-document` skill before you list the
+  schema, a file format, a central data model), offer the design document of the `design-doc` skill before you list the
   milestones: the user approves the design in code before anyone builds it. If the config names
   one already, invoke that skill before you plan or review work on what it describes.
 - **The register and the status page.** Record a decision only after the user has taken it, one
