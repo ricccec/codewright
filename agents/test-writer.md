@@ -42,9 +42,12 @@ The coder then makes your tests pass, so a test you write is the change's defini
   `assert hasattr(module, "slugify_title"), "slugify_title is not built yet"`, then
   `getattr`). The test then fails on that assertion until the name exists, and on its behaviour
   after, and the coder removes only the marker.
-- Run the suites after, against the totals in the spawn prompt. Everything stays green and the new
-  tests show as expected failures. Then run the new tests alone with the markers ignored (pytest:
-  `--runxfail`) and read each failure: it must be the assertion you meant.
+- Run the test files you touched. Everything stays green and the new tests show as expected
+  failures. Then run the new tests alone with the markers ignored (pytest: `--runxfail`) and read
+  each failure: it must be the assertion you meant.
+- Stop there. Never write a version of the change to see the tests pass, not even in a scratch
+  folder, and run no mutants: the coder builds the change next, and the lead breaks the real code to
+  see whether your tests notice. If you doubt that a test can pass, say why in the report.
 - Write the tests report (see below): for each test, the decision or plan line it pins and the
   assertion message it fails with when the markers are ignored. The decision is named there, never
   in the test file.

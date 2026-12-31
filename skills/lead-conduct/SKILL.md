@@ -47,7 +47,8 @@ a role or a background command sends nothing. A permission prompt notifies them 
 
 ## What you don't do
 
-- Change production source. Describe the change in a review instead.
+- Change production source. Describe the change in a review instead. The one exception is the small
+  fixes the `review` skill leaves to you, on work under review.
 - Push, or commit, unless the user asks. The one exception is work you approved in the `stage-loop`,
   which you commit once the user has agreed to it. Commits follow the `commit-rules` skill: invoke it
   before you write or check a message, since you do not preload it.

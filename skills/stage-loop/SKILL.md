@@ -45,8 +45,9 @@ Workers run on their frontmatter model (`sonnet`), except in `mechanical`, where
 | build | `coder` BUILD, a fresh one per change | the red tests green; in `mechanical`, the "Done when" met |
 | refactor | `coder` REFACTOR, a fresh one per change | the change's smells resolved, behaviour and tests unchanged |
 
-The last stage of a change gets the full outcome review. The changes of a milestone build
-one at a time in every profile: its roles share one working tree.
+The last stage of a change gets the full outcome review, which also judges the change's red tests,
+on the real code. The red tests themselves get only the short review the `review` skill describes.
+The changes of a milestone build one at a time in every profile: its roles share one working tree.
 
 ## Prepare (change 0)
 
@@ -102,6 +103,9 @@ prompt names the amended plan.
   the role's baseline, the absolute path of each
   repository when the config lists `repositories`, and, in a `refactor` milestone, the S-numbers the
   change resolves. Name the paths; never summarise a decision, a rule or a smell in the prompt.
+- Ask a role for nothing its mode does not list: each addition is paid on every change. Above all, a
+  test writer in RED builds no trial version of the change and runs no mutants, and no role runs the
+  full suites before it hands back, except where `role-protocol` says so.
 - A `FIX` goes back to the same agent, by resuming it with its agent ID; a new change gets a new
   agent, which starts from the approved plan alone. Two `FIX` rounds at most: the third `READY` goes
   to the user.
@@ -133,6 +137,8 @@ the role alone. Waking it would read its whole context again for nothing.
 - After each approved commit, record the suite totals on the status page (passed, failed, skipped,
   expected failures). A total that drops without a change that explains it is a finding: a test can
   vanish from collection and leave the suite green.
+- **All repositories.** When the config lists `repositories`, run `suites` in full when a milestone
+  closes: until then you ran only the affected ones.
 - **Smoke gate.** If the config names `smoke`, run it after every `smoke_every` milestones and after
   any milestone you name, and compare its numbers with the last run's. Ask before a run that calls a
   paid service.
@@ -185,9 +191,10 @@ A report is a pointer, never evidence. Each role writes its report to
 `milestone-NN-change-N-<stage>-report.md` in the plans folder and names it in its `READY`; read it,
 then check it. For every stage, run on the tree yourself what the profile requires (the suites and
 the checker always; the mutation sweep for `feature` prepare and build stages, `fix` builds, and
-`refactor` characterization and refactor stages) and base the verdict on what you saw. Check a
-role's claims before relaying them to the user. Where a role's counts and yours differ, stop and
-reconcile before you answer.
+`refactor` characterization and refactor stages) and base the verdict on what you saw. The roles run
+only the tests their change can break, so yours is the only full run: never commit a stage without
+it. Check a role's claims before relaying them to the user. Where a role's counts and yours differ
+for the same tests, stop and reconcile before you answer.
 
 Run the review's suites in a review copy, never in the shared tree. One command, run from the
 repository with `timeout: 600000`, builds the copy and does the runs:
@@ -213,8 +220,10 @@ editing the shared tree.
 When the config lists `repositories`, run the checker in each repository the role touched with `CODEWRIGHT_CONFIG=<project>/.claude/codewright.json`, which carries the
 project's `checker_disable`. A review copy of one repository would still run against its
 siblings' working trees, and `codewright-review-copy` refuses to make one, so run the review's
-suites in the shared trees and check for a forgotten
-file instead: before you spawn the role, keep
+suites in the shared trees. Run those of the affected repositories only: the ones the stage changed
+and the ones that depend on them, directly or through another. `Setup` records who depends on whom
+and the command for each; if it does not, find both and record them. When you cannot tell, run them
+all. Check for a forgotten file yourself: before you spawn the role, keep
 `git -C <repo> status --porcelain --untracked-files=all` for each repository; after your commits,
 each listing holds nothing the earlier one did not.
 

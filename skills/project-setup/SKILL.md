@@ -88,6 +88,10 @@ The roles use it while they work and for every mutant, so without one each mutan
 suites. If the project's test command takes no such argument, propose adding one. Try it on one test
 file and check that it runs only that file, then record it under `Setup`.
 
+When you propose `repositories`, also find which depend on which, from their manifests and imports,
+and the command that runs the suites of one alone. Record both under `Setup`: a review runs only the
+suites of the repositories a stage changed and of those that depend on them.
+
 Record under `Setup` the time measured, the date, and
 whether `suites` is one command or a list and why.
 

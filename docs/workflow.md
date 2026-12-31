@@ -62,14 +62,16 @@ flowchart-elk TD
 Steps 3 to 6 repeat for each change of the milestone.
 
 3. **Test:** the *test writer* writes tests for the behaviour the plan states. They must initially
-   fail.
+   fail. The *architect* checks that each one fails for the right reason.
 4. **Build:** a fresh *coder* agent implements the functionality until the tests pass.
 5. **Review:** the *architect* checks the result itself. It runs the tests and the checker, plants
-   deliberate bugs to see the tests catch them and goes through the project's rules one by one.
+   deliberate bugs to see the tests catch them and goes through the project's rules one by one. This
+   is the full review of the change, its tests included.
 6. **Approve:** the *architect* commits the change, only after approving it. The other agents never
    commit, and nobody pushes.
 
-Every stage ends with a review. Work that doesn't pass goes back to the coding agent with the
+Every stage ends with a review. The *architect* fixes small things itself, such as a name or the
+wording of a comment. Any other work that doesn't pass goes back to the agent that did it with the
 findings, **up to two fix rounds; after that, what is still open comes to you.**
 
 ### The first session

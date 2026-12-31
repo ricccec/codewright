@@ -66,16 +66,18 @@ red tests reproduce the bug. Either way, your job is to turn those tests green. 
 milestone there are no red tests: the change's "Done when" checks are the target, and the change
 keeps behaviour, so the suite counts must not change.
 
-1. Take the suite totals from the spawn prompt as your baseline (see `role-protocol`).
+1. Start from the committed code, whose suites the lead has run (see `role-protocol`).
 2. Implement the change, matching the surrounding code's naming and idiom.
 3. Remove the `xfail` marker from each test as your code makes it pass, and edit nothing else in
-   those tests. A test you believe is wrong is not edited: send `HOLD`.
+   those tests. A test you believe is wrong is not edited: send `HOLD`. When a `FIX` says a test is
+   missing or too weak, add it, or make the test it names stricter; never loosen one.
 4. Pin every invariant you introduce with a test, then prove each test bites with a
    `mutation-sweep`: break the invariant and see its test fail for its own reason.
 5. When the prompt names a design document, update the blocks of what you built: each reads
    `built: <file or module>::<name>` and shows the definition as it is now. If the code cannot match
    the approved block, send `HOLD` instead of changing the design.
-6. Run the suites and the project's conformance checker. Fix every failure before you report.
+6. Run the tests your change can break, as `role-protocol` says, and the project's conformance
+   checker. Fix every failure before you report.
 7. Leave the diff uncommitted and write the build report: what changed with `file:line`, the markers
    removed, the mutants and the test that killed each, and the milestone's "Done when" item by item,
    met or not and why.
@@ -86,19 +88,19 @@ The change lists smells by S-number and location, and the test writer has alread
 behaviour with characterization tests, committed. Your job is to change the code's shape, never what
 it does.
 
-1. Take the suite totals from the spawn prompt as your baseline (see `role-protocol`).
+1. Start from the committed code, whose suites the lead has run (see `role-protocol`).
 2. Read the group files of the `smells` skill for each S-number the change lists.
 3. Resolve each listed smell at its location, and bring every line you touch to the conventions.
    Anchor on the change's smells only: a smell you notice that the change does not list goes in the
    report, untouched.
 4. Keep behaviour fixed: after every move, run the tests that cover the moved code, the
-   characterization tests among them. The full suites run once, in step 7, and their counts must not
-   change.
+   characterization tests among them. Their counts must not change.
 5. Edit or delete no existing test, the characterization tests included. The one exception is a
    mechanical move that follows a moved symbol (an import path, a patch target); list it in the
    report. A test that blocks the refactoring is a question for the lead.
 6. Leave the size budget and the folder limits no worse than you found them.
-7. Run the suites and the project's conformance checker. Fix every failure before you report.
+7. Run the tests your change can break, as `role-protocol` says, and the project's conformance
+   checker. Fix every failure before you report.
 8. Leave the diff uncommitted and write the refactor report: each move with the S-number it
    resolves and its `file:line`, and any mechanical test moves.
 

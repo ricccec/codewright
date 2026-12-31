@@ -15,7 +15,7 @@ you stop.
 - Write your report to `milestone-NN-change-N-<stage>-report.md` in the plans folder the prompt
   names; your own instructions say which `<stage>` is yours. It holds what your mode or stage lists,
   the files of your work (the list the lead will commit, grouped by repository when the prompt names
-  several), the suite counts before and after with the command you ran, the checker output, the
+  several), the tests you ran with their command and counts, the checker output, the
   commit message you propose, written as the `commit-rules` skill says and checked with
   `codewright-check --message-file` (one per repository you touched), and your open questions. A finding you leave in place is listed, not
   hidden.
@@ -65,17 +65,17 @@ the next mode.
   it no longer needs.
 - You hand back once per run. Anything you send after it goes by `SendMessage` to `main`, the
   lead's address.
-- Your baseline is the suite totals in the lead's spawn prompt, measured on the commit you start
-  from: do not run the suites before your first edit. If the prompt gives no totals, or the working
-  tree holds changes you did not make, run them once first and record the counts.
-- **While you work, run only the tests your change can break:** the ones you added, the ones that
-  cover the files you touched and, after a move, the ones that scan paths. Use the command the prompt
-  gives for part of the tests. Run the full suites once, after your last edit and before you hand
-  back, on a `FIX` round too. If a test fails, fix it with that test alone, then run the suites
-  again: the run you report is the one on your final diff. Suites that take under 30 seconds you may
-  run whenever you like. When the project cannot run part of its tests, say so in your report, and
-  before the last run use the suites only after a risky step.
-- Run the full suites with `suites` from the project's `.claude/codewright.json`: one command, or a list
+- The lead ran the suites on the commit you start from, and the spawn prompt gives their totals: do
+  not run them before your first edit.
+- **Run only the tests your change can break:** the ones you added, the ones that cover the files
+  you touched or the code that calls them and, after a move, the ones that scan paths. Use the
+  command the prompt gives for part of the tests. Run them all once more after your last edit, on a
+  `FIX` round too: the run you report is the one on your final diff.
+- **Leave the full suites to the lead,** who runs them on your final diff before the commit. There are
+  two exceptions: suites that take under 30 seconds you may run whenever you like, and when the
+  project cannot run part of its tests, run the suites once, after your last edit, and say so in the
+  report.
+- When you do run the full suites, use `suites` from the project's `.claude/codewright.json`: one command, or a list
   whose commands run at the same time and whose counts you add up. If there is none, make each suite
   a command, and run them one after the other. Give each command its own call and its own log
   outside the repository, with `timeout: 600000`:
@@ -88,8 +88,8 @@ the next mode.
 - Send all the calls of a list in one reply: every command but the longest with
   `run_in_background`, then the longest in the foreground. A single command runs in the foreground,
   however long it takes. Read the logs of the others once the longest is done.
-- Claude Code moves a foreground command to the background after 180 seconds. Wait for it with this
-  loop, in the foreground and with `timeout: 600000`, and repeat it until it prints the `suite exit`
+- Claude Code moves a foreground command, tests or suites, to the background after 180 seconds. Wait
+  for it with this loop, in the foreground and with `timeout: 600000`, and repeat it until it prints the `suite exit`
   line. Use it too for a background command that has not finished:
 
   ```sh

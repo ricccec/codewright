@@ -44,8 +44,11 @@ the `stage-loop`'s Profiles). Each kind adds checks to the full review of §3 to
   test that existed before. In a `refactor` milestone, also: every S-number of the change is resolved at its
   location (read each one); the touched lines meet the conventions; the mutation sweep is killed by
   the change's characterization tests. This is the change's outcome review.
-- **Red-test review** → `milestone-NN-change-N-tests-review.md`. Plus: every new test is a strict
-  expected failure that fails on its assertion, and the suites stay green; run the new tests with
+- **Red-test review** → `milestone-NN-change-N-tests-review.md`. A short review: the outcome review
+  judges these tests again, on the real code. Skip the mutation sweep, §5 and the conformance table,
+  and never build the change to try the tests. Read the new tests while the suites run, and check
+  only this: no production file changed; every new test is a strict expected failure that fails on
+  its assertion, and the suites stay green; run the new tests with
   the markers ignored (pytest: `--runxfail`) and read each failure, which must be the assertion the
   report names and not an import or a fixture; each test pins a behaviour the plan states, with a
   decision it cites, at a boundary and not an internal; none is green already. In a `fix` milestone,
@@ -59,7 +62,10 @@ the `stage-loop`'s Profiles). Each kind adds checks to the full review of §3 to
 - **Outcome review** of the coder's uncommitted tree → `milestone-NN-change-N-outcome-review.md`.
   Plus: the report's claims hold (counts, markers removed, mutants killed, "Done when"); the diff
   matches the approved plan, or the deviation is explained; the build's mutation sweep kills what
-  the red tests were written to kill.
+  the red tests were written to kill. The scope includes the change's red tests, already committed:
+  give their commit to the second pass too, and hold them to the rule files here. A behaviour of the
+  plan that no test notices when you break it is a finding for the coder, who adds the test or makes
+  the weak one stricter.
 - **Mechanical changes.** A `mechanical` change that touches only comments and docstrings of Python
   files is proved by `codewright-comment-diff --base <rev>`, which compares the code with all prose
   stripped; for any other mechanical change, read a sample of the diff.
@@ -85,6 +91,10 @@ Stage reviews go in the plans folder.
   skill (`${CLAUDE_PLUGIN_ROOT}/skills/conventions/SKILL.md`), each file under `paths.rule_files`,
   and the `CLAUDE.md` of every folder the scope touches. Their headings and bullets are the rows of
   the conformance table. This skill keeps no checklist of its own: a paraphrase drops rules.
+- **In this order**, for every stage with code but the red tests: read the diff, spawn the second
+  pass and run the mutation sweep; make the small fixes §7 leaves to you; then run the suites, last,
+  on the tree you will commit. When the findings call for a `FIX`, send it without running the suites: they would run
+  again on the next round.
 - **Run, on the tree yourself, never trusting a report:** `suites`, its counts added up and
   compared with the last totals, and the `checker` command on the scope. For a role's uncommitted
   work, `codewright-review-copy` runs both, as the `stage-loop` describes; otherwise run them
@@ -138,7 +148,8 @@ English. Sections:
 2. **Summary**: the verdict in two or three lines, and the blocking findings.
 3. **Findings**, most severe first: severity (**B** blocks, **S** fix within this stage, **N**
    note), `file:line`, what is wrong, why (the decision or the rule), the direction of the fix. No
-   patches: the role writes the code.
+   patches: the role writes the code, except for the small fixes of §7, listed here as "fixed by the
+   lead".
 4. **Pre-existing problems** in touched files.
 5. **Tests**: suite counts, expected-failure changes, mutants, size limits.
 6. **Conformance table**, where the profile requires it: one row per rule of the files in §3, with
@@ -152,10 +163,21 @@ English. Sections:
 
 ## 7. Verdict and hand-off
 
-- **S or B findings:** resume the role that reported, by its agent ID, with
+- **Small findings you fix yourself,** when nothing else needs a `FIX`: a round costs more than they
+  do. Small means that behaviour cannot change and no judgement is needed: a name used only inside
+  the change, the wording of a comment, a docstring or a message to developers, formatting, a value
+  bound to a name, an unused line. It is never a name the plan, the design document or a contract
+  gives, nor what a test asserts. Edit the shared tree once the role has handed back, run the
+  `checker` and the tests that cover the lines, then the suites as for any stage. If a fix turns out
+  not to be small, undo your own edit and send it as a finding. When something else does need a
+  `FIX`, put the small findings in it too.
+- **Other S or B findings:** resume the role that reported, by its agent ID, with
   `FIX <stage> <change> round <n>`, each finding with `file:line` and the direction of the fix, and
   the review's path. It answers with `READY <stage> <change> round <n+1>`.
-- **No S or B:** the verdict is `APPROVED`. Do not message the role: commit its files yourself and
+- **From round 2 on, check only what the round changed:** each finding, the lines edited since, the
+  mutants that had survived and those whose code or tests changed, the checker, and the suites. Do not
+  repeat the second pass, the other mutants or the unchanged rows of the conformance table.
+- **No S or B left:** the verdict is `APPROVED`. Do not message the role: commit its files yourself and
   check the commit, as "Committing approved work" in the `stage-loop` describes.
 - **Decisions needed:** to the user only. Tell the role nothing until the user answers.
 - **Round cap:** after two `FIX` rounds on the same stage, stop and take what is still open to the
