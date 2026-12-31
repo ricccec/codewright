@@ -83,15 +83,20 @@ class TranscriptTimer:
 
 
 def tally_session(
-    transcripts: list[Transcript], suites: re.Pattern[str] | None, since: datetime | None
+    transcripts: list[Transcript],
+    suites: re.Pattern[str] | None,
+    since: datetime | None,
+    until: datetime | None = None,
 ) -> TimeTally:
     tally: TimeTally = TimeTally()
+    seen: set[str] = set()
     for transcript in transcripts:
         timer: TranscriptTimer = TranscriptTimer(transcript.role, suites, tally)
         previous: datetime | None = None
-        for entry in read_messages(transcript.path):
+        for entry in read_messages(transcript.path, seen):
             moment: datetime = parse_moment(entry["timestamp"])
             gap: float = max(0.0, (moment - (previous or moment)).total_seconds())
-            timer.time_message(entry, gap, since is None or moment >= since)
+            is_counted: bool = (since is None or moment >= since) and (until is None or moment <= until)
+            timer.time_message(entry, gap, is_counted)
             previous = moment
     return tally

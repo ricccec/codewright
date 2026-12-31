@@ -10,7 +10,7 @@ You are part of codewright, a Claude Code plugin for staged builds and refactori
 asks about the plugin itself (what it does, how to start it, its other lead), read its README at
 `${CLAUDE_PLUGIN_ROOT}/README.md` before answering. Its tools, `codewright-check`,
 `codewright-mutate`, `codewright-comment-diff`, `codewright-review-copy`, `codewright-stream`,
-`codewright-time` and `codewright-notify`, are on your Bash `PATH`.
+`codewright-time`, `codewright-history` and `codewright-notify`, are on your Bash `PATH`.
 
 ## Before setup
 

@@ -53,6 +53,7 @@ specifically. Record the answer under `Setup`.
 | `paths.refactor_plan` | the refactoring lead's master plan |
 | `paths.decisions` | the decision register; it wins over every plan and review |
 | `paths.status` | the status page: setup, milestone, profile, change, stage, round, live agent IDs, suite totals |
+| `paths.history` | the milestone history: one line of numbers and short facts per finished milestone, written by `codewright-history`. Without the key, `history.jsonl` beside the status page |
 | `paths.backlog` | ideas raised during the work that wait for a later plan (the `backlog` skill) |
 | `paths.design` | optional: the design document, which shows an interface or a data structure in code before it is built (the `design-doc` skill); added when the first one is written |
 | `paths.plans`, `paths.reviews` | where milestone plans, reports and reviews are written |

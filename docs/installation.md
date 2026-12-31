@@ -55,7 +55,7 @@ until you agree, and a part you decline is recorded as declined.
 | Path | Purpose |
 |---|---|
 | `.claude/codewright.json` | The project config: where the artifacts live, the test command, the checker command. |
-| `docs/codewright/` | The master plan, the decision register, the status page, and the milestone plans, reports and reviews. |
+| `docs/codewright/` | The master plan, the decision register, the status page, the milestone history, and the milestone plans, reports and reviews. |
 | Your test suites | Fitness tests of the design, a size budget and architecture tests, added when you approve them. |
 | `.claude/settings.local.json` | Optional: the Concise output style and the 1-hour prompt cache for this repository's sessions. |
 

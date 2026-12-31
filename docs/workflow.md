@@ -110,6 +110,10 @@ so and suggests one change to your project. You decide.
 
 To check at any other time, run `/codewright:profiler`.
 
+The lead also adds a line to the milestone history, `history.jsonl` beside the status page: time, tokens, fix rounds,
+commits, what the reviews found and a few notes. Claude Code deletes old transcripts, so this is what
+remains of them. It's committed only if you chose to commit *codewright*'s artifacts.
+
 ### Milestones side by side
 
 Milestones run one after the other unless `max_streams` in `.claude/codewright.json` allows more.

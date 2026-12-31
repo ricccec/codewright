@@ -145,6 +145,38 @@ the role alone. Waking it would read its whole context again for nothing.
   slow test to speed up. Do not wait for the answer. The shares are approximate, since commands are
   sorted by their text. Record on the status page, under `Setup`, what you suggested and the user's
   answer, and do not suggest the same thing again.
+- **History.** After the time check, and after the landing when the milestone had a stream, record
+  the milestone: Claude Code deletes old transcripts, and with them what they measure. Write what
+  only you know to a JSON file outside the repository:
+
+  ```json
+  {
+    "title": "Import contacts from a CSV file",
+    "profile": "feature",
+    "commits": {".": ["1a2b3c4", "5d6e7f8"]},
+    "findings": {"bug": 1, "missing test": 3},
+    "notes": [
+      {"kind": "plan changed", "change": 2, "text": "Files may hold two header rows, so the reader was redesigned"}
+    ]
+  }
+  ```
+
+  Then run `codewright-history add <milestone> --since <time> --facts <file>`, with the time of the
+  time check. It adds the time, the tokens, the `FIX` rounds and the lines changed.
+  - `commits`: the milestone's own, by repository, as paths relative to this one. After a landing,
+    their new hashes.
+  - `findings`: how many your reviews and the second pass confirmed, by kind: `bug`, `missing test`,
+    `convention`, `design`, `outside the plan`, `docs`. Leave out the kinds with none.
+  - `notes`: only what is worth remembering in a month, five at most; an empty list is fine. The
+    kinds are `plan changed`, `surprise` (what nobody knew about the code), `slowdown`, `workaround`
+    (what is left to fix later) and `user correction`. One sentence each, with no secret or private
+    data: the file may be committed.
+
+  Tell the user nothing about it unless it is refused for a reason you cannot fix. The file is an
+  artifact like the status page: commit it only where the status page is committed, and with it.
+  When the history file does not exist yet and the status page shows milestones finished before this
+  one, first run `codewright-history import --except <this milestone and any other under way>`, once,
+  and tell the user in a line how many it recovered.
 
 ## Independence
 
