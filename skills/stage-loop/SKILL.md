@@ -176,6 +176,7 @@ the role alone. Waking it would read its whole context again for nothing.
   artifact like the status page: commit it only where the status page is committed, and with it.
   When the history file does not exist yet and the status page shows milestones finished before this
   one, first run `codewright-history import --except <this milestone and any other under way>`, once,
+  naming one of a plan's stages as `stage-3-5` when each stage numbers its milestones anew,
   and tell the user in a line how many it recovered.
 
 ## Independence

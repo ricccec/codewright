@@ -192,3 +192,54 @@ def test_import_finds_a_resumed_session_that_does_not_name_its_agent(project: Pa
     _write_role(other_session, "d", "coder", [_entry("user", 40, "x"), _hand_back(41, "milestone-06-plan.md")])
     main(["import"])
     assert [record["milestone"] for record in _read_history(project)] == ["6"]
+
+
+STAGED_PLAN = """## Stage 1 \u2014 Contacts
+4. **Import contacts** (`fix`). Reads the file.
+5. **Export contacts** (`mechanical`, proved
+   by a diff). Writes it.
+## Stage 2 \u2014 Groups
+### Stage 2 \u2014 the steps
+5. **Merge groups** (`feature`). Joins two.
+## Rules
+5. **Ask first**. Always.
+"""
+
+
+@pytest.fixture
+def staged_project(project: Path, session: Path) -> Path:
+    (project / "docs/codewright").mkdir(parents=True)
+    (project / "docs/codewright/plan.md").write_text(STAGED_PLAN)
+    _write_role(session, "a", "coder", [_entry("user", 10, "x"), _hand_back(12, "step-05-build-report.md")])
+    _write_role(session, "b", "coder", [_entry("user", 20, "x"), _hand_back(22, "stage-2-step-05-plan.md")])
+    return project
+
+
+def test_import_reads_titles_from_the_numbered_list_of_each_stage(staged_project: Path) -> None:
+    main(["import"])
+    first, second = _read_history(staged_project)
+    assert (first["title"], first["profile"]) == ("Export contacts", "mechanical")
+    assert (second["plan_stage"], second["title"], second["profile"]) == (2, "Merge groups", "feature")
+
+
+def test_import_can_leave_out_a_milestone_of_one_stage(staged_project: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    main(["import", "--except", "stage-2-5"])
+    [record] = _read_history(staged_project)
+    assert "plan_stage" not in record
+    main(["import"])
+    assert capsys.readouterr().out.rstrip().endswith(": stage-2-5")
+
+
+def test_a_number_without_its_stage_is_left_out_of_every_stage(staged_project: Path) -> None:
+    main(["import", "--except", "5"])
+    assert _read_history(staged_project) == []
+
+
+def test_a_numbered_list_is_ignored_in_a_stage_whose_milestones_have_headings(project: Path, session: Path) -> None:
+    (project / "docs/codewright").mkdir(parents=True)
+    plan: str = "## Stage 1\n### Step 4 \u2014 Import contacts\n4. **Ask first**. Always.\n5. **Then write**.\n"
+    (project / "docs/codewright/plan.md").write_text(plan)
+    _write_role(session, "a", "coder", [_entry("user", 10, "x"), _hand_back(12, "step-04-plan.md")])
+    _write_role(session, "b", "coder", [_entry("user", 20, "x"), _hand_back(22, "step-05-plan.md")])
+    main(["import"])
+    assert [record.get("title") for record in _read_history(project)] == ["Import contacts", None]

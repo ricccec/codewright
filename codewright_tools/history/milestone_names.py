@@ -10,6 +10,7 @@ from codewright_tools.timing.transcripts import Transcript, list_blocks, read_me
 ARTIFACT_NAME: re.Pattern[str] = re.compile(
     rf"\b(?:stage-(\d+)-)?(?:milestone|step)-({MILESTONE_NUMBER_PATTERN})(?![A-Za-z0-9])[\w-]*-(?:report|plan)\.md"
 )
+STAGED_NAME: re.Pattern[str] = re.compile(rf"(?:stage-(\d+)-)?({MILESTONE_NUMBER_PATTERN})")
 HANDBACK: re.Pattern[str] = re.compile(r"\b(?:READY|HOLD|NOTHING TO PREPARE)\b")
 
 
@@ -19,6 +20,17 @@ class MilestoneName:
 
     milestone: str
     plan_stage: int | None = None
+
+    def __str__(self) -> str:
+        return self.milestone if self.plan_stage is None else f"stage-{self.plan_stage}-{self.milestone}"
+
+
+def parse_milestone_name(text: str) -> MilestoneName:
+    """Reads what `str` writes: "5", or "stage-3-5" for milestone 5 of stage 3."""
+    match: re.Match[str] | None = STAGED_NAME.fullmatch(text)
+    if match is None:
+        raise ValueError(f"{text}: expected a milestone such as 4 or 31b, or stage-3-4 for one of a plan's stages")
+    return MilestoneName(normalize_milestone(match[2]), int(match[1]) if match[1] else None)
 
 
 def list_written_texts(entry: dict) -> list[str]:
