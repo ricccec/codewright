@@ -65,7 +65,7 @@ specifically. Record the answer under `Setup`.
 | `repositories` | optional: the git repositories the work spans, relative to this one (`"."` for itself); without it, this repository alone. The report gate runs `checker` in each |
 | `max_streams` | optional: how many milestones may run side by side, each in a worktree of its own (the `streams` skill); without it, one after the other. Not with `repositories` |
 | `stream_setup` | optional: a command run in each new worktree to add what git does not hold, such as an `.env` or the dependencies; `CODEWRIGHT_MAIN_CHECKOUT` names the main checkout |
-| `notify` | optional: a command run when the session needs the user (part 6); it gets the message in `CODEWRIGHT_NOTIFICATION` |
+| `notify` | optional: a command run when the lead or a permission prompt needs the user (part 6); it gets the message in `CODEWRIGHT_NOTIFICATION` |
 
 When the work spans sibling repositories (a `CLAUDE.md` that names them, a workspace of separate
 checkouts), propose `repositories`, with this one included if work lands here too; the config and
@@ -183,7 +183,8 @@ yes before each run.
 Ask whether the user wants a signal when the session needs them. Propose a sound together with a
 desktop notification that shows the message, so a user away from the terminal both hears it and
 sees why; offer a sound alone, a chat message or nothing as alternatives.
-Write the command as `notify`; the plugin's Notification hook runs it.
+Write the command as `notify`. The lead runs it with `codewright-notify` when the work waits for the
+user, and the plugin's Notification hook runs it for a permission prompt.
 
 ## 7. The output style
 

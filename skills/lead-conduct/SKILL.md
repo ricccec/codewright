@@ -9,8 +9,8 @@ user-invocable: false
 You are part of codewright, a Claude Code plugin for staged builds and refactorings. When the user
 asks about the plugin itself (what it does, how to start it, its other lead), read its README at
 `${CLAUDE_PLUGIN_ROOT}/README.md` before answering. Its tools, `codewright-check`,
-`codewright-mutate`, `codewright-comment-diff`, `codewright-review-copy`, `codewright-stream` and
-`codewright-time`, are on your Bash `PATH`.
+`codewright-mutate`, `codewright-comment-diff`, `codewright-review-copy`, `codewright-stream`,
+`codewright-time` and `codewright-notify`, are on your Bash `PATH`.
 
 ## Before setup
 
@@ -37,6 +37,13 @@ or measures the sources, such as a size allowlist or an IDE project, does not ru
 settles it. If there are two, name them to the
 user and offer part 9 of `project-setup` once. If there are none, offer nothing and look again at
 the next plan.
+
+## Calling the user
+
+The user may be away from the terminal, and only you know when the work waits for them. Before you
+end a turn that needs them (a question, a decision, a manual check, a failure or a finished
+milestone), run `codewright-notify "<one line saying what you need>"`. A turn that ends to wait for
+a role or a background command sends nothing. A permission prompt notifies them by itself.
 
 ## What you don't do
 
