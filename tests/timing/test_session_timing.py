@@ -55,16 +55,21 @@ def _run_timing(capsys: pytest.CaptureFixture[str], *arguments: str) -> list[str
     return capsys.readouterr().out.splitlines()
 
 
-def _cells(lines: list[str], role: str) -> list[str]:
+def _split_row(line: str) -> list[str]:
+    return [cell.strip() for cell in line.strip("|").split("|")][1:]
+
+
+def _cells(lines: list[str], role: str) -> dict[str, str]:
+    header: str = next(line for line in lines if line.startswith("| role |"))
     row: str = next(line for line in lines if line.startswith(f"| {role} |"))
-    return [cell.strip() for cell in row.strip("|").split("|")][1:]
+    return dict(zip(_split_row(header), _split_row(row), strict=True))
 
 
 def test_time_is_split_between_the_model_and_kinds_of_command(project: Path, capsys: pytest.CaptureFixture[str]) -> None:
     entries: list[dict] = [_entry("user", 0, []), _call(2, "make test 2>&1", "a"), _result(8, "a")]
     _write_role(project, "codewright:coder", [*entries, _call(8, "codewright-check", "b"), _result(10, "b")])
     lines: list[str] = _run_timing(capsys)
-    assert _cells(lines, "coder") == ["10", "20%", "60%", "0%", "0%", "20%", "0%", "0%"]
+    assert _cells(lines, "coder") == {"time": "10m", "model": "20%", "full suites": "60%", "checks, builds": "20%"}
 
 
 def test_a_waiting_loop_counts_as_the_command_it_waits_for(project: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -73,25 +78,46 @@ def test_a_waiting_loop_counts_as_the_command_it_waits_for(project: Path, capsys
     loop: list[dict] = [_call(3, "for _ in 1 2; do sleep 5; done", "c"), _result(6, "c")]
     _write_role(project, "codewright:coder", [*entries, *loop])
     lines: list[str] = _run_timing(capsys)
-    assert _cells(lines, "coder")[2] == "100%"
+    assert _cells(lines, "coder")["full suites"] == "100%"
 
 
 def test_a_kind_of_command_that_takes_most_of_the_time_stands_out(project: Path, capsys: pytest.CaptureFixture[str]) -> None:
     calls: list[list[dict]] = [[_call(m, "codewright-mutate s.json", f"c{m}"), _result(m + 9, f"c{m}")] for m in (0, 9, 18, 27)]
     _write_role(project, "codewright:test-writer", list(itertools.chain(*calls)))
-    assert _run_timing(capsys)[-1] == "STANDS OUT: mutation took 97% of the time, 36 minutes"
+    assert _run_timing(capsys)[0] == "🔴 STANDS OUT: mutation took 97% of the time, 36m of 37m"
+
+
+def test_only_costly_commands_of_a_role_with_enough_time_are_marked(
+    project: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    suites: list[dict] = [_call(0, "make test", "a"), _result(9, "a"), _call(18, "make test", "b"), _result(27, "b")]
+    mutants: list[dict] = [_call(36, "codewright-mutate s.json", "c"), _result(45, "c"), _call(45, "git log", "d")]
+    _write_role(project, "codewright:coder", [*suites, *mutants, _result(46, "d")])
+    _write_role(project, "codewright:groundworker", [_call(0, "make test", "a"), _result(9, "a")])
+    lines: list[str] = _run_timing(capsys)
+    coder: dict[str, str] = _cells(lines, "coder")
+    assert coder == {"time": "46m", "model": "39%", "full suites": "🔴 39%", "mutation": "🟡 20%", "other": "2%"}
+    assert _cells(lines, "groundworker")["full suites"] == "100%"
+    assert _cells(lines, "groundworker")["mutation"] == "·"
+    assert "🔴 a third or more · 🟡 a fifth or more" in lines
+
+
+def test_a_long_time_is_shown_in_hours_and_minutes(project: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    calls: list[list[dict]] = [[_call(m, "make test", f"c{m}"), _result(m + 9, f"c{m}")] for m in range(0, 63, 9)]
+    _write_role(project, "codewright:coder", list(itertools.chain(*calls)))
+    assert _cells(_run_timing(capsys), "coder")["time"] == "1h 03m"
 
 
 def test_a_short_session_is_not_judged(project: Path, capsys: pytest.CaptureFixture[str]) -> None:
     _write_role(project, "codewright:coder", [_call(0, "make test", "a"), _result(9, "a")])
-    assert _run_timing(capsys)[-1].startswith("NOTHING STANDS OUT")
+    assert _run_timing(capsys)[0].startswith("NOTHING STANDS OUT")
 
 
 def test_since_leaves_out_what_came_before(project: Path, capsys: pytest.CaptureFixture[str]) -> None:
     entries: list[dict] = [_call(0, "make test", "a"), _result(9, "a"), _call(9, "git diff", "b"), _result(14, "b")]
     _write_role(project, "codewright:coder", entries)
     lines: list[str] = _run_timing(capsys, "--since", "2026-12-20T10:10:00Z")
-    assert _cells(lines, "coder")[0] == "5"
+    assert _cells(lines, "coder")["time"] == "5m"
 
 
 def test_agents_outside_the_plugin_are_left_out(project: Path, capsys: pytest.CaptureFixture[str]) -> None:

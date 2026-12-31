@@ -14,7 +14,7 @@ Run `codewright-time` with those arguments. Change nothing, and run no suite to 
 
 ## Answer
 
-- The table as printed, without columns that are all zero.
+- The verdict line, the table and its legend as printed, markers included.
 - One or two sentences on what took the time, with its cause if the slowest calls or the way the
   project runs its tests show it. Say it is a guess when it is one.
 - On `STANDS OUT`, the one change you recommend, such as an argument that runs part of the tests,
