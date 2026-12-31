@@ -35,17 +35,46 @@ report it as one, with both sides, and never pick one of them as the truth.
 
 ## Answer
 
-Briefly, in this order:
+Use this layout, so the user finds each thing in the same place every time. An example:
 
-- **Now:** the milestone, as "milestone N of M", with what it builds in words; its profile; whether
-  the work is paused, and its next action. With streams open, one such entry for each, saying that
-  they run side by side.
-- **Its changes:** for each milestone in progress, one line per change, with its stage and round, or done with its commit.
-- **Done:** the finished milestones, one line in all unless the user asks for more.
-- **Ahead:** one line per remaining milestone, in words.
-- **Waiting on you:** each thing only the user can do (a decision, a manual check, a push, an
-  outside dependency), with what it blocks. Say "nothing" when nothing is.
-- **Backlog:** how many entries are open, in one line; list them only if the user asks.
-- **Mismatches:** only if the check found any.
+```markdown
+**Milestone 4 of 9: import contacts from a CSV file** · 🔴 waiting on you
 
-Give each decision ID or milestone number its meaning in words: the user does not remember them.
+**Waiting on you**
+1. Should duplicate contacts be merged or skipped? Blocks change 3.
+
+| change | state | stage |
+|---|---|---|
+| 1. Read the file | 🟢 done | `a1b2c3d` |
+| 2. Validate the rows | 🟡 in progress | tests, round 2 |
+| 3. Save the contacts | 🔴 blocked | waits on question 1 |
+| 4. Show the errors | ⚪ not started | |
+
+**Next:** review the tests of change 2.
+
+**Ahead:** 5. export · 6. search · 7. sharing · 8. permissions · 9. mobile layout
+
+3 milestones done · 2 backlog ideas
+```
+
+- **Headline:** the milestone out of the total, what it builds in words, and one state: `🔴 waiting on
+  you` when anything does, `⏸ paused`, or `🟡 working`. When it is paused and something also waits on
+  the user, give both. Between milestones, the headline is the next one, `⚪ not started`; with none
+  left, say that the plan is done.
+- **Mismatches:** right under the headline, one line each, starting with `⚠️ Mismatch:` and giving
+  both sides. They make the rest less certain, so the user reads them first.
+- **Waiting on you:** each thing only the user can do (a decision, a manual check, a push, an outside
+  dependency), with what it blocks. Numbered, so the user can answer by number.
+- **Changes:** one row per change of the milestone, with these four markers only, each with its word.
+  `stage` is the stage and its round, the commit of a finished change, or what blocks it. Keep cells
+  to a few words: wide tables wrap badly in a terminal.
+- **Next:** the next action, one line.
+- **Ahead:** the remaining milestones, a few words each.
+- **Last line:** how many milestones are done and how many backlog entries are open. List either only
+  if the user asks.
+
+With streams open, write one **Waiting on you** list on top, for all of them, then for each stream its
+headline, its mismatches, its table and its next action.
+
+Leave out any part with nothing to say, its title included, and add no other part. Give each
+decision ID or milestone number its meaning in words: the user does not remember them.
